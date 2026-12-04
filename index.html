@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Честный расчёт авто</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://chestnyraschet.ru/">
+<meta property="og:title" content="Честный расчёт авто">
+<meta property="og:description" content="Сколько на самом деле стоит авто из Кореи, Китая и США в 2026. Калькулятор цены под ключ и гайд.">
+<meta property="og:url" content="https://chestnyraschet.ru/">
+<meta name="description" content="Сколько на самом деле стоит авто из Кореи, Китая и США в 2026: калькулятор цены под ключ, гайд по пошлинам и утильсбору, разбор вашего авто перед оплатой.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  деловой и спокойный: честная смета вместо рекламы
+   IDEA   смета на автомобиль: каждая статья расходов отдельной строкой, итог внизу
+   PICTURE объявление «под ключ 1,9 млн» против честной сметы 2,48 млн со строками и полосами долей
+   COLOUR тёмно-синий фирменный фон первого экрана, белый, зелёная галочка «проверено», коралл для скрытых расходов
+   TYPE   Inter Tight 800 для заголовков и цифр + Inter для текста
+   LAYOUT ноутбук: заголовок и кнопки слева, смета справа; телефон: заголовок, смета, кнопки */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1222);--ink:light-dark(#0f1830,#e9eef8);--mute:light-dark(#5a6478,#9aa6bd);--line:light-dark(#dfe4ee,#24304a);--panel:light-dark(#f3f6fb,#121c33);--navy:#0c1a3c;--navy2:#13265a;--green:#22a861;--coral:#f0604a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
+h3{font-size:19px}
+p{margin:0 0 12px}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{font-size:17px;color:var(--mute);max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font:600 16px Inter,sans-serif}
+.btn.g{background:var(--green);color:#fff}.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;padding:10px max(5vw,16px)}
+.top .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 17px "Inter Tight",sans-serif}
+.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--navy2);box-shadow:inset 0 0 0 1.5px #3c5aa8;font-size:14px;position:relative}
+.logo b::after{content:"";position:absolute;right:-3px;top:-3px;width:13px;height:13px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2l2 2 4-4.4' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/100%}
+.nav{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto;font-size:15px}
+.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1}
+.top .btn{min-height:40px;font-size:15px}
+@media(max-width:760px){.nav{display:none}.top .btn{margin-left:auto}}
+</style>
+<header class="top"><div class="wrap">
+<a class="logo" href="#"><b>ЧР</b>Честный расчёт авто</a>
+<nav class="nav"><a href="#calc">Калькулятор</a><a href="#hidden">Где переплачивают</a><a href="#guide">Гайд</a><a href="#price">Цены</a><a href="#faq">Вопросы</a></nav>
+<a class="btn g" href="#price">Купить гайд</a>
+</div></header>
+
+<style>
+.hero{background:var(--navy);color:#fff;padding-top:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,4.4vw,54px)}
+.hero .lead{color:#c7d2ea;margin-top:16px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.facts{display:flex;gap:24px;flex-wrap:wrap;margin-top:28px;color:#c7d2ea;font-size:14px}
+.facts strong{display:block;color:#fff;font:800 24px "Inter Tight",sans-serif}
+.receipt{background:#fff;color:#0f1830;border-radius:14px;padding:22px 22px 18px;box-shadow:0 24px 0 -12px rgba(0,0,0,.25)}
+.ad{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 14px;border-radius:10px;background:#fdeceb;color:#8f2a1c;font-weight:600;margin-bottom:14px}
+.ad s{font:800 22px "Inter Tight",sans-serif}
+.rcp-h{display:flex;justify-content:space-between;font-size:13px;color:#5a6478;border-bottom:1px dashed #c9d0de;padding-bottom:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:7px 0;border-bottom:1px dashed #e1e5ee;font-size:14px}
+.row .bar{grid-column:1/-1;height:6px;border-radius:3px;background:#edf1f7;overflow:hidden}
+.row .bar i{display:block;height:100%;background:#2d4c9b}
+.row.hid .bar i{background:var(--coral)}
+.row.hid span:first-child::after{content:" скрывают";color:var(--coral);font-size:12px;font-weight:600;margin-left:6px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;font-weight:600}
+.tot b{font:800 30px "Inter Tight",sans-serif;color:#0c1a3c}
+.stamp{font-size:12px;color:#5a6478;margin-top:6px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero"><div class="wrap">
+<div>
+<h1>Сколько на самом деле стоит авто из Кореи, Китая и США в 2026</h1>
+<p class="lead">В объявлении пишут «под ключ 1,9 млн», а на руки выходит 2,5 млн. Посчитайте честную цену до своего города до того, как переводить деньги за бронь.</p>
+<div class="cta"><a class="btn g" href="#calc">Посчитать свою машину</a><a class="btn o" href="#guide">Что в гайде</a></div>
+<div class="facts"><div><strong>1,4-4×</strong>разница утильсбора за 160 л.с.</div><div><strong>+10%</strong>коммерческий утиль с 2027</div><div><strong>580 тыс.</strong>прячут в типичной смете</div></div>
+</div>
+<div class="receipt" aria-label="Пример честной сметы">
+<div class="ad"><span>В объявлении «под ключ»</span><s class="num">1 900 000 руб.</s></div>
+<div class="rcp-h"><span>Честная смета до Москвы</span><span>Корея, седан 2,0 л, 150 л.с., 4 года</span></div>
+<div id="rcp"></div>
+<div class="tot"><span>Итого под ключ</span><b class="num">2 481 602 руб.</b></div>
+<div class="stamp">Цена на Encar 22 млн вон. Ставки на 03.12.2026, курс вон 0,0614 руб., евро 90 руб.</div>
+</div>
+</div></section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,3vw,40px);margin-top:22px;align-items:start}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.form .full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:5px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Inter,sans-serif}
+textarea{min-height:96px;resize:vertical}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.res{position:sticky;top:76px;border-radius:14px;background:var(--navy);color:#fff;padding:22px}
+.res .years{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.res .y span{font-size:14px;color:#c7d2ea}
+.res .y b{display:block;font:800 clamp(28px,3.4vw,40px) "Inter Tight",sans-serif;white-space:nowrap}
+.res .note{font-size:14px;color:#c7d2ea;margin:10px 0 14px}
+.res .row{border-color:#2a3d73;color:#e9eef8}
+.res .row .bar{background:#1d3166}.res .row .bar i{background:#7fa2ff}
+.flag{margin-top:14px;padding:10px 12px;border-radius:9px;font-size:14px;background:#1b2d5c}
+.flag.ok{background:#14432f}.flag.warn{background:#5a2620}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}.res{position:static}}
+@media(max-width:480px){.form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="calc"><div class="wrap">
+<h2>Калькулятор цены под ключ</h2>
+<p class="lead">Те же формулы, что в гайде: пошлина, утильсбор 2026 и 2027, таможенный сбор, логистика, комиссии и резерв. Мощность берите из документов, а не из объявления.</p>
+<div class="calc">
+<form class="form" id="f" onsubmit="return false">
+<div class="full"><label>Страна покупки</label><div class="seg" id="country"><button type="button" data-c="kr" aria-pressed="true">Корея</button><button type="button" data-c="cn" aria-pressed="false">Китай</button><button type="button" data-c="ot" aria-pressed="false">Другая</button></div></div>
+<div><label for="price">Цена авто, в валюте</label><input id="price" inputmode="decimal" value="22000000"><div class="hint" id="cur">в вонах, как на Encar</div></div>
+<div><label for="rate">Курс валюты, руб.</label><input id="rate" inputmode="decimal" value="0.0614"><div class="hint">курс ЦБ на сегодня</div></div>
+<div><label for="age">Возраст на дату таможни, лет</label><input id="age" inputmode="decimal" value="4"></div>
+<div><label for="cc">Объём двигателя, см³</label><input id="cc" inputmode="numeric" value="1999"></div>
+<div><label for="hp">Мощность, л.с.</label><input id="hp" inputmode="decimal" value="150"><div class="hint">или кВт × 1,35962. Порог льготы 160 л.с.</div></div>
+<div><label for="eur">Курс евро ЦБ, руб.</label><input id="eur" inputmode="decimal" value="90"></div>
+<div><label for="log">Логистика и брокер, руб.</label><input id="log" inputmode="numeric" value="263500"><div class="hint">фрахт, СВХ, СБКТС, ЭПТС</div></div>
+<div><label for="com">Комиссия и доставка до города, руб.</label><input id="com" inputmode="numeric" value="250000"></div>
+<div><label for="mk">Наценка на конвертацию, %</label><input id="mk" inputmode="decimal" value="3"></div>
+<div><label for="rs">Резерв, %</label><input id="rs" inputmode="decimal" value="3"></div>
+<div class="full"><label for="offer">Цена под ключ от компании, руб. (если есть)</label><input id="offer" inputmode="numeric" placeholder="например 1900000"></div>
+<div class="full"><button type="button" class="btn o" id="reset">Вернуть пример</button></div>
+</form>
+<div class="res" aria-live="polite">
+<div class="years"><div class="y"><span>Оформление в 2026</span><b id="t26" class="num">-</b></div><div class="y"><span>Оформление в 2027</span><b id="t27" class="num">-</b></div></div>
+<p class="note" id="ratio"></p>
+<div id="br"></div>
+<div class="flag" id="fl1"></div>
+<div class="flag" id="fl2" hidden></div>
+</div>
+</div>
+<p class="hint" style="margin-top:14px">Расчёт для физлица, личное пользование, бензин или дизель. Электромобили и гибриды считаются иначе, это есть в гайде. Расчёт справочный и не является офертой.</p>
+</div></section>
+
+<style>
+.alt{background:var(--panel)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card .big{font:800 26px "Inter Tight",sans-serif;color:var(--coral);white-space:nowrap}
+.signs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;margin-top:22px;padding:0;list-style:none;counter-reset:s}
+.signs li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.signs li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font:800 15px "Inter Tight",sans-serif}
+.signs b{display:block}
+.signs span{font-size:15px;color:var(--mute)}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid4,.signs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="hidden"><div class="wrap">
+<h2>Где прячут 580 тыс. рублей</h2>
+<p class="lead">Цена машины на площадке - это 40-65% итога. Разница между объявлением и реальностью почти всегда сидит в четырёх строках.</p>
+<div class="grid4">
+<div class="card"><div class="big">2-5%</div><h3>Курс</h3><p>Считают по курсу ЦБ, а платите вы по курсу банка с наценкой.</p></div>
+<div class="card"><div class="big">35-150 тыс.</div><h3>Комиссии</h3><p>«Комиссия 0%», а наценка спрятана в курсе или в логистике.</p></div>
+<div class="card"><div class="big">120-200 тыс.</div><h3>Доставка до города</h3><p>«Под ключ» оказывается ключом во Владивостоке или на таможне.</p></div>
+<div class="card"><div class="big">3-5%</div><h3>Резерв</h3><p>Курс меняется, пока машина в пути. Без резерва доплата приходит потом.</p></div>
+</div>
+<h2 style="margin-top:44px">7 признаков, что подборщик вас разведёт</h2>
+<p class="lead">Видите хотя бы два - остановитесь и не платите.</p>
+<ol class="signs">
+<li><div><b>Цена на 20-40% ниже рынка</b><span>С пошлиной, утильсбором и доставкой так не бывает. Значит, в расчёте чего-то нет.</span></div></li>
+<li><div><b>«Бронь 30%, остальное по приезду»</b><span>Продавцу платят 100%, никто не везёт машину на свои деньги. Такие 30% чаще всего пропадают.</span></div></li>
+<li><div><b>Бронь без VIN и видео</b><span>VIN фиксируют письменно сразу. Замена машины - только с новым VIN и вашим согласием.</span></div></li>
+<li><div><b>Оплата на карту частного лица</b><span>Нормальная компания выставляет счёт от юрлица или ИП и работает по договору.</span></div></li>
+<li><div><b>«Под ключ», но не до вашего города</b><span>Уточните, до таможни, до Владивостока или до вас. Разница 70-200 тыс. руб.</span></div></li>
+<li><div><b>Торопят «до повышения с января»</b><span>С 2027 растёт только коммерческий утильсбор. Льгота до 160 л.с. не меняется.</span></div></li>
+<li><div><b>Свежий канал и одинаковые отзывы</b><span>Фото выдач копируют. Попросите видео машины с вашим кодовым словом.</span></div></li>
+</ol>
+</div></section>
+
+<style>
+.gd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:22px;align-items:start}
+.toc{list-style:none;padding:0;margin:0}
+.toc li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.toc li::before{content:"";width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2l2 2 4-4.4' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/70% no-repeat}
+.sheet{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.sheet .tabs{display:flex;gap:2px;background:var(--panel);padding:8px 8px 0;font-size:13px;overflow-x:auto}
+.sheet .tabs span{padding:7px 12px;border-radius:7px 7px 0 0;background:var(--line);white-space:nowrap}
+.sheet .tabs span.on{background:var(--bg);font-weight:600}
+.sheet table{width:100%;border-collapse:collapse;font-size:14px}
+.sheet td{padding:9px 12px;border-top:1px solid var(--line)}
+.sheet td:last-child{text-align:right}
+.sheet tr.y td:last-child{background:#fff4cc;color:#0000c8;font-weight:600}
+.sheet tr.t td{font-weight:700;background:color-mix(in srgb,var(--green) 16%,transparent)}
+</style>
+<section class="band" id="guide"><div class="wrap">
+<h2>Что внутри гайда</h2>
+<p class="lead">Один файл Excel: полный гайд, рабочий калькулятор, таблицы ставок и чек-лист. Всё, чтобы проверить любое предложение самому.</p>
+<div class="gd">
+<ul class="toc">
+<li>Структура цены под ключ: 10 строк, которые должны быть в любой смете</li>
+<li>Таблицы пошлин, утильсбора и таможенного сбора на 2026 и 2027 год</li>
+<li>Правило 3-5 лет и 160 л.с., которое экономит от 300 тыс. до 3 млн руб.</li>
+<li>Авто мощнее 160 л.с.: сколько стоит, что работает и что нет, киловатты против лошадиных сил</li>
+<li>Что меняется с 1 января 2027 и какие новые правила готовятся</li>
+<li>Корея, Китай, США и страны ЕАЭС: сроки, площадки, подводные камни</li>
+<li>8 схем развода с разбором и как их распознать</li>
+<li>Безопасный порядок оплаты, чек-лист договора и 10 вопросов компании</li>
+<li>9 готовых расчётов и что делать, если деньги уже ушли</li>
+</ul>
+<div class="sheet" aria-label="Так выглядит калькулятор в Excel">
+<div class="tabs"><span>Старт</span><span class="on">Калькулятор</span><span>Гайд</span><span>Чек-лист</span><span>Утильсбор</span></div>
+<table>
+<tr class="y"><td>Цена авто на площадке, вон</td><td class="num">22 000 000</td></tr>
+<tr class="y"><td>Мощность, л.с.</td><td class="num">180</td></tr>
+<tr><td>Пошлина</td><td class="num">359 550 руб.</td></tr>
+<tr><td>Утильсбор 2026 → 2027</td><td class="num">1 492 800 → 1 642 000</td></tr>
+<tr class="t"><td>Итого под ключ 2026 / 2027</td><td class="num">4,14 / 4,30 млн</td></tr>
+</table>
+</div>
+</div>
+</div></section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.plan{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--bg)}
+.plan.main{background:var(--navy);color:#fff;border-color:var(--navy)}
+.plan .p{font:800 34px "Inter Tight",sans-serif;white-space:nowrap}
+.plan .p s{font-size:18px;opacity:.6;margin-left:8px}
+.plan ul{margin:0;padding-left:18px;font-size:15px;flex:1}
+.plan .btn{width:100%}
+.paynote{font-size:14px;margin-top:8px;min-height:1.4em}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="price"><div class="wrap">
+<h2>Цены</h2>
+<p class="lead">Оплата картой любого банка России или через СБП. Файл приходит сразу после оплаты.</p>
+<div class="plans">
+<div class="plan"><h3>Чек-лист</h3><div class="p">Бесплатно</div><ul><li>7 признаков развода</li><li>что просить у компании вместо этого</li></ul><a class="btn o" href="#hidden">Открыть чек-лист</a></div>
+<div class="plan main"><h3>Гайд + калькулятор</h3><div class="p">490 руб.<s>790</s></div><ul><li>цена 490 руб. для первых 50 покупателей</li><li>полный гайд, калькулятор 2026 и 2027, таблицы ставок</li><li>файл Excel, работает на телефоне и компьютере</li></ul><a class="btn g pay" data-pay="guide" href="#price">Купить гайд</a><div class="paynote" id="pn-guide"></div></div>
+<div class="plan"><h3>Разбор вашего авто</h3><div class="p">1 990 руб.</div><ul><li>пришлите ссылку на объявление или смету компании</li><li>письменный расчёт до вашего города, риски и вопросы к компании</li><li>ответ в течение 1-2 рабочих дней</li></ul><a class="btn o pay" data-pay="razbor" href="#zayavka">Заказать разбор</a><div class="paynote" id="pn-razbor"></div></div>
+</div>
+</div></section>
+
+<style>
+.req{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.done{display:none;padding:14px;border-radius:10px;background:color-mix(in srgb,var(--green) 15%,transparent);margin-top:12px}
+.copy{width:100%;min-height:140px;font-size:14px}
+</style>
+<section class="band" id="zayavka"><div class="wrap req">
+<div><h2>Заявка на разбор</h2><p class="lead">Опишите машину и пришлите ссылку или смету. После оплаты разбора вы получите расчёт до своего города, список рисков и вопросы, которые нужно задать компании до оплаты.</p></div>
+<form class="form" id="rq" style="grid-template-columns:minmax(0,1fr)">
+<div><label for="rn">Как к вам обращаться</label><input id="rn" required autocomplete="name"></div>
+<div><label for="rc">Телефон или почта для ответа</label><input id="rc" required></div>
+<div><label for="rl">Ссылка на объявление или текст сметы</label><textarea id="rl" required></textarea></div>
+<div><label for="rcity">Ваш город</label><input id="rcity"></div>
+<button class="btn g" type="submit">Сформировать заявку</button>
+<div class="done" id="rqd"><p>Заявка готова. Скопируйте текст и отправьте его нам по контактам ниже.</p><textarea class="copy" id="rqt" readonly></textarea><button type="button" class="btn o" id="rqc" style="margin-top:8px">Скопировать</button><p class="hint" id="rqm"></p></div>
+</form>
+</div></section>
+
+<style>
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:17px;min-height:30px}
+.faq details p{margin:10px 0 0;color:var(--mute);max-width:75ch}
+</style>
+<section class="band alt" id="faq"><div class="wrap faq">
+<h2>Частые вопросы</h2>
+<details><summary>Вы продаёте машины?</summary><p>Нет. Мы не продаём автомобили и не рекламируем компании. Наша задача - чтобы вы понимали честную цену и могли проверить любое предложение сами.</p></details>
+<details><summary>Насколько точен калькулятор?</summary><p>Пошлина, утильсбор и таможенный сбор считаются по ставкам на дату обновления. Логистику, комиссию и доставку вы вводите сами по смете компании. Курсы меняются каждый день, поэтому заложите резерв 3-5%.</p></details>
+<details><summary>Как я получу гайд после оплаты?</summary><p>Сразу после оплаты откроется страница со ссылкой на файл Excel, ссылка также придёт на почту, указанную при оплате. Чек приходит автоматически.</p></details>
+<details><summary>Подойдёт ли гайд для Китая и США?</summary><p>Да. Таможенные ставки одинаковые для любой страны покупки. Отдельно разобраны сроки, площадки и подводные камни Кореи, Китая, США и стран ЕАЭС.</p></details>
+<details><summary>Что будет, если я оформлю машину в 2027 году?</summary><p>Для машин до 160 л.с. и до 3 л ничего не изменится, льготный утильсбор остаётся. Для мощных машин коммерческий утильсбор вырастет примерно на 10%. Калькулятор показывает оба года сразу.</p></details>
+<details><summary>Можно ли вернуть деньги?</summary><p>Если файл не открылся или доступ не пришёл, напишите нам, мы пришлём файл повторно или вернём деньги. За разбор деньги возвращаются полностью, если мы ещё не начали работу. Подробно - в разделе «Документы».</p></details>
+</div></section>
+
+<style>
+.foot{background:var(--navy);color:#c7d2ea;font-size:14px}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.foot h3{color:#fff;margin-bottom:10px}
+.foot a{color:#fff}
+.docs details{border-top:1px solid #2a3d73;padding:10px 0}
+.docs summary{cursor:pointer;color:#fff;font-weight:600;min-height:30px}
+.docs .t{max-height:420px;overflow:auto;padding:10px 4px 0;font-size:13px;line-height:1.55}
+.docs .t h4{color:#fff;margin:12px 0 4px;font-size:14px}
+@media(max-width:760px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band foot" id="docs"><div class="wrap">
+<div>
+<a class="logo" href="#" style="color:#fff"><b>ЧР</b>Честный расчёт авто</a>
+<p style="margin-top:14px">Честный расчёт стоимости авто из Кореи, Китая и США. Не продаём машины и не рекламируем компании.</p>
+<h3 style="margin-top:20px">Контакты</h3>
+<p id="contacts">Telegram-бот: <a href="https://t.me/chestny_raschet_auto_bot">@chestny_raschet_auto_bot</a></p>
+<h3 style="margin-top:20px">Реквизиты</h3>
+<p>ИП Шахбанов Шамсудин Ризванович<br>ИНН 504040073630<br>ОГРНИП 326774600601911</p>
+<p class="hint" style="color:#9aa6bd">Ставки и данные актуальны на 03.12.2026. Материалы носят справочный характер и не являются юридической или финансовой консультацией.</p>
+</div>
+<div class="docs">
+<h3>Документы</h3>
+<details id="oferta"><summary>Публичная оферта</summary><div class="t">
+<p>Настоящий документ является публичной офертой индивидуального предпринимателя Шахбанова Шамсудина Ризвановича (ИНН 504040073630, ОГРНИП 326774600601911), далее - Продавец, и содержит условия продажи цифровых товаров и оказания информационных услуг на этом сайте.</p>
+<h4>1. Предмет</h4><p>1.1. Продавец предоставляет Покупателю доступ к цифровому товару - электронному гайду «Авто из Кореи, Китая и США в 2026» с калькулятором в формате Excel (далее - Гайд). 1.2. Продавец оказывает информационную услугу «Разбор вашего авто»: письменный расчёт стоимости автомобиля под ключ и перечень рисков по данным, которые прислал Покупатель (далее - Разбор).</p>
+<h4>2. Акцепт</h4><p>Оплата Гайда или Разбора на сайте означает полное и безоговорочное согласие Покупателя с условиями этой оферты.</p>
+<h4>3. Цена и оплата</h4><p>Цена указана на сайте в рублях на момент оплаты. Оплата принимается банковской картой или через СБП через платёжный сервис банка. Кассовый чек направляется Покупателю в электронном виде.</p>
+<h4>4. Передача Гайда</h4><p>Ссылка на файл Гайда предоставляется сразу после оплаты на странице подтверждения и на электронную почту, указанную при оплате. Обязательство Продавца считается исполненным с момента предоставления ссылки.</p>
+<h4>5. Оказание Разбора</h4><p>Разбор выполняется в течение 1-2 рабочих дней с момента оплаты и получения от Покупателя ссылки на объявление или сметы компании. Результат направляется по контакту, указанному Покупателем.</p>
+<h4>6. Возврат</h4><p>6.1. Если ссылка на Гайд не предоставлена или файл не открывается по вине Продавца, Продавец повторно предоставляет файл, а при невозможности возвращает оплату полностью. 6.2. За Разбор оплата возвращается полностью, если работа ещё не начата; после начала работы - за вычетом фактически понесённых расходов. 6.3. Для возврата Покупатель направляет обращение по контактам на сайте. Деньги возвращаются тем же способом, которым была произведена оплата, в течение 10 дней.</p>
+<h4>7. Ответственность</h4><p>Гайд и Разбор носят информационный и справочный характер и не являются юридической, финансовой или таможенной консультацией. Таможенные ставки, курсы валют и правила могут меняться. Решения о покупке автомобиля Покупатель принимает самостоятельно.</p>
+<h4>8. Авторские права</h4><p>Гайд предназначен для личного использования. Распространение, перепродажа и публикация Гайда без согласия Продавца запрещены.</p>
+<h4>9. Реквизиты</h4><p>ИП Шахбанов Шамсудин Ризванович, ИНН 504040073630, ОГРНИП 326774600601911.</p>
+</div></details>
+<details id="privacy"><summary>Политика конфиденциальности</summary><div class="t">
+<p>Оператор персональных данных - ИП Шахбанов Шамсудин Ризванович (ИНН 504040073630). Политика составлена в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p>
+<h4>Какие данные мы получаем</h4><p>Имя, телефон или адрес электронной почты, город, ссылки и сведения об автомобиле, которые вы указываете в заявке или при оплате.</p>
+<h4>Зачем</h4><p>Чтобы передать оплаченный Гайд, выполнить Разбор, направить чек и ответить на ваши обращения.</p>
+<h4>Как храним</h4><p>Данные хранятся не дольше, чем нужно для этих целей, и не передаются третьим лицам, кроме платёжного сервиса банка в объёме, необходимом для оплаты, и случаев, предусмотренных законом. Платёжные данные карты обрабатывает банк, Оператор их не получает.</p>
+<h4>Ваши права</h4><p>Вы можете запросить сведения о своих данных, их уточнение или удаление, а также отозвать согласие, написав по контактам на сайте.</p>
+<p>Отправляя заявку или оплачивая товар, вы соглашаетесь на обработку персональных данных на этих условиях.</p>
+</div></details>
+<details id="vozvrat"><summary>Доставка и возврат</summary><div class="t"><p>Гайд - электронный файл, физической доставки нет. Ссылка на файл открывается сразу после оплаты и приходит на почту. Условия возврата указаны в разделе 6 публичной оферты.</p></div></details>
+</div>
+</div></footer>
+
+<script>
+{
+const CONFIG={payGuide:"",payRazbor:"",email:""}; // ссылки на оплату Альфа-Банка и почта для заявок
+
+const N26=[[3400,3400,3400,2584000,3290600],[307200,900000,2306800,2635200,3345600],[316800,952800,2364000,2688000,3403200],[324000,1010400,2402400,2743200,3460800],[345600,1142400,2520000,2810400,3530400],[345600,1291200,2620800,2880000,3600000],[345600,1459200,2726400,3038400,3727200],[345600,1663200,2834400,3206400,3857600],[345600,1896000,2949600,3384000,3993600],[345600,2160000,3067200,3568800,4132800],[345600,2464800,3189600,3765600,4276800],[345600,2808000,3316800,3972000,4425600],[345600,3201600,3448800,4190400,4581600]];
+const O26=[[5200,5200,5200,3956200,4325800],[568600,1492800,3456000,4000800,4389600],[585600,1584000,3501600,4044000,4456800],[602400,1677600,3552000,4087200,4524000],[602400,1838400,3660000,4144800,4627200],[602400,2011200,3770400,4248000,4732800],[602400,2203200,3873600,4356000,4992000],[602400,2412000,3981600,4485600,5268000],[602400,2640000,4094400,4620000,5558400],[602400,2892000,4209600,4759200,5863200],[602400,3168000,4327200,4900800,6187200],[602400,3468000,4447200,5049600,6528000],[602400,3796800,4572000,5200800,6885600]];
+const U27={"n27":[[3400,3400,3400,2842400,3619600],[338000,990000,2537400,2898800,3680200],[348400,1048000,2600400,2956800,3743600],[356400,1111400,2642600,3017600,3806800],[380200,1256600,2772000,3091400,3883400],[380200,1420400,2882800,3168000,3960000],[380200,1605200,2999000,3342200,4100000],[380200,1829600,3117800,3527000,4243400],[380200,2085600,3244600,3722400,4393000],[380200,2376000,3374000,3925600,4546000],[380200,2711200,3508600,4142200,4704400],[380200,3088800,3648400,4369200,4868200],[380200,3521800,3793600,4609400,5039800]],"o27":[[5200,5200,5200,4351800,4758400],[625400,1642000,3801600,4400800,4828600],[644200,1742400,3851800,4448400,4902400],[662600,1845400,3907200,4496000,4976400],[662600,2022200,4026000,4559200,5090000],[662600,2212400,4147400,4672800,5206000],[662600,2423600,4261000,4791600,5491200],[662600,2653200,4379800,4934200,5794800],[662600,2904000,4503800,5082000,6114200],[662600,3181200,4630600,5235200,6449600],[662600,3484800,4760000,5390800,6806000],[662600,3814800,4892000,5554600,7180800],[662600,4176400,5029200,5720800,7574200]]};
+const fmt=v=>Math.round(v).toLocaleString('ru-RU')+' руб.';
+const num=id=>{const v=parseFloat(String(document.getElementById(id).value).replace(/\s/g,'').replace(',','.'));return isFinite(v)?v:0};
+const duty=(age,cv,cc,eur)=>{
+  if(age<3){const e=cv/eur;const t=[[8500,.54,2.5],[16700,.48,3.5],[42300,.48,5.5],[84500,.48,7.5],[169000,.48,15],[1e15,.48,20]].find(r=>e<=r[0]);return Math.max(t[1]*cv,t[2]*cc*eur)}
+  const t=age<=5?[[1000,1.5],[1500,1.7],[1800,2.5],[2300,2.7],[3000,3],[1e9,3.6]]:[[1000,3],[1500,3.2],[1800,3.5],[2300,4.8],[3000,5],[1e9,5.7]];
+  return t.find(r=>cc<=r[0])[1]*cc*eur};
+const fee=cv=>[[200000,1231],[450000,2462],[1200000,4924],[2700000,13541],[4200000,18465],[5500000,21344],[10000000,49240],[1e15,73860]].find(r=>cv<=r[0])[1];
+const util=(hp,cc,age,yr)=>{
+  if(hp<=160&&cc<=3000)return age<3?3400:5200;
+  const row=hp<=160?0:hp>500?12:hp>460?11:Math.ceil((hp-160)/30);
+  const col=cc<=1000?0:cc<=2000?1:cc<=3000?2:cc<=3500?3:4;
+  const t=yr===2026?(age<3?N26:O26):(age<3?U27.n27:U27.o27);
+  return t[row][col]};
+const calc=p=>{
+  const cv=p.price*p.rate,pay=cv*(1+p.mk/100),d=duty(p.age,cv,p.cc,p.eur),f=fee(cv);
+  const out={};
+  for(const y of [2026,2027]){const u=util(p.hp,p.cc,p.age,y);const sub=pay+d+u+f+p.log+p.com;out[y]={cv,pay,d,u,f,log:p.log,com:p.com,res:sub*p.rs/100,tot:sub*(1+p.rs/100)}}
+  return out};
+const rowsHTML=(items,total,hid)=>items.map(([l,v,h])=>`<div class="row${h&&hid?' hid':''}"><span>${l}</span><span class="num">${fmt(v)}</span><div class="bar"><i style="width:${Math.max(1.5,v/total*100).toFixed(1)}%"></i></div></div>`).join('');
+const items=r=>[["Авто с конвертацией",r.pay,1],["Пошлина",r.d],["Утильсбор",r.u],["Таможенный сбор",r.f],["Логистика и брокер",r.log],["Комиссия и доставка до города",r.com,1],["Резерв на курс",r.res,1]];
+// hero receipt from the same formulas
+const ex=calc({price:22e6,rate:.0614,age:4,cc:1999,hp:150,eur:90,log:263500,com:250000,mk:3,rs:3})[2026];
+document.getElementById('rcp').innerHTML=rowsHTML(items(ex),ex.tot,true);
+
+const C={kr:{price:22000000,rate:0.0614,cur:'в вонах, как на Encar',log:263500},cn:{price:110000,rate:12.37,cur:'в юанях, как на Che168',log:275000},ot:{price:20000,rate:80,cur:'в валюте объявления, курс введите сами',log:300000}};
+const draw=()=>{
+  const p={price:num('price'),rate:num('rate'),age:num('age'),cc:num('cc'),hp:num('hp'),eur:num('eur')||90,log:num('log'),com:num('com'),mk:num('mk'),rs:num('rs')};
+  const r=calc(p),a=r[2026],b=r[2027];
+  document.getElementById('t26').textContent=fmt(a.tot);document.getElementById('t27').textContent=fmt(b.tot);
+  const k=a.cv>0?(a.tot/a.cv).toFixed(2).replace('.',','):'-';
+  const diff=b.tot-a.tot;
+  document.getElementById('ratio').textContent=`Итог в ${k} раза больше цены на площадке. `+(diff>0?`Оформление в 2027 дороже на ${fmt(diff)}.`:'Год оформления на цену не влияет.');
+  document.getElementById('br').innerHTML=rowsHTML(items(a),a.tot,false);
+  const f1=document.getElementById('fl1'),lg=p.hp<=160&&p.cc<=3000;
+  f1.className='flag '+(lg?'ok':'warn');
+  f1.textContent=lg?(p.hp>150?'Льгота по утильсбору есть, но мощность близко к порогу: проверьте кВт в документах (порог 117,68 кВт).':'Льготный утильсбор применяется: до 160 л.с. и до 3 л, личное пользование, 1 авто в год.'):'Льготы нет: машина считается по коммерческим ставкам утильсбора.';
+  const of=num('offer'),f2=document.getElementById('fl2');
+  if(of>0){const d=(of-a.tot)/a.tot*100;f2.hidden=false;f2.className='flag '+(d<-5?'warn':'ok');f2.textContent=d<-5?`Компания называет на ${fmt(a.tot-of)} меньше (${d.toFixed(1).replace('.',',')}%). В смете не хватает строк: проверьте курс, комиссии, доставку до города и резерв.`:`Цена компании отличается на ${d.toFixed(1).replace('.',',')}% - в пределах нормы.`}else f2.hidden=true;
+};
+const setC=c=>{for(const b of document.querySelectorAll('#country button'))b.setAttribute('aria-pressed',b.dataset.c===c);const v=C[c];document.getElementById('price').value=v.price;document.getElementById('rate').value=v.rate;document.getElementById('log').value=v.log;document.getElementById('cur').textContent=v.cur;draw()};
+document.getElementById('country').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setC(b.dataset.c)});
+document.getElementById('f').addEventListener('input',draw);
+document.getElementById('reset').addEventListener('click',()=>{const d={age:4,cc:1999,hp:150,eur:90,com:250000,mk:3,rs:3,offer:''};for(const k in d)document.getElementById(k).value=d[k];setC('kr')});
+draw();
+
+for(const a of document.querySelectorAll('.pay')){
+  a.addEventListener('click',e=>{const key=a.dataset.pay,url=key==='guide'?CONFIG.payGuide:CONFIG.payRazbor;
+    if(url){a.href=url;return}
+    if(key==='razbor')return;
+    e.preventDefault();document.getElementById('pn-'+key).textContent='Оплата на сайте откроется в ближайшие дни. Пока напишите нам в Telegram-бот, пришлём ссылку на оплату.'})}
+if(CONFIG.email){const p=document.getElementById('contacts');p.append(document.createElement('br'),'Почта: ');const a=document.createElement('a');a.href='mailto:'+CONFIG.email;a.textContent=CONFIG.email;p.append(a)}
+
+document.getElementById('rq').addEventListener('submit',e=>{e.preventDefault();
+  const t=`Заявка на разбор авто\nИмя: ${rn.value}\nКонтакт: ${rc.value}\nГород: ${rcity.value||'-'}\nАвто: ${rl.value}`;
+  document.getElementById('rqt').value=t;document.getElementById('rqd').style.display='block';
+  document.getElementById('rqm').textContent=CONFIG.email?'Почта: '+CONFIG.email+'. Telegram: @chestny_raschet_auto_bot':'Отправьте в Telegram-бот @chestny_raschet_auto_bot'});
+document.getElementById('rqc').addEventListener('click',()=>{const t=document.getElementById('rqt');navigator.clipboard?.writeText(t.value).then(()=>{document.getElementById('rqc').textContent='Скопировано'}).catch(()=>{t.select()})});
+}
+</script>
+</body>
+</html>

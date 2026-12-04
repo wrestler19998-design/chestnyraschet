@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chestnyraschet.ru/sitemap.xml
