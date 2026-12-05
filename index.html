@@ -38,6 +38,78 @@ a{color:inherit}
 .num{white-space:nowrap;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+.calc-toolbox{display:grid;gap:10px;margin-top:24px}
+.calc-tool{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.calc-tool summary{font-weight:750;cursor:pointer;min-height:32px}
+.calc-tool p,.calc-tool li,.calc-tool dd{font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.calc-tool summary+p{margin:8px 0 12px}
+.calc-tool-grid,.calc-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.calc-tool-input{max-width:24rem}
+.calc-tool-output:not(:empty){margin-top:10px}
+.calc-tool-output strong{font-weight:750}
+.calc-tool-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.calc-tool-actions button:disabled{opacity:.55;cursor:not-allowed}
+.calc-compare-card{border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0;overflow-wrap:anywhere}
+.calc-compare-card dt{font-size:13px;color:var(--mute);margin-top:8px}
+.calc-compare-card dd{margin:0}
+.calc-compare-note{padding:8px;border-left:3px solid #bd681d;margin-top:8px}
+.calc-boundary-list{margin:8px 0 0;padding-left:1.3rem}
+.calc-boundary-list li+li{margin-top:8px}
+@media(max-width:560px){.calc-tool-grid,.calc-compare-grid{grid-template-columns:1fr}}
+</style>
+<style>
+.chr-intake{position:relative;background:var(--bg,#fff)}
+.chr-intake [hidden]{display:none!important}
+.chr-intake-eyebrow{margin-bottom:8px;color:var(--mute,#5a6478);font-weight:800;letter-spacing:.09em;text-transform:uppercase;font-size:12px}
+.chr-intake-modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 14px}
+.chr-intake-modes button{text-align:left;color:var(--ink,#0f1830);background:var(--bg,#fff);border:1px solid var(--line,#dfe4ee);border-radius:12px;min-height:76px;padding:11px 13px;font:inherit;line-height:1.28;cursor:pointer}
+.chr-intake-modes button[aria-pressed=true]{border-color:#26935c;box-shadow:inset 0 0 0 1px #26935c;background:color-mix(in srgb,#22a861 11%,var(--bg,#fff))}
+.chr-intake-modes button:focus-visible{outline:3px solid #26935c;outline-offset:2px}
+.chr-intake-modes small{display:block;margin-top:4px;color:var(--mute,#5a6478);font-size:12px}
+.chr-intake-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;align-items:start}
+.chr-intake-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.chr-intake-full{grid-column:1/-1}
+.chr-intake-form label small{font-size:12px;font-weight:400;color:var(--mute,#5a6478);margin-left:3px}
+.chr-intake-form p.hint{margin:5px 0 0}
+.chr-intake-form .btn,.chr-intake-result .btn{justify-self:start}
+.chr-intake-form textarea{min-height:85px}
+.chr-intake-evidence{border:1px solid var(--line,#dfe4ee);border-radius:9px;padding:9px 12px}
+.chr-intake-evidence summary{cursor:pointer;font-size:14px;font-weight:600;padding:4px 0}
+.chr-intake-evidence fieldset{display:grid;border:0;padding:0;margin:6px 0 0;gap:3px}
+.chr-intake-evidence .chri-check{display:flex;align-items:flex-start;gap:9px;min-height:32px;padding:5px 0;margin:0;font-size:14px;font-weight:500;cursor:pointer}
+.chr-intake-evidence input{width:18px;height:18px;min-height:0;padding:0;margin:2px 0 0;flex:0 0 auto;accent-color:#168544}
+.chr-intake-next{background:var(--navy,#0c1a3c);color:#fff;border-radius:16px;padding:clamp(16px,2.7vw,25px)}
+.chr-intake-next p:not(.hint){color:#e1e9fa;margin:10px 0}
+.chr-intake-next ul{padding-inline-start:20px;margin:10px 0}
+.chr-intake-next li+li{margin-top:8px}
+.chr-intake-next .chr-intake-warning{color:#d2ddf6;margin:14px 0 0;padding-top:11px;border-top:1px solid #425278}
+.chr-intake-result{background:var(--panel,#f3f6fb);border:1px solid var(--line,#dfe4ee);border-radius:16px;padding:clamp(14px,2.7vw,24px);margin-top:14px;overflow:hidden}
+.chr-intake-result h3{margin-bottom:12px}
+.chr-intake-result textarea{min-height:190px;max-height:520px;font-size:15px}
+.chr-intake-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chr-intake-form .chri-error{color:light-dark(#a13221,#ffb6a0);font-weight:600}
+@media(max-width:900px){.chr-intake-modes{grid-template-columns:repeat(2,minmax(0,1fr))}.chr-intake-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:490px){.chr-intake-form{grid-template-columns:minmax(0,1fr)}.chr-intake-modes button{padding:9px;min-height:72px;font-size:14px}.chr-intake-modes small{font-size:11px}.chr-intake-form>.btn,.chr-intake-actions>.btn{width:100%}}
+.cr-share{margin-top:20px;padding-top:16px;border-top:1px solid #6c84a3}
+.cr-share[hidden]{display:none}
+.cr-share label{display:block;color:inherit;font-size:14px;margin:0 0 6px;font-weight:650}
+.cr-kicker{display:block;color:#b4e8cc;text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:750;margin-bottom:9px}
+.cr-share .hint{color:#c8d5e7;margin:5px 0 0;font-size:13px}
+.cr-share input,.cr-share textarea{width:100%;margin-bottom:10px;color:#eff6ff;background:#0c1930;border:1px solid #6280a4;padding:10px;border-radius:8px}
+.cr-share-actions{display:flex;flex-wrap:wrap;gap:7px}
+.cr-share-actions .btn{font-size:13px;min-height:42px;padding:8px 11px;justify-content:center}
+.cr-tg-handoff{display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cr-tg-handoff .hint{flex-basis:100%;margin:0}
+.cr-share-media-note{margin-top:10px}
+@media(max-width:430px){.cr-share-actions .btn{flex:1 1 100%;width:100%}}
+@media(max-width:430px){
+ .receipt .ad,.receipt .rcp-h,.receipt .tot{flex-wrap:wrap;gap:8px}
+ .receipt .ad s,.receipt .tot b{white-space:normal;overflow-wrap:anywhere}
+ .res .line .label{overflow-wrap:anywhere;min-width:0}
+ .res .line>span:first-child{overflow-wrap:anywhere;min-width:0}
+}
+</style>
 </head>
 <body>
 
@@ -54,7 +126,7 @@ a{color:inherit}
 </style>
 <header class="top"><div class="wrap">
 <a class="logo" href="#"><b>ЧР</b>Честный расчёт авто</a>
-<nav class="nav"><a href="#calc">Калькулятор</a><a href="#hidden">Где переплачивают</a><a href="#guide">Гайд</a><a href="#price">Цены</a><a href="#author">Об авторе</a><a href="#faq">Вопросы</a></nav>
+<nav class="nav"><a href="#calc">Калькулятор</a><a href="#zayavka">Разбор сметы</a><a href="#hidden">Где переплачивают</a><a href="#guide">Гайд</a><a href="#price">Цены</a><a href="#author">Об авторе</a><a href="#faq">Вопросы</a></nav>
 <a class="btn g" href="#guide">Что в гайде</a>
 </div></header>
 
@@ -84,7 +156,7 @@ a{color:inherit}
 <div>
 <h1>Сколько на самом деле стоит авто из Китая и Кореи в 2026</h1>
 <p class="lead">Проверьте цену машины, таможенные платежи и доставку. Калькулятор покажет, что уже включено, а какие расходы ещё нужно уточнить.</p>
-<div class="cta"><a class="btn g" href="#calc">Посчитать свою машину</a><a class="btn o" href="#guide">Что в гайде</a></div>
+<div class="cta"><a class="btn g" href="#calc">Посчитать свою машину</a><a class="btn o" href="#zayavka" data-intake-mode="review">Проверить чужую смету</a></div>
 <div class="facts"><div><strong>117,68 кВт</strong>порог мощности для льготного утильсбора</div><div><strong>2026 / 2027</strong>сравнение по действующим ставкам</div><div><strong>Китай / Корея</strong>оформление на Дальнем Востоке</div></div>
 </div>
 <div class="receipt" aria-label="Пример честной сметы">
@@ -176,8 +248,47 @@ textarea{min-height:96px;resize:vertical}
 <div aria-live="polite"><p class="note" id="res-type">Заполните данные автомобиля</p><strong class="total" id="total">—</strong><p class="note" id="context"></p><div class="milestones" id="milestones" hidden></div><p id="calc-status" class="flag"></p></div>
 <div id="br"></div><details id="breakdown" hidden><summary>Все расходы по строкам</summary><div id="detail-lines"></div></details>
 <p id="comparison-out" class="flag" hidden></p><p id="offer-out" class="flag" hidden></p>
+<div id="cr-share" class="cr-share" hidden>
+ <span class="cr-kicker">Сохранить или отправить</span>
+ <label for="cr-share-car">Авто для карточки <span class="hint">(по желанию)</span></label>
+ <input id="cr-share-car" type="text" placeholder="Например, Kia K5 2022" maxlength="65">
+ <label for="cr-share-until">Курс действителен до <span class="hint">(только если подтверждено)</span></label>
+ <input id="cr-share-until" type="date" aria-label="Курс действителен до">
+ <div class="cr-share-actions">
+  <button class="btn o" type="button" id="cr-share-png">Скачать карточку PNG</button>
+  <button class="btn o" type="button" id="cr-share-copy">Скопировать смету</button>
+  <button class="btn g" type="button" id="cr-share-req">Заявка с этой сметой</button>
+ </div>
+ <p class="hint" id="cr-share-state" role="status"></p>
+</div>
 </section>
 </div>
+<section class="calc-toolbox" aria-labelledby="calc-tools-heading">
+<h3 id="calc-tools-heading">Проверьте бюджет и сравните варианты</h3>
+<details class="calc-tool">
+<summary>Сколько можно потратить на сам автомобиль?</summary>
+<p>Введите бюджет до города выдачи. Возьмём курс, пошлину, утильсбор, доставку, услуги и резерв из вашей сметы. Текущую цену авто знать не нужно.</p>
+<div class="calc-tool-input"><label for="calc-budget">Ваш бюджет, ₽</label><input id="calc-budget" inputmode="decimal" maxlength="17" placeholder="Например, 2 500 000" aria-describedby="calc-budget-result"></div>
+<p id="calc-budget-result" class="calc-tool-output" aria-live="polite"></p>
+<button id="cr-budget-req" class="btn o" type="button">Подготовить заявку на подбор</button><p class="hint">Бюджет и город можно перенести в заявку. Это не заказ и не договор.</p>
+</details>
+<details class="calc-tool">
+<summary>Сравнить два автомобиля</summary>
+<p>Заполните смету первого авто и сохраните его как вариант А. Затем измените смету и сохраните вариант Б. Снимки остаются только в этой вкладке до её закрытия или перезагрузки.</p>
+<div class="calc-tool-grid">
+<div><label for="calc-lot-name">Авто и комплектация</label><input id="calc-lot-name" maxlength="80" placeholder="Например, Kia K5 Noblesse"></div>
+<div><label for="calc-lot-risk">Что ещё проверить</label><input id="calc-lot-risk" maxlength="160" placeholder="Например, историю ДТП"></div>
+</div>
+<div class="calc-tool-actions"><button class="btn o" type="button" id="calc-keep-a">Сохранить как А</button><button class="btn o" type="button" id="calc-keep-b">Сохранить как Б</button><button class="btn o" type="button" id="calc-clear-lots">Очистить сравнение</button></div>
+<p id="calc-lot-status" class="calc-tool-output" aria-live="polite"></p>
+<div id="calc-lot-out"></div>
+</details>
+<details class="calc-tool">
+<summary>Близкие пороги по дате и мощности</summary>
+<p>Покажем, как меняются платежи при переходе возрастной группы, года или диапазона кВт. Это сценарии при неизменных курсах и расходах, не гарантия начислений.</p>
+<div id="calc-boundary-out" class="calc-tool-output" aria-live="polite"></div>
+</details>
+</section>
 <details class="calc-more" style="margin-top:18px"><summary>Как считаем и где проверить ставки</summary><p class="hint">Возраст для пошлины считаем на дату декларации, для утильсбора - на выбранную дату уплаты. Ровно 3 года относятся к группе «до 3 лет включительно», ровно 5 - к группе «свыше 3 до 5 лет включительно». Если точной даты изготовления нет, уточните расчётную дату у таможенного представителя; правила для пошлины и утильсбора могут различаться. Калькулятор не рассчитывает гибриды, электромобили, оформление в других странах ЕАЭС и нестандартные сценарии утильсбора.</p><p class="hint">Пошлина в примере - единая ставка пошлин и налогов для личного ввоза. Таможенный сбор за оформление и утильсбор показаны отдельно. Условия не подтверждены - утильсбор не включаем. Ставки на 2027 год применены по опубликованным правилам, которые могут измениться.</p><p class="hint"><a href="https://docs.eaeunion.org/upload/iblock/dfd/7gwn0syz11yzy0nh1wo6wu1q9z1uzx4t/cncd_19032018_107_doc.pdf" target="_blank" rel="noopener">Пошлина: ЕЭК № 107, прил. 2</a> · <a href="https://docs.eaeunion.org/upload/iblock/65f/bjalok8l57pkctnq06rgg2gj22i466jr/clcd_03072017_74_doc.pdf" target="_blank" rel="noopener">Дата изготовления: ЕЭК № 74</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_156832/fa680b07af423adb3a41d702b10b38386564470d/" target="_blank" rel="noopener">Утильсбор: постановление № 1291</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_491874/92d969e26a4326c5d02fa79b8f9cf4994ee5633b/" target="_blank" rel="noopener">Таможенный сбор: постановление № 1637</a>.</p></details>
 </div></section>
 
@@ -231,6 +342,7 @@ textarea{min-height:96px;resize:vertical}
 .sheet tr.y td:last-child{background:#fff4cc;color:#0000c8;font-weight:600}
 .sheet tr.t td{font-weight:700;background:color-mix(in srgb,var(--green) 16%,transparent)}
 </style>
+<section class="band alt" id="case"><div class="wrap"><h2>Из чего складывается цена привоза</h2><p class="lead">Toyota Corolla 2019, Китай → Владивосток. Публичная смета на конец октября 2026 года, не наша сделка и не текущее предложение.</p><div class="grid4"><div class="card"><div class="big">597 632 ₽</div><p>Автомобиль в Китае</p></div><div class="card"><div class="big">355 022 ₽</div><p>Таможенные платежи</p></div><div class="card"><div class="big">325 581 ₽</div><p>Доставка и оформление</p></div><div class="card"><div class="big">80 000 ₽</div><p>Услуги компании</p></div></div><p class="lead" style="margin-top:20px"><strong>1 358 235 ₽ до Владивостока.</strong> Доставка дальше не включена. Чтобы сравнить цены, просите две сметы до одного и того же города.</p><a class="btn o" href="#zayavka" data-intake-mode="review" style="margin-top:12px">Проверить свою смету</a></div></section>
 <section class="band" id="guide"><div class="wrap">
 <h2>Что внутри гайда</h2>
 <p class="lead">Один файл .xlsx: гайд, калькулятор, таблицы ставок и чек-лист для проверки сметы перед покупкой. Для работы с формулами рекомендуем Microsoft Excel на компьютере.</p>
@@ -286,17 +398,95 @@ textarea{min-height:96px;resize:vertical}
 .done{display:none;padding:14px;border-radius:10px;background:color-mix(in srgb,var(--green) 15%,transparent);margin-top:12px}
 .copy{width:100%;min-height:140px;font-size:14px}
 </style>
-<section class="band" id="zayavka"><div class="wrap req">
-<div><h2>Заявка на разбор</h2><p class="lead">Опишите машину и добавьте ссылку или смету. Форма подготовит текст на вашем устройстве, но не отправит его автоматически. Отправьте заявку сами через контакты ниже. Оплата сейчас не принимается.</p></div>
-<form class="form" id="rq" style="grid-template-columns:minmax(0,1fr)">
-<div><label for="rn">Как к вам обращаться</label><input id="rn" required autocomplete="name"></div>
-<div><label for="rc">Телефон или почта для ответа</label><input id="rc" required></div>
-<div><label for="rl">Ссылка на объявление или текст сметы</label><textarea id="rl" required></textarea></div>
-<div><label for="rcity">Ваш город</label><input id="rcity"></div>
-<button class="btn g" type="submit">Сформировать заявку</button>
-<div class="done" id="rqd"><p>Заявка готова. Скопируйте текст и отправьте его нам по контактам ниже.</p><textarea class="copy" id="rqt" readonly></textarea><button type="button" class="btn o" id="rqc" style="margin-top:8px">Скопировать</button><p class="hint" id="rqm"></p></div>
-</form>
-</div></section>
+<section class="band chr-intake" id="zayavka" aria-labelledby="chr-intake-title">
+  <div class="wrap">
+    <div class="chr-intake-eyebrow">Перед покупкой</div>
+    <h2 id="chr-intake-title">Разберём не обещание, а расходы</h2>
+    <p class="lead">Выберите задачу. Форма подготовит текст на вашем устройстве. Вы сами решаете, отправлять ли его. Здесь нет оплаты, бронирования или заключения договора.</p>
+    <div class="chr-intake-modes" role="group" aria-label="Что вам нужно">
+      <button type="button" data-chri-pick="smeta" aria-pressed="true"><strong>Смета по объявлению</strong><small>Что стоит машина до моего города</small></button>
+      <button type="button" data-chri-pick="review" aria-pressed="false"><strong>Проверка чужой сметы</strong><small>Что включено и чего не хватает</small></button>
+      <button type="button" data-chri-pick="report" aria-pressed="false"><strong>Проверка перед бронью</strong><small>Лот, получатель и условия возврата</small></button>
+      <button type="button" data-chri-pick="selection" aria-pressed="false"><strong>Подбор по бюджету</strong><small>Требования и предел «под ключ»</small></button>
+    </div>
+    <div class="chr-intake-layout">
+      <form class="form chr-intake-form" id="chri-form" autocomplete="off">
+        <div class="chr-intake-field chr-intake-full" data-chri-modes="smeta review report">
+          <label for="chri-url">Ссылка на публичное объявление <small data-chri-url-tag></small></label>
+          <input id="chri-url" type="text" inputmode="url" maxlength="400" placeholder="https://…" aria-describedby="chri-url-hint">
+          <p id="chri-url-hint" class="hint">Сайт не открывает ссылку и не загружает объявление. Не вставляйте ссылки на личные кабинеты или приватные документы.</p>
+        </div>
+        <div class="chr-intake-field chr-intake-full" data-chri-modes="review report" hidden>
+          <label for="chri-source" data-chri-source-label>Строки расчёта или предложение</label>
+          <textarea id="chri-source" maxlength="1800" rows="4" placeholder="Цена, доставка, пошлина, утильсбор, оформление, услуги…" aria-describedby="chri-privacy"></textarea>
+        </div>
+        <div class="chr-intake-field">
+          <label for="chri-car" data-chri-car-label>Марка, модель, год</label>
+          <input id="chri-car" type="text" maxlength="125" placeholder="Например, Kia Seltos 2023">
+        </div>
+        <div class="chr-intake-field">
+          <label for="chri-market">Откуда везём <small>необязательно</small></label>
+          <select id="chri-market">
+            <option value="">Не знаю / предложите</option>
+            <option value="Китай">Китай</option><option value="Корея">Корея</option>
+            <option value="Китай или Корея">Китай или Корея</option>
+          </select>
+        </div>
+        <div class="chr-intake-field">
+          <label for="chri-city">Город выдачи</label>
+          <input id="chri-city" type="text" maxlength="96" placeholder="Например, Москва" required>
+        </div>
+        <div class="chr-intake-field">
+          <label for="chri-budget">Бюджет до города, ₽ <small data-chri-budget-tag>необязательно</small></label>
+          <input id="chri-budget" type="text" inputmode="numeric" maxlength="20" aria-describedby="chri-budget-hint" placeholder="2 500 000">
+          <p id="chri-budget-hint" class="hint">Весь бюджет: автомобиль, оформление и доставка.</p>
+        </div>
+        <div class="chr-intake-field chr-intake-full" data-chri-modes="selection" hidden>
+          <label for="chri-spec">Обязательные требования</label>
+          <textarea id="chri-spec" rows="3" maxlength="700" placeholder="Например: кроссовер 2022–2024, полный привод, не больше 80 000 км, без серьёзных ДТП"></textarea>
+        </div>
+        <div class="chr-intake-field chr-intake-full" data-chri-modes="selection" hidden>
+          <label for="chri-flex">В чём возможен компромисс? <small>необязательно</small></label>
+          <input id="chri-flex" type="text" maxlength="180" placeholder="Например, цвет не важен; рассмотрю близкую модель">
+        </div>
+        <div class="chr-intake-field chr-intake-full" data-chri-modes="smeta report">
+          <label for="chri-facts" data-chri-facts-label>Что уже известно <small>необязательно</small></label>
+          <textarea id="chri-facts" rows="3" maxlength="850" placeholder="Цена и валюта, дата выпуска, объём двигателя, мощность по документам…"></textarea>
+        </div>
+        <details class="chr-intake-field chr-intake-full chr-intake-evidence" id="chri-calc-box" hidden>
+          <summary>Предварительный расчёт с сайта</summary>
+          <label for="chri-calc-text">Приложить к заявке <small>необязательно</small></label>
+          <textarea id="chri-calc-text" maxlength="1600" rows="5"></textarea>
+        </details>
+        <details class="chr-intake-field chr-intake-full chr-intake-evidence" data-chri-modes="smeta review report">
+          <summary>Отметьте, что есть на руках</summary>
+          <p class="hint">Отмечайте только то, для чего у вас есть документ или письменное подтверждение. Это не проверка подлинности.</p>
+          <fieldset id="chri-evidence" aria-label="Какие данные уже подтверждены письменно"></fieldset>
+        </details>
+        <p class="hint chr-intake-full chr-intake-privacy" id="chri-privacy">Не добавляйте паспорт, телефон, адрес, банковские данные, ФИО клиента или продавца. Для ответа достаточно отправить текст из вашего мессенджера либо с почты.</p>
+        <button class="btn g chr-intake-full" id="chri-prepare" type="submit" disabled>Подготовить текст</button>
+        <noscript><p>Для подготовки текста включите JavaScript или напишите нам через <a href="#contacts">контакты проекта</a>.</p></noscript>
+        <p class="hint chr-intake-full chri-error" id="chri-error" role="alert" hidden></p>
+      </form>
+      <aside class="chr-intake-next" aria-label="Что проверяем">
+        <h3 id="chri-next-title">Что входит в смету</h3>
+        <p id="chri-next-desc">Даже если в объявлении есть цена, это ещё не итог до вашего города.</p>
+        <ul id="chri-next-list"></ul>
+        <p class="hint chr-intake-warning">Сумма, состояние авто, наличие и правомерность маршрута не считаются подтверждёнными по одной ссылке. Не бронируйте и не переводите деньги до проверки.</p>
+      </aside>
+    </div>
+    <div class="chr-intake-result" id="chri-result" hidden>
+      <h3 id="chri-result-title" tabindex="-1">Текст готов, ничего не отправлено</h3>
+      <label for="chri-output">Проверьте текст перед отправкой</label>
+      <textarea id="chri-output" rows="11" readonly></textarea>
+      <div class="chr-intake-actions">
+        <button class="btn g" id="chri-copy" type="button">Скопировать текст</button>
+        <a class="btn o" href="#contacts">Посмотреть контакты</a>
+      </div>
+      <p class="hint" id="chri-copy-status" role="status" aria-live="polite">Скопируйте текст и отправьте его сами через контакты проекта.</p>
+    </div>
+  </div>
+</section>
 
 <style>
 .faq details{border-bottom:1px solid var(--line);padding:14px 0}
@@ -471,6 +661,145 @@ function routeUI(fillPreset=false){
     deliveryPreset=Boolean(hub&&dest==='moscow');
   }
 }
+// The helper scenarios use the same validated calculator inputs and evaluate() as the main estimate.
+const calcTools=(()=>{
+  const el=doc, text=(id,s)=>{el(id).textContent=s;};
+  const goodYear=d=>d&&[2026,2027].includes(year(d));
+  const day=86400000, priceUnits=100000000000000, payLimit=1e9;
+  let ctx=null;
+  const lots={a:null,b:null};
+  function lastTrue(lo,hi,yes){
+    let best=lo-1;
+    while(lo<=hi){
+      const mid=lo+Math.floor((hi-lo)/2);
+      if(yes(mid)){best=mid;lo=mid+1;}
+      else hi=mid-1;
+    }
+    return best;
+  }
+  function budgetPrice(p,budget){
+    // Price is represented as integer hundredths of the payment currency. A price
+    // that rounds to zero rubles is invalid in the estimate; respect the same limits.
+    const payAt=n=>money((n/100)*p.rate);
+    const hi=lastTrue(0,priceUnits,n=>payAt(n)<=payLimit);
+    const lo=1+lastTrue(0,hi,n=>payAt(n)===0);
+    if(lo>hi)return null;
+    const caps=[...FEES.map(([cap])=>cap)];
+    if(ageGroup(p.built,p.filed)===3)for(const [cap] of DUTY_U3)caps.push(money(cap*p.eur));
+    // Duty brackets can jump down as well as up; split into constant-bracket
+    // intervals before binary-searching rather than assuming a monotone global total.
+    const ends=[...new Set([...caps.filter(Number.isFinite).map(cap=>lastTrue(lo,hi,n=>payAt(n)<=cap)),hi].filter(n=>n>=lo))].sort((a,b)=>a-b);
+    for(let i=ends.length-1;i>=0;i--){
+      const start=i===0?lo:ends[i-1]+1;
+      const at=n=>evaluate({...p,cv:null,price:n/100});
+      const best=lastTrue(start,ends[i],n=>at(n).total<=budget);
+      if(best>=start)return {price:best/100,result:at(best),limited:best===hi};
+    }
+    return null;
+  }
+  const float=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2});
+  const place=s=>s.normalize('NFKC').toLocaleLowerCase('ru-RU').replace(/[ё]/g,'е').replace(/[.\s-]+/g,'');
+  function renderBudget(){
+    const v=raw('calc-budget'), budget=parse(v);
+    if(!v){text('calc-budget-result','Введите бюджет, чтобы проверить предел цены.');return;}
+    if(!Number.isFinite(budget)||budget<=0||budget>payLimit){text('calc-budget-result','Укажите бюджет больше 0 и не выше 1 млрд ₽.');return;}
+    if(!ctx||!ctx.budgetValid){text('calc-budget-result','Сначала заполните данные авто, даты и курсы в калькуляторе. Цену авто можно оставить пустой.');return;}
+    const {p,currency,destination,deliveryPreset,exampleMode}=ctx;
+    if(!destination||Object.keys(COSTS).some(k=>p[k]===null)||p.elig!=='yes'){
+      text('calc-budget-result','Укажите город выдачи, все расходы и подтвердите условия утильсбора. Если расхода нет или он уже включён в другую строку, укажите 0.');return;
+    }
+    if(p.cv!==null){
+      text('calc-budget-result','Задана отдельная таможенная стоимость. Для поиска предела цены её нельзя считать фиксированной: очистите это поле, если допустимо оценить её по цене оплаты.');return;
+    }
+    const offer=budgetPrice(p,budget);
+    if(!offer){text('calc-budget-result','При этих курсах и расходах автомобиль с положительной ценой не помещается в бюджет.');return;}
+    el('calc-budget-result').innerHTML=
+      '<strong>'+(exampleMode?'Учебный сценарий. ':'')+'Максимальная цена по сценарию: '+float(offer.price)+' '+escapeText(currency)+'</strong> (покупка ≈ '+fmt(offer.result.pay)+'). Смета до места выдачи '+escapeText(destination)+': '+fmt(offer.result.total)+'. '+
+      'Таможенная стоимость оценена по цене оплаты. '+(deliveryPreset?'Доставка взята по ориентиру. ':'')+(offer.result.reserve?'Резерв учтён. ':'')+
+      (offer.limited?'Достигнут верхний предел расчёта. ':'')+
+      (ageGroup(p.built,p.filed)===3?'На границах пошлины более низкая цена не всегда даёт меньший итог. Пересчитайте конкретный лот. ':'')+
+      'Это ориентир по введённым данным, не подтверждённая цена покупки.';
+  }
+  function renderLots(){
+    const q=[lots.a,lots.b], box=el('calc-lot-out');
+    el('calc-keep-a').disabled=!ctx?.r;
+    el('calc-keep-b').disabled=!ctx?.r;
+    el('calc-clear-lots').disabled=!q.some(Boolean);
+    if(!q.some(Boolean)){box.innerHTML='';return;}
+    const card=(a,id)=>{
+      if(!a)return '<div class="calc-compare-card"><strong>Вариант '+id+'</strong><p>Ещё не добавлен.</p></div>';
+      return '<div class="calc-compare-card"><strong>'+id+' · '+escapeText(a.name)+'</strong><dl>'+
+        [['Маршрут',a.route],['Оформление',a.spec],['Цена авто',a.price],['Таможенные платежи'+(a.noUtil?' без утильсбора':''),fmt(a.customs)],
+          [a.incomplete?'Учтённая сумма, не итог':'Предварительный итог',fmt(a.total)],
+          ['Что проверить',[a.risk,a.incomplete?'Не учтено: '+a.missing+'.':'',a.preset?'Доставка взята по ориентиру.':'',a.example?'Учебный пример.':''].filter(Boolean).join(' ')||'Проверьте историю и состояние до оплаты.']
+        ].map(([label,v])=>'<dt>'+escapeText(label)+'</dt><dd>'+escapeText(v)+'</dd>').join('')+'</dl></div>';
+    };
+    box.innerHTML='<div class="calc-compare-grid">'+card(q[0],'А')+card(q[1],'Б')+'</div>';
+    if(!q.every(Boolean))return;
+    const [a,b]=q, issues=[];
+    if(!a.place||!b.place||a.place!==b.place)issues.push('Города выдачи различаются или не указаны.');
+    if(a.incomplete||b.incomplete)issues.push('В одной или обеих сметах не хватает расходов.');
+    if(a.example!==b.example)issues.push('Учебный пример нельзя напрямую сравнивать с реальной сметой.');
+    const warning=issues.length>0;
+    const delta=money(b.total-a.total), label=delta===0?'Ориентиры совпадают.':(delta<0?'Вариант Б':'Вариант А')+' дешевле по смете на '+fmt(Math.abs(delta))+'.';
+    box.innerHTML+='<p class="calc-compare-note">'+escapeText(warning?issues.join(' ')+' Разницу не показываем.':label+' Сверьте даты, курсы, доставку и состояние авто.')+'</p>';
+  }
+  function saveLot(key){
+    if(!ctx?.r)return;
+    const {p,r,currency,destination,exampleMode,routeText,deliveryPreset}=ctx, id=key==='a'?'А':'Б';
+    const missing=[...(r.u===null?['утильсбор']:[]),...r.missing.map(k=>COSTS[k].toLocaleLowerCase('ru-RU')),...(destination?[]:['город выдачи'])];
+    lots[key]={
+      name:raw('calc-lot-name')||'Без названия',risk:raw('calc-lot-risk'),
+      route:routeText||'Маршрут не выбран',spec:float(p.cc)+' см³ · '+float(p.kw100/100)+' кВт · '+dd(p.filed),
+      price:float(p.price)+' '+currency+' ≈ '+fmt(r.pay),customs:r.customs,total:r.total,
+      noUtil:r.u===null,incomplete:missing.length>0,missing:missing.join(', '),place:place(destination),example:exampleMode,preset:deliveryPreset,
+    };
+    text('calc-lot-status','Вариант '+id+' сохранён из текущей сметы.');
+    renderLots();
+  }
+  function renderBoundaries(){
+    const out=el('calc-boundary-out');
+    if(!ctx?.r){out.textContent='Заполните данные авто, курс и даты, чтобы проверить пороги.';return;}
+    const {p,r}=ctx, notes=[];
+    const dates=(base,focus)=>base&&Math.min(Math.abs(+focus-+base),Math.abs(+focus-+base-day))<=21*day;
+    const customDifference=(a,b)=>'Изменение таможенных платежей: '+signed(money(b.customs-a.customs))+'.';
+    for(const n of [3,5]){
+      const a=anniversary(p.built,n),b=new Date(+a+day),lag=+p.udate-+p.filed,u1=new Date(+a+lag),u2=new Date(+b+lag);
+      if(dates(a,p.filed)&&[a,b,u1,u2].every(goodYear)){
+        const base=evaluate({...p,filed:a,udate:u1}),later=evaluate({...p,filed:b,udate:u2});
+        notes.push('Возраст '+n+' лет: '+dd(a)+' — последний день прежней группы, '+dd(b)+' — следующий диапазон. '+customDifference(base,later)+(lag?' Сохранили интервал между декларацией и уплатой утильсбора.':''));
+      }
+      if(r.u!==null&&lag>0&&dates(a,p.udate)&&+a>=+p.filed&&[a,b].every(goodYear)){
+        const base=evaluate({...p,udate:a}),later=evaluate({...p,udate:b});
+        notes.push('Дата утильсбора отдельно: '+dd(a)+' — '+fmt(base.u)+', '+dd(b)+' — '+fmt(later.u)+'.');
+      }
+    }
+    const beforeYear=new Date(Date.UTC(2026,11,31)),afterYear=new Date(Date.UTC(2027,0,1));
+    if(r.u!==null&&dates(beforeYear,p.udate)){
+      const lag=+p.udate-+p.filed;
+      const fixed=+p.filed<=+beforeYear;
+      const f1=fixed?p.filed:new Date(+beforeYear-lag),f2=fixed?p.filed:new Date(+afterYear-lag);
+      if([f1,f2].every(d=>goodYear(d)&&d>=p.built)){
+        const a=evaluate({...p,filed:f1,udate:beforeYear}),b=evaluate({...p,filed:f2,udate:afterYear});
+        if(a.u!==b.u)notes.push('Переход на ставки 2027 года: утильсбор на '+dd(beforeYear)+' — '+fmt(a.u)+', на '+dd(afterYear)+' — '+fmt(b.u)+'.'+(fixed?'':' Смещаем декларацию вместе с датой уплаты.'));
+      }
+    }
+    if(r.u!==null){
+      for(const k of KW_CAPS.filter(v=>Number.isFinite(v)&&Math.abs(p.kw100-v)<=200)){
+        const a=evaluate({...p,kw100:k}),b=evaluate({...p,kw100:k+1});
+        if(a.u!==b.u)notes.push('Граница '+float(k/100)+' кВт: при '+float(k/100)+' кВт утильсбор '+fmt(a.u)+', при '+float((k+1)/100)+' кВт — '+fmt(b.u)+'. Мощность берите из документов.');
+      }
+    }
+    if(!notes.length)notes.push('В пределах 21 дня и 2 кВт переключения ставок не найдено по введённым данным.');
+    if(r.u===null)notes.push('Условия утильсбора не подтверждены. Пороги этого сбора не проверялись.');
+    out.innerHTML='<ul class="calc-boundary-list">'+notes.map(s=>'<li>'+escapeText(s)+'</li>').join('')+'</ul>';
+  }
+  el('calc-budget').addEventListener('input',renderBudget);
+  el('calc-keep-a').addEventListener('click',()=>saveLot('a'));
+  el('calc-keep-b').addEventListener('click',()=>saveLot('b'));
+  el('calc-clear-lots').addEventListener('click',()=>{lots.a=lots.b=null;text('calc-lot-status','Сравнение очищено.');renderLots();});
+  return {sync(s){ctx=s;renderBudget();renderLots();renderBoundaries();}};
+})();
 function draw(){
   const currency=raw('currency'),mode=raw('route'),filed=date(raw('filed')),built=date(raw('built')),ud=date(raw('util-date')),udate=ud??filed;
   const rroute=getRoute(),hub=getHub(),dest=raw('destination'),destination=hub?(dest==='moscow'?'Москва':dest==='hub'?hub.name:dest==='custom'?raw('destination-name'):''):'';
@@ -489,11 +818,10 @@ function draw(){
   doc('total').textContent='—';doc('context').textContent='';doc('res-type').textContent='Предварительная смета';br.innerHTML='';detail.hidden=true;comp.hidden=true;off.hidden=true;stages.hidden=true;
   status.className='flag';
   const positive=(v,max)=>Number.isFinite(v)&&v>0&&v<=max;
-  if(mode!=='personal'){status.textContent=mode==='manual'?'Для гибрида, электромобиля или другого оформления нужен отдельный расчёт. Уточните тип силовой установки и мощность по документам: не подставляйте пиковую мощность вместо 30-минутной.':'Выберите условия ввоза в шаге 1.';return;}
+  if(mode!=='personal'){calcTools.sync(null);status.textContent=mode==='manual'?'Для гибрида, электромобиля или другого оформления нужен отдельный расчёт. Уточните тип силовой установки и мощность по документам: не подставляйте пиковую мощность вместо 30-минутной.':'Выберите условия ввоза в шаге 1.';return;}
   const errors=[];
   if(!getRoute())errors.push('страну покупки');
-  if(!positive(p.price,1e12)||priceNeedsReview)errors.push('цену авто в '+currency);
-  if(!positive(rate,1e6)||money(p.price*rate)>1e9||money(p.price*rate)<=0)errors.push('курс оплаты (₽ за единицу валюты)');
+  if(!positive(rate,1e6))errors.push('курс оплаты (₽ за единицу валюты)');
   if(!positive(eur,1e5))errors.push('курс евро ЦБ');
   if(!Number.isInteger(p.cc)||!positive(p.cc,20000))errors.push('объём двигателя целым числом');
   if(!positive(p.kw100,999999))errors.push('мощность в кВт, до двух знаков после запятой');
@@ -504,11 +832,15 @@ function draw(){
   if(!Number.isFinite(p.rs)||p.rs>100)errors.push('резерв от 0 до 100%');
   if(!Number.isFinite(p.extra)||p.extra>1e9)errors.push('дополнительные расходы в стране покупки');
   for(const [key,label] of Object.entries(COSTS))if(p[key]!==null&&(!Number.isFinite(p[key])||p[key]>1e9))errors.push(label.toLowerCase());
-  if(errors.length){status.className='flag warn';status.textContent='Проверьте или заполните: '+errors.join(', ')+'.';return;}
+  const budgetValid=errors.length===0;
+  if(!positive(p.price,1e12)||priceNeedsReview||money(p.price*rate)>1e9||money(p.price*rate)<=0)errors.push('цену авто в '+currency+' в пределах расчёта');
+  const toolInputs={p,currency,destination,exampleMode,deliveryPreset,budgetValid};
+  if(errors.length){calcTools.sync(toolInputs);status.className='flag warn';status.textContent='Проверьте или заполните: '+errors.join(', ')+'.';return;}
   const r=evaluate(p),partial=r.u===null||r.missing.length>0;
   doc('res-type').textContent=exampleMode?(partial?'Учебный пример · не все расходы учтены':'Учебный пример · условные курсы и расходы'):(partial?'Промежуточная сумма · не все расходы учтены':'Предварительная смета со всеми введёнными расходами');
   doc('total').textContent=fmt(r.total);
   const routeText=[rroute.market,hub?.name,dest==='hub'&&destination?'самовывоз':destination].filter(Boolean).join(' → ');
+  calcTools.sync({...toolInputs,r,routeText});
   doc('context').textContent=routeText+' · декларация '+dd(filed)+' · возраст '+AGE_TEXT[r.age]+(r.ua!==r.age||+filed!==+udate?' · утильсбор на '+dd(udate)+', '+AGE_TEXT[r.ua]:'');
   const toHub=money(r.pay+r.customs+(p.log??0)+(p.broker??0)+p.extra);
   const hubComplete=r.u!==null&&p.log!==null&&p.broker!==null;
@@ -581,12 +913,382 @@ for(const a of document.querySelectorAll('.pay')){
     e.preventDefault();})}
 if(CONFIG.email){const p=document.getElementById('contacts');p.append(document.createElement('br'),'Почта: ');const a=document.createElement('a');a.href='mailto:'+CONFIG.email;a.textContent=CONFIG.email;p.append(a)}
 
-document.getElementById('rq').addEventListener('submit',e=>{e.preventDefault();
-  const t=`Заявка на разбор авто\nИмя: ${rn.value}\nКонтакт: ${rc.value}\nГород: ${rcity.value||'-'}\nАвто: ${rl.value}`;
-  document.getElementById('rqt').value=t;document.getElementById('rqd').style.display='block';
-  document.getElementById('rqm').textContent=CONFIG.email?'Почта: '+CONFIG.email+'. Telegram: @chestny_raschet_auto_bot':'Отправьте в Telegram-бот @chestny_raschet_auto_bot'});
-document.getElementById('rqc').addEventListener('click',()=>{const t=document.getElementById('rqt');navigator.clipboard?.writeText(t.value).then(()=>{document.getElementById('rqc').textContent='Скопировано'}).catch(()=>{t.select()})});
+
 }
+</script>
+<script>
+(() => {
+  'use strict';
+  const section = document.getElementById('zayavka');
+  const form = document.getElementById('chri-form');
+  if (!section || !form) return;
+  const get = name => section.querySelector('#chri-' + name);
+  const modeButtons = Array.from(section.querySelectorAll('[data-chri-pick]'));
+  const inputs = ['url','source','car','market','city','budget','spec','flex','facts','calc-text'];
+  const data = {
+    smeta: {
+      title:'Смета по объявлению',
+      nextTitle:'Что входит в смету',
+      nextDesc:'Цена из объявления - только первая строка. Нужен итог до вашего города и список расходов, которых ещё нет в смете.',
+      list:['Цена выкупа и курс с указанием даты','Маршрут, международная логистика и доставка по России','Пошлина, таможенный сбор, утильсбор, брокер и оформление','Вознаграждение, прочие расходы и статус каждой суммы'],
+      evidence:{lot:'Объявление, цена и валюта',tech:'Дата выпуска, объём и мощность по документам',route:'Маршрут и стоимость перевозки',terms:'Условия оформления и применения утильсбора'},
+      facts:'Что уже известно'
+    },
+    review: {
+      title:'Проверка чужой сметы',
+      nextTitle:'Что проверяем в расчёте',
+      nextDesc:'Можно прислать строки в свободной форме. Название компании и личные данные не нужны.',
+      list:['Правильно ли сложены расходы и тот ли указан город выдачи','Что взяли за основу: курс, дата, параметры авто и условия ввоза','Какие строки уже подтверждены, а каких расходов или оговорок не хватает'],
+      evidence:{prices:'Постатейная смета в письменном виде',tech:'Дата выпуска, объём и мощность по документам',route:'Маршрут, цена перевозки и город выдачи',terms:'Срок цены, перечень исключений и получатели платежей'}
+    },
+    report: {
+      title:'Проверка перед бронью',
+      nextTitle:'Что должно быть ясно до оплаты',
+      nextDesc:'Подготовим запрос на проверку. Форма сама не проверяет лот, продавца или реквизиты.',
+      list:['VIN, дата выпуска, наличие лота, история и отчёт осмотра','Кому и за что платить: сторона договора, получатель и счёт','Правила отмены и возврата, актуальная цена, маршрут и документы','Что проверено, что неизвестно и с чем пока нельзя идти к оплате'],
+      evidence:{lot:'VIN, дата выпуска и письменное подтверждение наличия',condition:'Отчёт осмотра или история по VIN',payee:'Договор, счёт и идентификация получателя',refund:'Письменные условия отмены и возврата',route:'Маршрут, сроки, ввоз и документы'},
+      facts:'Что уже проверяли по этому лоту'
+    },
+    selection: {
+      title:'Подбор по бюджету',
+      nextTitle:'От чего зависит короткий список',
+      nextDesc:'Заявка фиксирует бюджет и критерии. Она не обязывает вас к покупке и не обещает наличие вариантов.',
+      list:['До какого города и в какой бюджет нужно уложиться','Возраст, пробег, кузов, привод, состояние и комплектация','Что строго обязательно, а где возможна альтернатива','Как отличить вариант в бюджете от предложения с недостающими расходами'],
+      evidence:{}
+    }
+  };
+  let mode = 'smeta';
+  const marked = Object.create(null);
+  const limits = {'url':400,'source':1800,'car':125,'city':96,'budget':20,'spec':700,'flex':180,'facts':850,'calc-text':1600};
+  function tidy(str, max=2000) {
+    return String(str ?? '').replace(/\r\n?/g,'\n')
+      .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,'')
+      .replace(/[\t ]+$/gm,'').trim().slice(0,max);
+  }
+  const val = name => tidy(get(name).value,limits[name]);
+  const validMode = name => Object.prototype.hasOwnProperty.call(data, name);
+  function clearResult() {
+    const result = get('result');
+    if (result.hidden) return;
+    result.hidden = true;
+    get('output').value = '';
+    document.dispatchEvent(new CustomEvent('chestny:intake-clear'));
+  }
+  function clearErrors() {
+    for (const key of inputs) get(key).setCustomValidity('');
+    get('error').hidden = true;
+    get('error').textContent = '';
+  }
+  function asList(node, items) {
+    const rows = items.map(entry => {
+      const row = document.createElement('li');
+      row.textContent = entry;
+      return row;
+    });
+    node.replaceChildren(...rows);
+  }
+  function updateUrlRequirement() {
+    const needsUrl = mode === 'smeta' && !val('calc-text');
+    get('url').required = needsUrl;
+    section.querySelector('[data-chri-url-tag]').textContent = needsUrl ? '' : 'необязательно';
+  }
+  function selectMode(name) {
+    if (!validMode(name)) return;
+    mode = name;
+    const spec = data[mode];
+    clearErrors();
+    clearResult();
+    for (const tab of modeButtons) tab.setAttribute('aria-pressed',String(tab.dataset.chriPick === mode));
+    section.querySelectorAll('[data-chri-modes]').forEach(field => {
+      const visible = field.dataset.chriModes.split(/\s+/).includes(mode);
+      field.hidden = !visible;
+      field.querySelectorAll('input,textarea,select').forEach(el => { el.disabled = !visible; });
+    });
+    updateUrlRequirement();
+    get('budget').required = mode === 'selection';
+    get('spec').required = mode === 'selection';
+    section.querySelector('[data-chri-budget-tag]').textContent = mode==='selection' ? '' : 'необязательно';
+    section.querySelector('[data-chri-car-label]').textContent = mode==='selection' ? 'Модель или класс авто' : 'Марка, модель, год';
+    section.querySelector('[data-chri-source-label]').textContent = mode==='report' ? 'Данные лота и условия брони' : 'Строки расчёта или предложение';
+    get('source').placeholder = mode === 'report'
+      ? 'Площадка и номер лота, запрошенная сумма, что обещают и как отменить бронь…'
+      : 'Цена, доставка, пошлина, утильсбор, оформление, услуги…';
+    const factsHeading = section.querySelector('[data-chri-facts-label]');
+    const optional = document.createElement('small');
+    optional.textContent = 'необязательно';
+    factsHeading.replaceChildren(document.createTextNode((spec.facts || 'Дополнительные сведения') + ' '),optional);
+    get('next-title').textContent = spec.nextTitle;
+    get('next-desc').textContent = spec.nextDesc;
+    asList(get('next-list'),spec.list);
+    marked[mode] ||= new Set();
+    const boxes = Object.entries(spec.evidence).map(([key, title]) => {
+      const tag = document.createElement('label');
+      const box = document.createElement('input');
+      tag.className = 'chri-check';
+      box.type = 'checkbox';
+      box.dataset.chriEvidence = key;
+      box.checked = marked[mode].has(key);
+      tag.append(box,document.createTextNode(title));
+      return tag;
+    });
+    get('evidence').replaceChildren(...boxes);
+  }
+  function invalid(name, message) {
+    const field = get(name);
+    field.setCustomValidity(message);
+    get('error').textContent = message;
+    get('error').hidden = false;
+    field.reportValidity();
+  }
+  function publicUrl(s) {
+    try{
+      const parsed = new URL(s);
+      return ['http:','https:'].includes(parsed.protocol) && !parsed.username && !parsed.password &&
+        /\./.test(parsed.hostname) && !/[\s<>]/.test(s) && s.length <= 400;
+    } catch { return false; }
+  }
+  function parseBudget(s) {
+    const simple = s.replace(/[\s\u00a0\u202f]/g,'').replace(/(?:₽|руб\.?|RUB)$/iu,'');
+    if (!/^[0-9]{1,10}$/.test(simple)) return null;
+    const amount = Number(simple);
+    return amount > 0 && amount <= 999999999 ? amount : null;
+  }
+  const moneyFormat = new Intl.NumberFormat('ru-RU');
+  function makeDraft(event) {
+    event.preventDefault();
+    clearErrors();
+    const spec = data[mode];
+    const city = val('city');
+    if (!city) return invalid('city','Укажите город выдачи.');
+    const url = !get('url').disabled ? val('url') : '';
+    if (url && !publicUrl(url)) return invalid('url','Вставьте публичную ссылку на объявление, начиная с https:// или http://.');
+    const calcText = val('calc-text');
+    if (mode==='smeta' && !url && !calcText) return invalid('url','Добавьте ссылку на публичное объявление.');
+    const source = !get('source').disabled ? val('source') : '';
+    if (['review','report'].includes(mode) && !url && !source) return invalid('source', mode==='review'
+      ? 'Укажите ссылку или вставьте строки сметы.' : 'Добавьте ссылку или опишите, что продавец сообщил по лоту.');
+    const budgetRaw = val('budget');
+    const budget = budgetRaw ? parseBudget(budgetRaw) : null;
+    if ((budgetRaw && budget===null) || (mode==='selection' && budget===null)) return invalid('budget','Введите бюджет в рублях целым числом, например 2 500 000.');
+    const requirements = mode==='selection' ? val('spec') : '';
+    if (mode==='selection' && !requirements) return invalid('spec','Укажите хотя бы одно обязательное требование.');
+    const car = val('car');
+    const market = val('market');
+    const facts = !get('facts').disabled ? val('facts') : '';
+    const msg = ['Честный расчёт авто: '+spec.title, '', 'Город выдачи: '+city];
+    if (market) msg.push('Рынок: '+market);
+    if (car) msg.push((mode==='selection'?'Модель или класс: ':'Авто: ')+car);
+    if (budget !== null) msg.push('Бюджет до города: '+moneyFormat.format(budget)+' ₽');
+    if (url) msg.push('Публичная ссылка: '+url);
+    if (source) msg.push('', (mode==='review'?'Разбивка по данным компании:':'Предложение по лоту и условия брони:'),source);
+    if (facts) msg.push('', 'Данные от меня, требуют проверки:',facts);
+    if (requirements) msg.push('', 'Обязательно:',requirements);
+    const flex = mode==='selection' ? val('flex') : '';
+    if (flex) msg.push('Можно обсуждать: '+flex);
+    if (calcText) msg.push('', 'Предварительный расчёт с сайта (не подтверждение цены):',calcText);
+    const entries = Object.entries(spec.evidence);
+    if (entries.length) {
+      const present = entries.filter(([key])=>marked[mode].has(key)).map(([,title])=>title);
+      const missing = entries.filter(([key])=>!marked[mode].has(key)).map(([,title])=>title);
+      msg.push('', 'Есть на руках по моим данным: '+(present.length?present.join('; '):'пока ничего не отметил(а)')+'.');
+      if (missing.length) msg.push('Не подтверждено или нужно запросить: '+missing.join('; ')+'.');
+    }
+    msg.push('', 'Что прошу проверить:');
+    const requests = {
+      smeta:'Разложить расходы по строкам до города выдачи, отметить подтверждённое, предварительное и то, что ещё не включено.',
+      review:'Проверить, сходятся ли цифры, какие расходы пропущены, на чём основаны курс и платежи и что спросить перед оплатой.',
+      report:'Отдельно проверить лот, продавца, получателя, возврат и риски. Указать, чего не хватает до безопасного решения. Это запрос на проверку, не бронь.',
+      selection:'Предложить подходящие варианты или альтернативы только при подтверждённых параметрах. Если расходы не полные, показать, что ещё надо подтвердить. Пока это запрос, не заказ.'
+    };
+    msg.push(requests[mode]);
+    get('output').value = msg.join('\n');
+    get('result').hidden = false;
+    get('copy-status').textContent = 'Скопируйте текст и отправьте его сами через контакты проекта.';
+    get('result-title').focus();
+    document.dispatchEvent(new CustomEvent('chestny:intake-ready',{detail:{intent:mode}}));
+  }
+  async function copyDraft() {
+    const output = get('output');
+    if (!output.value || get('result').hidden) return;
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('clipboard not available');
+      await navigator.clipboard.writeText(output.value);
+      get('copy-status').textContent = 'Текст скопирован. Ничего не отправлено.';
+    } catch {
+      output.focus();
+      output.select();
+      get('copy-status').textContent = 'Текст выделен. Используйте команду «Скопировать» на устройстве.';
+    }
+  }
+  function prefill(obj) {
+    if (!obj || typeof obj !== 'object') return;
+    for (const name of inputs) {
+      const key = name === 'calc-text' ? 'calcText' : name;
+      if (!Object.prototype.hasOwnProperty.call(obj,key)) continue;
+      const field = get(name);
+      let s = tidy(obj[key], limits[name]);
+      if (name==='market') s = ({cn:'Китай',kr:'Корея'})[s] || s;
+      if (name==='calc-text') {
+        get('calc-box').hidden = !s;
+        get('calc-box').open = !!s;
+      }
+      field.value = s;
+    }
+    clearErrors();
+    clearResult();
+    updateUrlRequirement();
+  }
+  modeButtons.forEach(b=>b.addEventListener('click',()=>selectMode(b.dataset.chriPick)));
+  form.addEventListener('submit',makeDraft);
+  form.addEventListener('input',()=>{
+    clearErrors();
+    clearResult();
+    updateUrlRequirement();
+  });
+  get('evidence').addEventListener('change',event=>{
+    const key = event.target.dataset.chriEvidence;
+    if (!key) return;
+    if (event.target.checked) marked[mode].add(key);
+    else marked[mode].delete(key);
+    clearResult();
+  });
+  get('copy').addEventListener('click',copyDraft);
+  document.addEventListener('click',event=>{
+    const trigger = event.target instanceof Element && event.target.closest('[data-intake-mode]');
+    if (!trigger || !validMode(trigger.dataset.intakeMode)) return;
+    selectMode(trigger.dataset.intakeMode);
+  });
+  selectMode(mode);
+  get('prepare').disabled = false;
+  window.ChestnyIntake = Object.freeze({
+    open(name,preset) {
+      if (!validMode(name)) return false;
+      selectMode(name);
+      prefill(preset);
+      section.scrollIntoView({block:'start'});
+      const tab = modeButtons.find(b=>b.dataset.chriPick===name);
+      if (tab) tab.focus({preventScroll:true});
+      return true;
+    }
+  });
+})();
+</script>
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id);
+const txt=id=>$(id)?.textContent.trim()||'';
+const val=id=>$(id)?.value.trim()||'';
+const bot='https://t.me/chestny_raschet_auto_bot';
+const panel=$('cr-share');
+if(!panel)return;
+const state=$('cr-share-state');
+const pricing=$('calc-result');
+function snapshot(){
+  const total=txt('total');
+  if(!total||total==='—'||$('milestones').hidden)return null;
+  const stages=[...$('milestones').children].map(n=>[...n.children].map(x=>x.textContent.trim()).filter(Boolean).join(' · '));
+  const details=txt('calc-status');
+  const omissions=details.split(/(?<=[.!?])\s+/u).filter(x=>/не включ|не учт|проверьте сумму/i.test(x));
+  const ctx=txt('context');
+  const market=val('market')==='cn'?'Китай':val('market')==='kr'?'Корея':'';
+  const city=val('destination')==='moscow'?'Москва':val('destination')==='hub'?$('hub')?.selectedOptions[0]?.textContent.trim():val('destination-name');
+  const currency=val('currency'), rate=currency==='RUB'?'Оплата в рублях':(val('rate')+' ₽ за 1 '+currency);
+  const until=val('cr-share-until');
+  const untilText=currency==='RUB'?'':until?' · срок по данным пользователя: '+until.split('-').reverse().join('.'):' · срок не подтверждён';
+  const rateLine='Курс оплаты: '+rate+untilText+'.';
+  const lines=[txt('res-type')+': '+total,ctx,...stages,rateLine,details,'Проверьте курс и тарифы перед оплатой.'];
+  const car=val('cr-share-car');
+  const text=['Честный расчёт авто', car,...lines].filter(Boolean).join('\n');
+  return {total,stages,details,omissions,ctx,market,city,rateLine,car,text,type:txt('res-type')};
+}
+function update(){const visible=Boolean(snapshot());if(panel.hidden===visible)panel.hidden=!visible;}
+const expiry=$('cr-share-until');
+$('f').addEventListener('input',e=>{if(['rate','currency','market'].includes(e.target.id))expiry.value='';});
+$('f').addEventListener('change',e=>{if(['rate','currency','market'].includes(e.target.id))expiry.value='';});
+for(const k of ['reset','clear'])$(k).addEventListener('click',()=>{expiry.value='';});
+new MutationObserver(update).observe(pricing,{childList:true,subtree:true,characterData:true});
+update();
+async function copy(s){
+ try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(s.text);state.textContent='Смета скопирована.';}
+ catch{
+  let t=$('cr-share-fallback');
+  if(!t){t=document.createElement('textarea');t.id='cr-share-fallback';t.readOnly=true;t.setAttribute('aria-label','Текст для копирования');panel.append(t);}
+  t.value=s.text;t.focus();t.select();state.textContent='Выделил текст. Скопируйте его вручную.';
+ }
+}
+$('cr-share-copy').addEventListener('click',()=>{const s=snapshot();if(s)copy(s);});
+$('cr-share-req').addEventListener('click',()=>{
+ const s=snapshot();if(!s)return;
+ const p={market:s.market,city:s.city||'',car:s.car,calcText:s.text};
+ if(window.ChestnyIntake?.open)window.ChestnyIntake.open('smeta',p);
+ location.hash='zayavka';
+});
+function wrap(g,text,w){
+ const a=[];
+ for(const para of text.split('\n')){
+  let line='';
+  for(let word of para.split(/\s+/u).filter(Boolean)){
+   if(g.measureText(word).width>w){
+    if(line){a.push(line);line='';}
+    let part='';
+    for(const char of Array.from(word)){if(g.measureText(part+char).width>w){a.push(part);part='';}part+=char;}line=part;continue;
+   }
+   if(line&&g.measureText(line+' '+word).width>w){a.push(line);line='';}
+   line+=(line?' ':'')+word;
+  }
+  if(line)a.push(line);
+ }
+ return a;
+}
+$('cr-share-png').addEventListener('click',()=>{
+ const s=snapshot();if(!s)return;
+ const c=document.createElement('canvas'),g=c.getContext('2d');
+ if(!g){state.textContent='Не удалось сделать PNG. Можно скопировать текст сметы.';return;}
+ const blocks=[
+  ['ЧЕСТНЫЙ РАСЧЁТ АВТО',26,700,'#b4e8cc',34,22],
+  [s.car||'Смета ввоза автомобиля',47,750,'#fff',57,18],
+  [s.ctx,28,500,'#d6e1f1',38,25],
+  [s.type.toUpperCase(),26,700,'#b4e8cc',35,4],
+  [s.total,62,750,'#fff',76,19],
+  ...s.stages.map(x=>[x,28,600,'#edf4ff',39,17]),
+  [s.rateLine,26,500,'#d6e1f1',36,17],
+  [s.omissions.length?s.omissions.join(' '):'Учтены только расходы, введённые в калькулятор.',27,650,'#ffdcaa',38,17],
+  ['Перед оплатой проверьте курс и тарифы · chestnyraschet.ru',24,550,'#b4e8cc',33,0]
+ ];
+ const font=(size,w)=>w+' '+size+'px Arial,sans-serif';
+ const layout=blocks.map(([t,size,weight,color,lh,gap])=>{g.font=font(size,weight);return {lines:wrap(g,t,944),size,weight,color,lh,gap};});
+ c.width=1080;c.height=130+layout.reduce((n,b)=>n+b.lines.length*b.lh+b.gap,0);
+ const gradient=g.createLinearGradient(0,0,1080,c.height);gradient.addColorStop(0,'#101f3f');gradient.addColorStop(1,'#07152b');g.fillStyle=gradient;g.fillRect(0,0,c.width,c.height);
+ g.fillStyle='#5bd39e';g.fillRect(0,0,c.width,12);
+ let y=62;g.textBaseline='top';
+ for(const b of layout){g.font=font(b.size,b.weight);g.fillStyle=b.color;for(const line of b.lines){g.fillText(line,66,y);y+=b.lh;}y+=b.gap;}
+ c.toBlob(blob=>{
+  if(!blob){state.textContent='Не получилось сохранить PNG. Можно скопировать смету.';return;}
+  const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download='chestny-raschet.png';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);
+  state.textContent='Карточка скачана. Её можно вложить в сообщение Telegram.';
+ },'image/png');
+});
+document.addEventListener('chestny:intake-ready',e=>{
+ if(!$('chri-output')?.value)return;
+ let box=$('cr-tg-handoff');
+ if(!box){
+  box=document.createElement('div');box.id='cr-tg-handoff';box.className='cr-tg-handoff';
+  const a=document.createElement('a');a.href=bot;a.target='_blank';a.rel='noopener noreferrer';a.className='btn o';a.textContent='Открыть бота в Telegram';
+  const p=document.createElement('p');p.className='hint';p.textContent='Скопируйте готовый текст, откройте бота, выберите «Разбор вашего авто» и вставьте заявку одним сообщением. Сайт сам ничего не отправляет.';
+  box.append(a,p);
+  const host=$('chri-result');if(host)(host.querySelector('.chr-intake-actions')||host).append(box);
+ }
+});
+})();
+document.getElementById('cr-budget-req').addEventListener('click',()=>{
+ const v=id=>document.getElementById(id)?.value.trim()||'';
+ const d=v('destination');
+ const p={market:v('market'),car:v('calc-lot-name'),budget:v('calc-budget'),city:d==='moscow'?'Москва':d==='hub'?document.getElementById('hub').selectedOptions[0]?.value?document.getElementById('hub').selectedOptions[0].textContent.trim():'':v('destination-name')};
+ window.ChestnyIntake?.open('selection',p);location.hash='zayavka';
+});
+
 </script>
 </body>
 </html>
