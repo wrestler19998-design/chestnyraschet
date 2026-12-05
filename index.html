@@ -97,57 +97,78 @@ a{color:inherit}
 </div></section>
 
 <style>
-.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,3vw,40px);margin-top:22px;align-items:start}
-.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.calc{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-top:20px;align-items:start}
+.form{display:grid;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2.7vw,24px)}
 .form .full{grid-column:1/-1}
-label{display:block;font-size:14px;font-weight:500;margin-bottom:5px}
-input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Inter,sans-serif}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+input,select,textarea{width:100%;min-height:46px;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Inter,sans-serif}
 textarea{min-height:96px;resize:vertical}
 .hint{font-size:13px;color:var(--mute);margin-top:4px}
-.seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg button{flex:1;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
-.res{position:sticky;top:76px;border-radius:14px;background:var(--navy);color:#fff;padding:22px}
-.res .years{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.res .y span{font-size:14px;color:#c7d2ea}
-.res .y b{display:block;font:800 clamp(23px,2.2vw,32px) "Inter Tight",sans-serif;white-space:normal;overflow-wrap:anywhere}
-.res .note{font-size:14px;color:#c7d2ea;margin:10px 0 14px}
-.res .row{border-color:#2a3d73;color:#e9eef8}
-.res .row .bar{background:#1d3166}.res .row .bar i{background:#7fa2ff}
-.flag{margin-top:14px;padding:10px 12px;border-radius:9px;font-size:14px;background:#1b2d5c}
-.flag.ok{background:#14432f}.flag.warn{background:#5a2620}
-@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}.res{position:static}}
-@media(max-width:480px){.form,.res .years{grid-template-columns:minmax(0,1fr)}}
+.hint a{text-underline-offset:2px}
+.calc-actions{display:flex;gap:10px;flex-wrap:wrap}
+.calc-step{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.calc-step legend{font-size:17px;font-weight:800;margin-bottom:10px}
+.calc-step+.calc-step,.calc-more{border-top:1px solid var(--line);padding-top:14px}
+.calc-more summary,.res summary{cursor:pointer;font-weight:600;min-height:32px}
+.calc-more .calc-step{margin-top:12px}
+.res{position:sticky;top:76px;border-radius:16px;background:var(--navy);color:#fff;padding:clamp(16px,2.6vw,24px)}
+.res .total{display:block;font:800 clamp(30px,4vw,47px) "Inter Tight",sans-serif;line-height:1.1;margin:6px 0;overflow-wrap:anywhere}
+.res .note{font-size:14px;color:#d6e0f4;margin:6px 0 12px}
+.res .line{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #38507a;padding:8px 0;font-size:14px}
+.res .line b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.res details{border-top:1px solid #38507a;margin-top:8px;padding-top:8px}
+.res .flag{background:#1c3969;padding:9px 11px;border-radius:8px;margin:10px 0;font-size:14px}
+.res .flag.warn{background:#662d22}
+.res [hidden],.form [hidden]{display:none!important}
+.calc-jump{display:none}
+@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}.res{position:static;scroll-margin-top:65px}.calc-jump{display:inline-flex}}
+@media(max-width:430px){.calc-step{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="calc"><div class="wrap">
-<h2>Калькулятор цены под ключ</h2>
-<p class="lead">Предварительная смета: пошлина, утильсбор 2026 и 2027, таможенный сбор, логистика, комиссии и резерв. Для бензина и дизеля при прямом ввозе физлицом в Россию.</p>
+<h2>Калькулятор ввоза авто в Россию</h2>
+<p class="lead">Введите данные машины и расходы из вашей сметы. Сразу увидите, сколько стоит автомобиль, сколько уйдёт на таможню и что ещё не учтено.</p>
+<div class="calc-actions"><button type="button" class="btn o" id="reset">Показать пример: Корея</button><button type="button" class="btn o" id="clear">Очистить</button><a class="btn o calc-jump" href="#calc-result">К смете ↓</a></div>
 <div class="calc">
-<form class="form" id="f" onsubmit="return false">
-<div class="full"><label>Страна покупки</label><div class="seg" id="country"><button type="button" data-c="kr" aria-pressed="true">Корея</button><button type="button" data-c="cn" aria-pressed="false">Китай</button><button type="button" data-c="ot" aria-pressed="false">Другая</button></div></div>
-<div><label for="price">Цена авто, в валюте</label><input id="price" inputmode="decimal" value="22000000"><div class="hint" id="cur">в вонах, как на Encar</div></div>
-<div><label for="rate">Курс валюты, руб.</label><input id="rate" inputmode="decimal" value="0.0614"><div class="hint">в примере условный курс: замените на актуальный</div></div>
-<div><label for="age">Возраст на дату оформления</label><select id="age"><option value="3">До 3 лет включительно</option><option value="4" selected>Свыше 3 до 5 лет</option><option value="6">Свыше 5 лет</option></select><div class="hint">Ровно 3 года - первая группа; ровно 5 - вторая.</div></div>
-<div><label for="cc">Объём двигателя, см³</label><input id="cc" inputmode="numeric" value="1999"></div>
-<div><label for="kw">Мощность по документам, кВт</label><input id="kw" inputmode="decimal" value="110.32"><div class="hint">Не пересчитывайте округлённые л.с. из объявления. Порог 117,68 кВт включительно.</div></div>
-<div><label for="eur">Курс евро ЦБ, руб.</label><input id="eur" inputmode="decimal" value="90"></div>
-<div><label for="log">Логистика и брокер, руб.</label><input id="log" inputmode="numeric" value="263500"><div class="hint">фрахт, СВХ, СБКТС, ЭПТС</div></div>
-<div><label for="com">Комиссия и доставка до города, руб.</label><input id="com" inputmode="numeric" value="250000"></div>
-<div><label for="mk">Наценка на конвертацию, %</label><input id="mk" inputmode="decimal" value="3"></div>
-<div><label for="rs">Резерв, %</label><input id="rs" inputmode="decimal" value="3"></div>
-<div class="full"><label for="route">Условия ввоза</label><select id="route"><option value="">Выберите условия</option><option value="personal">Прямой личный ввоз в РФ, условия подтверждены</option><option value="manual">Другой маршрут, электромобиль, гибрид или условия не подтверждены</option></select><div class="hint">В том числе проверьте, не ввозили ли вы авто в предыдущие 12 месяцев, и условия владения и регистрации.</div></div>
-<div class="full"><label for="offer">Цена под ключ от компании, руб. (если есть)</label><input id="offer" inputmode="numeric" placeholder="например 1900000"></div>
-<div class="full"><button type="button" class="btn o" id="reset">Вернуть пример</button></div>
+<form class="form" id="f">
+<fieldset class="calc-step"><legend>1. Автомобиль</legend>
+<div class="full"><label for="route">Как оформляете авто</label><select id="route"><option value="">Выберите условия</option><option value="personal">Бензин или дизель, ввожу на себя в РФ</option><option value="manual">Гибрид, электромобиль или другое оформление</option></select><p class="hint">Автоматический расчёт только для легковых авто (M1), когда таможенное оформление для личного пользования проходит в РФ.</p></div>
+<div><label for="vehicle-price">Цена автомобиля</label><input id="vehicle-price" inputmode="decimal" placeholder="22 000 000"></div>
+<div><label for="currency">Валюта оплаты</label><select id="currency"><option value="KRW">KRW · корейская вона</option><option value="CNY">CNY · китайский юань</option><option value="JPY">JPY · японская иена</option><option value="USD">USD · доллар США</option><option value="EUR">EUR · евро</option><option value="RUB">RUB · российский рубль</option><option value="other">Другая валюта</option></select></div>
+<div id="rate-wrap"><label for="rate">Курс оплаты, ₽</label><input id="rate" inputmode="decimal" placeholder="0,0614"><p class="hint" id="rate-hint">Рублей за 1 единицу валюты.</p></div>
+<div id="eur-wrap"><label for="eur">Курс ЦБ: ₽ за 1 евро</label><input id="eur" inputmode="decimal" placeholder="90"><p class="hint"><a href="https://www.cbr.ru/currency_base/daily/" target="_blank" rel="noopener">Курсы Банка России</a> на дату декларации.</p></div>
+<div><label for="cc">Объём двигателя, см³</label><input id="cc" inputmode="numeric" placeholder="1 999"></div>
+<div><label for="kw">Мощность по документам, кВт</label><input id="kw" inputmode="decimal" placeholder="110,32" aria-describedby="kw-help"><p id="kw-help" class="hint">Не пересчитывайте округлённые л.с. из объявления.</p></div>
+</fieldset>
+<fieldset class="calc-step"><legend>2. Даты и условия утильсбора</legend>
+<div><label for="built">Дата изготовления</label><input id="built" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10"><p class="hint">По документам, а не первая регистрация.</p></div>
+<div><label for="filed">Дата таможенной декларации</label><input id="filed" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10"><p class="hint">Можно указать плановую дату в 2026 или 2027.</p></div>
+<div class="full"><label for="elig">Условия личного ввоза для утильсбора</label><select id="elig"><option value="">Пока не проверил</option><option value="yes">Условия подтверждены</option><option value="no">Условия не выполнены</option></select><p class="hint">Например, проверьте предыдущий ввоз за 12 месяцев, регистрацию на плательщика и сроки до продажи. Без подтверждения не подставляем льготную ставку.</p></div>
+</fieldset>
+<fieldset class="calc-step"><legend>3. Расходы до вашего города, ₽</legend>
+<div><label for="log">Логистика до таможни</label><input id="log" inputmode="decimal"></div>
+<div><label for="broker">Брокер и оформление</label><input id="broker" inputmode="decimal"></div>
+<div><label for="delivery">Доставка до вашего города</label><input id="delivery" inputmode="decimal"></div>
+<div><label for="service">Услуги компании</label><input id="service" inputmode="decimal"></div>
+<p class="hint full">Не дублируйте сборы, которые уже сидят в другой строке. Если расхода нет или он включён выше, укажите 0. Пустая строка означает «не учтено».</p>
+</fieldset>
+<details class="calc-more" id="advanced"><summary>Точная таможенная стоимость, другая дата утиля и сравнение</summary>
+<div class="calc-step">
+<div><label for="cv">Таможенная стоимость, ₽</label><input id="cv" inputmode="decimal"><p class="hint">Из расчёта брокера или по цене покупки по курсу ЦБ. Иначе оценим по цене оплаты; это не одно и то же.</p></div>
+<div><label for="util-date">Дата уплаты утильсбора</label><input id="util-date" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10"><p class="hint">Если отличается от даты декларации.</p></div>
+<div><label for="rs">Резерв, %</label><input id="rs" inputmode="decimal"><p class="hint">По умолчанию 0. Не обязательный платёж.</p></div>
+<div><label for="offer">Цена из вашей сметы, ₽</label><input id="offer" inputmode="decimal"><p class="hint">Только если в неё входят те же расходы.</p></div>
+<div><label for="comparison">Дата декларации для сравнения</label><input id="comparison" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10"><p class="hint">Курсы и расходы те же. Для сравнения считаем утильсбор на эту же дату.</p></div>
+</div></details>
+<a class="btn o calc-jump" href="#calc-result">Посмотреть смету ↓</a>
 </form>
-<div class="res" aria-live="polite">
-<div class="years"><div class="y"><span>Оформление в 2026</span><b id="t26" class="num">-</b></div><div class="y"><span>Оформление в 2027</span><b id="t27" class="num">-</b></div></div>
-<p class="note" id="ratio"></p>
-<div id="br"></div>
-<div class="flag" id="fl1"></div>
-<div class="flag" id="fl2" hidden></div>
+<section class="res" id="calc-result" aria-labelledby="result-title">
+<h3 id="result-title">Ваша смета</h3>
+<div aria-live="polite"><p class="note" id="res-type">Заполните данные автомобиля</p><strong class="total" id="total">—</strong><p class="note" id="context"></p><p id="calc-status" class="flag"></p></div>
+<div id="br"></div><details id="breakdown" hidden><summary>Все расходы по строкам</summary><div id="detail-lines"></div></details>
+<p id="comparison-out" class="flag" hidden></p><p id="offer-out" class="flag" hidden></p>
+</section>
 </div>
-</div>
-<p class="hint" style="margin-top:14px">Для сравнения годов выбранная возрастная группа одинакова. Если к другой дате авто пересекает порог 3 или 5 лет, пересчитайте с новой группой. Пошлина рассчитана от цены автомобиля как ориентира таможенной стоимости. Гибриды, электромобили, иные маршруты и случаи требуют отдельной проверки.</p>
+<details class="calc-more" style="margin-top:18px"><summary>Как считаем и где проверить ставки</summary><p class="hint">Возраст для пошлины считаем на дату декларации, для утильсбора - на выбранную дату уплаты. Ровно 3 года относятся к группе «до 3 лет включительно», ровно 5 - к группе «свыше 3 до 5 лет включительно». Если точной даты изготовления нет, уточните расчётную дату у таможенного представителя; правила для пошлины и утильсбора могут различаться. Калькулятор не рассчитывает гибриды, электромобили, оформление в других странах ЕАЭС и нестандартные сценарии утильсбора.</p><p class="hint">Пошлина в примере - единая ставка пошлин и налогов для личного ввоза. Таможенный сбор за оформление и утильсбор показаны отдельно. Условия не подтверждены - утильсбор не включаем. Ставки на 2027 год применены по опубликованным правилам, которые могут измениться.</p><p class="hint"><a href="https://docs.eaeunion.org/upload/iblock/dfd/7gwn0syz11yzy0nh1wo6wu1q9z1uzx4t/cncd_19032018_107_doc.pdf" target="_blank" rel="noopener">Пошлина: ЕЭК № 107, прил. 2</a> · <a href="https://docs.eaeunion.org/upload/iblock/65f/bjalok8l57pkctnq06rgg2gj22i466jr/clcd_03072017_74_doc.pdf" target="_blank" rel="noopener">Дата изготовления: ЕЭК № 74</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_156832/fa680b07af423adb3a41d702b10b38386564470d/" target="_blank" rel="noopener">Утильсбор: постановление № 1291</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_491874/92d969e26a4326c5d02fa79b8f9cf4994ee5633b/" target="_blank" rel="noopener">Таможенный сбор: постановление № 1637</a>.</p></details>
 </div></section>
 
 <style>
@@ -275,10 +296,10 @@ textarea{min-height:96px;resize:vertical}
 <section class="band alt" id="faq"><div class="wrap faq">
 <h2>Частые вопросы</h2>
 <details><summary>Вы продаёте машины?</summary><p>Нет. Мы не продаём автомобили и не рекламируем компании. Наша задача - чтобы вы понимали честную цену и могли проверить любое предложение сами.</p></details>
-<details><summary>Насколько точен калькулятор?</summary><p>Пошлина, утильсбор и таможенный сбор считаются по ставкам на дату обновления. Логистику, комиссию и доставку вы вводите сами по смете компании. Курсы меняются каждый день, поэтому заложите резерв 3-5%.</p></details>
+<details><summary>Насколько точен калькулятор?</summary><p>Пошлина, утильсбор и таможенный сбор считаются по ставкам на дату обновления. Логистику, комиссию и доставку вы вводите сами по смете компании. Курсы вводятся вручную; резерв можно добавить отдельно.</p></details>
 <details><summary>Как я получу гайд после оплаты?</summary><p>После подтверждения оплаты мы отправим файл Excel с гайдом и калькулятором на электронную почту, указанную при оформлении заказа. Кассовый чек направляется в электронном виде. Продажи пока не открыты.</p></details>
 <details><summary>Подойдёт ли гайд для Китая и США?</summary><p>Да. Для прямого личного ввоза применяются единые ставки, но маршрут и условия ввоза могут изменить итоговую смету. Отдельно разобраны сроки, площадки и подводные камни Кореи, Китая, США и стран ЕАЭС.</p></details>
-<details><summary>Что будет, если я оформлю машину в 2027 году?</summary><p>Для бензиновых и дизельных авто до 3 л и до 117,68 кВт включительно льготные суммы не меняются, если выполнены условия личного ввоза. Для остальных вариантов калькулятора сравните сценарии на 2026 и 2027 годы.</p></details>
+<details><summary>Что будет, если я оформлю машину в 2027 году?</summary><p>Для бензиновых и дизельных авто до 3 л и до 117,68 кВт включительно льготные суммы не меняются, если выполнены условия личного ввоза. Для остальных вариантов укажите вторую дату в настройках сравнения. Если машина пересечёт возрастной порог, калькулятор пересчитает и пошлину.</p></details>
 <details><summary>Можно ли вернуть деньги?</summary><p>После запуска от гайда можно отказаться в течение 7 дней, не считая дня покупки. Если файл не пришёл, не открывается или есть другая проблема, напишите нам. Подробно - в разделе «Документы».</p></details>
 </div></section>
 
@@ -333,73 +354,125 @@ textarea{min-height:96px;resize:vertical}
 {
 const CONFIG={payGuide:"",payRazbor:"",email:""}; // ссылки на оплату Альфа-Банка и почта для заявок
 
-// ПП РФ №1291, раздел I, пункт 4. Колонки: 2026 ≤3, 2026 >3, 2027 ≤3, 2027 >3.
-const UTIL=[[[3400,5200,3400,5200],[307200,568800,338000,625600],[316800,585600,348400,644200],[324000,602400,356400,662600],[345600,602400,380200,662600],[345600,602400,380200,662600],[345600,602400,380200,662600],[345600,602400,380200,662600],[345600,602400,380200,662600],[345600,602400,380200,662600],[345600,602400,380200,662600],[345600,602400,380200,662600],[345600,602400,380200,662600]],[[3400,5200,3400,5200],[900000,1492800,990000,1642000],[952800,1584000,1048000,1742400],[1010400,1677600,1111400,1845400],[1142400,1838400,1256600,2022200],[1291200,2011200,1420400,2212400],[1459200,2203200,1605200,2423600],[1663200,2412000,1829600,2653200],[1896000,2640000,2085600,2904000],[2160000,2892000,2376000,3181200],[2464800,3168000,2711200,3484800],[2808000,3468000,3088800,3814800],[3201600,3796800,3521800,4176400]],[[3400,5200,3400,5200],[2306800,3456000,2537400,3801600],[2364000,3501600,2600400,3851800],[2402400,3552000,2642600,3907200],[2520000,3660000,2772000,4026000],[2620800,3770400,2882800,4147400],[2726400,3873600,2999000,4261000],[2834400,3981600,3117800,4379800],[2949600,4094400,3244600,4503800],[3067200,4209600,3374000,4630600],[3189600,4327200,3508600,4760000],[3316800,4447200,3648400,4892000],[3448800,4572000,3793600,5029200]],[[2584000,3956200,2842400,4351800],[2635200,4000800,2898800,4400800],[2688000,4044000,2956800,4448400],[2743200,4087200,3017600,4496000],[2810400,4144800,3091400,4559200],[2880000,4248000,3168000,4672800],[3038400,4356000,3342200,4791600],[3206400,4485600,3527000,4934200],[3384000,4620000,3722400,5082000],[3568800,4759200,3925600,5235200],[3765600,4900800,4142200,5390800],[3972000,5049600,4369200,5554600],[4190400,5200800,4609400,5720800]],[[3290600,4325800,3619800,4758400],[3345600,4389600,3680200,4828600],[3403200,4456800,3743600,4902400],[3460800,4524000,3806800,4976400],[3530400,4627200,3883400,5090000],[3600000,4732800,3960000,5206000],[3727200,4992000,4100000,5491200],[3857600,5268000,4243200,5794800],[3993600,5558400,4393000,6114200],[4132800,5863200,4546000,6449600],[4276800,6187200,4704400,6806000],[4425600,6528000,4868200,7180800],[4581600,6885600,5039800,7574200]]];
-const KW_CAPS=[11768,13975,16181,18388,20594,22800,25007,27213,29420,31626,33833,36775,Infinity];
-const fmt=v=>Math.round(v).toLocaleString('ru-RU')+' руб.';
-const num=id=>{
-  const raw=document.getElementById(id).value.replace(/[\s\u00a0\u202f]/g,'').replace(',','.');
-  return /^\d+(?:\.\d+)?$/.test(raw)?Number(raw):NaN;
+// Published tariffs: EEC 107, PP 1637 pt 1 & 6, PP 1291 section I pt 4.
+const UTIL = [[[3400,5200,3400,5200],[3400,5200,3400,5200],[3400,5200,3400,5200],[3400,5200,3400,5200],[307200,568800,338000,625600],[316800,585600,348400,644200],[324000,602400,356400,662600],[345600,602400,380200,662600],[345600,602400,380200,662600],[345600,602400,380200,662600],[345600,602400,380200,662600],[345600,602400,380200,662600],[345600,602400,380200,662600],[345600,602400,380200,662600],[345600,602400,380200,662600],[345600,602400,380200,662600]],[[3400,5200,3400,5200],[3400,5200,3400,5200],[3400,5200,3400,5200],[3400,5200,3400,5200],[900000,1492800,990000,1642000],[952800,1584000,1048000,1742400],[1010400,1677600,1111400,1845400],[1142400,1838400,1256600,2022200],[1291200,2011200,1420400,2212400],[1459200,2203200,1605200,2423600],[1663200,2412000,1829600,2653200],[1896000,2640000,2085600,2904000],[2160000,2892000,2376000,3181200],[2464800,3168000,2711200,3484800],[2808000,3468000,3088800,3814800],[3201600,3796800,3521800,4176400]],[[3400,5200,3400,5200],[3400,5200,3400,5200],[3400,5200,3400,5200],[3400,5200,3400,5200],[2306800,3456000,2537400,3801600],[2364000,3501600,2600400,3851800],[2402400,3552000,2642600,3907200],[2520000,3660000,2772000,4026000],[2620800,3770400,2882800,4147400],[2726400,3873600,2999000,4261000],[2834400,3981600,3117800,4379800],[2949600,4094400,3244600,4503800],[3067200,4209600,3374000,4630600],[3189600,4327200,3508600,4760000],[3316800,4447200,3648400,4892000],[3448800,4572000,3793600,5029200]],[[2584000,3956200,2842400,4351800],[2584000,3956200,2842400,4351800],[2584000,3956200,2842400,4351800],[2584000,3956200,2842400,4351800],[2635200,4000800,2898800,4400800],[2688000,4044000,2956800,4448400],[2743200,4087200,3017600,4496000],[2810400,4144800,3091400,4559200],[2880000,4248000,3168000,4672800],[3038400,4356000,3342200,4791600],[3206400,4485600,3527000,4934200],[3384000,4620000,3722400,5082000],[3568800,4759200,3925600,5235200],[3765600,4900800,4142200,5390800],[3972000,5049600,4369200,5554600],[4190400,5200800,4609400,5720800]],[[3290600,4325800,3619800,4758400],[3290600,4325800,3619800,4758400],[3290600,4325800,3619800,4758400],[3290600,4325800,3619800,4758400],[3345600,4389600,3680200,4828600],[3403200,4456800,3743600,4902400],[3460800,4524000,3806800,4976400],[3530400,4627200,3883400,5090000],[3600000,4732800,3960000,5206000],[3727200,4992000,4100000,5491200],[3857600,5268000,4243200,5794800],[3993600,5558400,4393000,6114200],[4132800,5863200,4546000,6449600],[4276800,6187200,4704400,6806000],[4425600,6528000,4868200,7180800],[4581600,6885600,5039800,7574200]]];
+const KW_CAPS = [5148,7355,9561,11768,13975,16181,18388,20594,22800,25007,27213,29420,31626,33833,36775,Infinity];
+const FEES = [[200000,1231],[450000,2462],[1200000,4924],[2700000,13541],[4200000,18465],[5500000,21344],[10000000,49240],[Infinity,73860]];
+const DUTY_U3 = [[8500,.54,2.5],[16700,.48,3.5],[42300,.48,5.5],[84500,.48,7.5],[169000,.48,15],[Infinity,.48,20]];
+const DUTY_35 = [[1000,1.5],[1500,1.7],[1800,2.5],[2300,2.7],[3000,3],[Infinity,3.6]];
+const DUTY_5 = [[1000,3],[1500,3.2],[1800,3.5],[2300,4.8],[3000,5],[Infinity,5.7]];
+const money = x=>Math.round((x+Number.EPSILON)*100)/100;
+const fmt = x=>x.toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽';
+const signed = x=>(x>0?'+':x<0?'−':'')+fmt(Math.abs(x));
+const doc = id=>document.getElementById(id);
+const raw = id=>doc(id).value.trim();
+const parse = (str, places=2)=>{
+  const s=String(str).trim().replace(/[ \u00a0\u202f]/g,'').replace(',','.');
+  return new RegExp('^\\d+(?:\\.\\d{1,'+places+'})?$').test(s)?Number(s):NaN;
 };
-const hundredths=id=>{
-  const raw=document.getElementById(id).value.trim().replace(',','.');
-  const m=/^(\d{1,4})(?:\.(\d{1,2}))?$/.exec(raw);
-  return m?Number(m[1])*100+Number((m[2]||'').padEnd(2,'0')):NaN;
+const date = s=>{
+  const local=/^(\d{2})\.(\d{2})\.(\d{4})$/.exec(s);
+  if(local)s=local[3]+'-'+local[2]+'-'+local[1];
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;
+  const d=new Date(s+'T00:00:00Z');
+  return Number.isNaN(+d)||d.toISOString().slice(0,10)!==s?null:d;
 };
+const dd = d=>d.toLocaleDateString('ru-RU',{timeZone:'UTC'});
+const year = d=>d.getUTCFullYear();
+const anniversary = (d,n)=>{
+  const y=year(d)+n,m=d.getUTCMonth();
+  return new Date(Date.UTC(y,m,Math.min(d.getUTCDate(),new Date(Date.UTC(y,m+1,0)).getUTCDate())));
+};
+const ageGroup = (built,at)=>at<=anniversary(built,3)?3:at<=anniversary(built,5)?5:6;
+const AGE_TEXT={3:'до 3 лет включительно',5:'свыше 3 до 5 лет',6:'старше 5 лет'};
 const duty=(age,cv,cc,eur)=>{
-  if(age<=3){const e=cv/eur;const t=[[8500,.54,2.5],[16700,.48,3.5],[42300,.48,5.5],[84500,.48,7.5],[169000,.48,15],[1e15,.48,20]].find(r=>e<=r[0]);return Math.round(Math.max(t[1]*cv,t[2]*cc*eur)*100)/100}
-  const t=age<=5?[[1000,1.5],[1500,1.7],[1800,2.5],[2300,2.7],[3000,3],[1e9,3.6]]:[[1000,3],[1500,3.2],[1800,3.5],[2300,4.8],[3000,5],[1e9,5.7]];
-  return Math.round(t.find(r=>cc<=r[0])[1]*cc*eur*100)/100};
-const fee=cv=>[[200000,1231],[450000,2462],[1200000,4924],[2700000,13541],[4200000,18465],[5500000,21344],[10000000,49240],[1e15,73860]].find(r=>cv<=r[0])[1];
-const util=(kw100,cc,age,yr)=>{
-  const row=KW_CAPS.findIndex(cap=>kw100<=cap);
-  const col=[1000,2000,3000,3500,Infinity].findIndex(cap=>cc<=cap);
-  return UTIL[col][row][(yr===2027?2:0)+(age>3?1:0)];
-};
-const calc=p=>{
-  const cv=Math.round(p.price*p.rate*100)/100,pay=cv*(1+p.mk/100),d=duty(p.age,cv,p.cc,p.eur),f=fee(cv);
-  const out={};
-  for(const y of [2026,2027]){const u=util(p.kw100,p.cc,p.age,y);const sub=pay+d+u+f+p.log+p.com;out[y]={cv,pay,d,u,f,log:p.log,com:p.com,res:sub*p.rs/100,tot:sub*(1+p.rs/100)}}
-  return out};
-const rowsHTML=(items,total,hid)=>items.map(([l,v,h])=>`<div class="row${h&&hid?' hid':''}"><span>${l}</span><span class="num">${fmt(v)}</span><div class="bar"><i style="width:${Math.max(1.5,v/total*100).toFixed(1)}%"></i></div></div>`).join('');
-const items=r=>[["Авто с конвертацией",r.pay,1],["Пошлина",r.d],["Утильсбор",r.u],["Таможенный сбор",r.f],["Логистика и брокер",r.log],["Комиссия и доставка до города",r.com,1],["Резерв на курс",r.res,1]];
-// hero receipt from the same formulas
-const example={price:22e6,rate:.0614,age:4,cc:1999,kw100:11032,eur:90,log:263500,com:250000,mk:3,rs:3};
-const ex=calc(example)[2026];
-document.getElementById('rcp').innerHTML=rowsHTML(items(ex),ex.tot,true);
-document.getElementById('hero-total').textContent=fmt(ex.tot);
-const gx=calc({...example,kw100:13239});
-document.getElementById('guide-preview-total').textContent=[2026,2027].map(y=>(gx[y].tot/1e6).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})).join(' / ')+' млн';
-
-const C={kr:{price:22000000,rate:0.0614,cur:'в вонах, как на Encar',log:263500},cn:{price:110000,rate:12.37,cur:'в юанях, как на Che168',log:275000},ot:{price:20000,rate:80,cur:'в валюте объявления, курс введите сами',log:300000}};
-const draw=()=>{
-  const p={price:num('price'),rate:num('rate'),age:num('age'),cc:num('cc'),kw100:hundredths('kw'),eur:num('eur'),log:num('log'),com:num('com'),mk:num('mk'),rs:num('rs')};
-  const f1=document.getElementById('fl1'), f2=document.getElementById('fl2');
-  const invalid=Object.values(p).some(v=>!Number.isFinite(v))||p.price<=0||p.rate<=0||p.eur<=0||p.kw100<=0||p.cc<=0||!Number.isInteger(p.cc)||p.cc>20000||p.price*p.rate>1e15||p.mk>100||p.rs>100;
-  const route=document.getElementById('route').value;
-  if(invalid||route!=='personal'){
-    for(const id of ['t26','t27'])document.getElementById(id).textContent='-';
-    for(const id of ['ratio','br'])document.getElementById(id).textContent='';
-    f2.hidden=true;f1.className='flag warn';
-    f1.textContent=invalid?'Проверьте исходные данные: мощность в кВт с точностью до двух знаков, объём целым числом, положительные цена и курсы.':route==='manual'?'Для этих условий нужна отдельная проверка. Этот калькулятор не показывает итог.':'Подтвердите условия ввоза, чтобы увидеть смету.';
-    return;
+  if(age===3){
+    const [,percent,min]=DUTY_U3.find(([cap])=>cv<=money(cap*eur));
+    return money(Math.max(percent*cv,min*cc*eur));
   }
-  const r=calc(p),a=r[2026],b=r[2027];
-  document.getElementById('t26').textContent=fmt(a.tot);document.getElementById('t27').textContent=fmt(b.tot);
-  const k=a.cv>0?(a.tot/a.cv).toFixed(2).replace('.',','):'-';
-  const diff=b.tot-a.tot;
-  document.getElementById('ratio').textContent=`Итог в ${k} раза больше цены на площадке. `+(diff>0?`Оформление в 2027 дороже на ${fmt(diff)}`:'Год оформления на цену не влияет.');
-  document.getElementById('br').innerHTML=rowsHTML(items(a),a.tot,false);
-  const lg=p.kw100<=11768&&p.cc<=3000;
-  f1.className='flag '+(lg?'ok':'warn');
-  f1.textContent=lg?'При подтверждённых условиях ввоза применена льготная ставка утильсбора.':'По указанной мощности или объёму льготной ставки нет. Применена полная ставка для личного ввоза.';
-  const of=num('offer');
-  if(of>0){const d=(of-a.tot)/a.tot*100;f2.hidden=false;f2.className='flag '+(d<-5?'warn':'ok');f2.textContent=d<-5?`Компания называет на ${fmt(a.tot-of)} меньше (${d.toFixed(1).replace('.',',')}%). В смете не хватает строк: проверьте курс, комиссии, доставку до города и резерв.`:`Цена компании отличается на ${d.toFixed(1).replace('.',',')}%. Сверьте, какие расходы и какой город доставки включены.`}else f2.hidden=true;
+  const [,rate]=(age===5?DUTY_35:DUTY_5).find(([cap])=>cc<=cap);
+  return money(rate*cc*eur);
 };
-const setC=c=>{for(const b of document.querySelectorAll('#country button'))b.setAttribute('aria-pressed',b.dataset.c===c);const v=C[c];document.getElementById('price').value=v.price;document.getElementById('rate').value=v.rate;document.getElementById('log').value=v.log;document.getElementById('cur').textContent=v.cur;draw()};
-document.getElementById('country').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setC(b.dataset.c)});
-document.getElementById('f').addEventListener('input',draw);
-document.getElementById('reset').addEventListener('click',()=>{const d={age:4,cc:1999,kw:110.32,eur:90,com:250000,mk:3,rs:3,offer:'',route:'personal'};for(const k in d)document.getElementById(k).value=d[k];setC('kr')});
+const fee=cv=>FEES.find(([cap])=>cv<=cap)[1];
+const util=(kw100,cc,age,y)=>{
+  if(y!==2026&&y!==2027)return null;
+  const i=[1000,2000,3000,3500,Infinity].findIndex(v=>cc<=v),j=KW_CAPS.findIndex(v=>kw100<=v);
+  return UTIL[i][j][(y===2027?2:0)+(age>3?1:0)];
+};
+const COSTS={log:'Логистика до таможни',broker:'Брокер и оформление',delivery:'Доставка до города',service:'Услуги компании'};
+const evaluate=p=>{
+  const pay=money(p.price*p.rate),cv=p.cv??pay,age=ageGroup(p.built,p.filed),ua=ageGroup(p.built,p.udate),
+        d=duty(age,cv,p.cc,p.eur),f=fee(cv),u=p.elig==='yes'?util(p.kw100,p.cc,ua,year(p.udate)):null,
+        missing=Object.keys(COSTS).filter(id=>p[id]===null),costs=Object.keys(COSTS).reduce((a,id)=>a+(p[id]??0),0),
+        customs=money(d+f+(u??0)),sub=money(pay+customs+costs),reserve=money(sub*p.rs/100);
+  return {pay,cv,age,ua,d,f,u,missing,costs,customs,sub,reserve,total:money(sub+reserve)};
+};
+const demo={route:'personal',currency:'KRW','vehicle-price':22000000,rate:.063242,eur:90,cc:1999,kw:110.32,built:'10.11.2022',filed:'05.12.2026',elig:'yes',log:143500,broker:120000,delivery:148000,service:102000,rs:3,cv:1350800,offer:1900000,comparison:'15.01.2027'};
+const hero={...demo,price:demo['vehicle-price'],rate:.0614*1.03,kw100:11032,built:date(demo.built),filed:date(demo.filed),udate:date(demo.filed)};
+const h=evaluate(hero);
+const heroRows=[['Авто с конвертацией',h.pay,true],['Пошлина',h.d],['Утильсбор',h.u],['Таможенный сбор',h.f],['Логистика и брокер',hero.log+hero.broker],['Комиссия и доставка до города',hero.delivery+hero.service,true],['Резерв на курс',h.reserve,true]];
+doc('rcp').innerHTML=heroRows.map(([label,v,hidden])=>`<div class="row${hidden?' hid':''}"><span>${label}</span><span class="num">${fmt(v)}</span><div class="bar"><i style="width:${(v/h.total*100).toFixed(1)}%"></i></div></div>`).join('');
+doc('hero-total').textContent=fmt(h.total);
+const gd=date('2027-01-15');
+doc('guide-preview-total').textContent=[evaluate({...hero,kw100:13239}).total,evaluate({...hero,kw100:13239,filed:gd,udate:gd}).total].map(v=>(v/1e6).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})).join(' / ')+' млн';
+const line=(label,value)=>`<div class="line"><span>${label}</span><b>${value===null?'не учтено':fmt(value)}</b></div>`;
+const captions={KRW:'за 1 вону, не за 100 или 1000',CNY:'за 1 юань',JPY:'за 1 иену, не за 100',USD:'за 1 доллар',EUR:'за 1 евро',other:'за 1 единицу валюты',RUB:''};
+let exampleMode=false;
+function draw(){
+  const currency=raw('currency'),mode=raw('route'),filed=date(raw('filed')),built=date(raw('built')),ud=date(raw('util-date')),udate=ud??filed;
+  const rate=currency==='RUB'?1:parse(raw('rate'),8),eur=parse(raw('eur'),6),
+    p={built,filed,udate,price:parse(raw('vehicle-price')),rate,eur,cc:parse(raw('cc')),kw100:Math.round(parse(raw('kw'))*100),
+      cv:raw('cv')?parse(raw('cv')):null,rs:raw('rs')?parse(raw('rs')):0,elig:raw('elig')};
+  for(const key of Object.keys(COSTS))p[key]=raw(key)?parse(raw(key)):null;
+  doc('rate-wrap').hidden=currency==='RUB';doc('rate-hint').textContent='Введите ₽ '+captions[currency]+'. Прибавьте наценку банка, если она есть.';
+  const status=doc('calc-status'), br=doc('br'), detail=doc('breakdown'), comp=doc('comparison-out'), off=doc('offer-out');
+  doc('total').textContent='—';doc('context').textContent='';doc('res-type').textContent='Предварительная смета';br.innerHTML='';detail.hidden=true;comp.hidden=true;off.hidden=true;
+  status.className='flag';
+  const positive=(v,max)=>Number.isFinite(v)&&v>0&&v<=max;
+  if(mode!=='personal'){status.textContent=mode==='manual'?'Для этого варианта нужен отдельный расчёт. Этот калькулятор не подставляет ставки для бензина и дизеля.':'Выберите условия ввоза в шаге 1.';return;}
+  const errors=[];
+  if(!positive(p.price,1e12))errors.push('цену авто');
+  if(!positive(rate,1e6)||money(p.price*rate)>1e9||money(p.price*rate)<=0)errors.push('курс оплаты (₽ за единицу валюты)');
+  if(!positive(eur,1e5))errors.push('курс евро ЦБ');
+  if(!Number.isInteger(p.cc)||!positive(p.cc,20000))errors.push('объём двигателя целым числом');
+  if(!positive(p.kw100,999999))errors.push('мощность в кВт, до двух знаков после запятой');
+  if(!built||year(built)<1900)errors.push('дату изготовления');
+  if(!filed||![2026,2027].includes(year(filed))||(built&&filed<built))errors.push('дату декларации (2026 или 2027, не раньше выпуска)');
+  if(raw('util-date')&&(!ud||![2026,2027].includes(year(ud))||!filed||ud<filed))errors.push('дату утильсбора (не раньше декларации)');
+  if(p.cv!==null&&!positive(p.cv,1e9))errors.push('таможенную стоимость');
+  if(!Number.isFinite(p.rs)||p.rs>100)errors.push('резерв от 0 до 100%');
+  for(const [key,label] of Object.entries(COSTS))if(p[key]!==null&&(!Number.isFinite(p[key])||p[key]>1e9))errors.push(label.toLowerCase());
+  if(errors.length){status.className='flag warn';status.textContent='Проверьте или заполните: '+errors.join(', ')+'.';return;}
+  const r=evaluate(p),partial=r.u===null||r.missing.length>0;
+  doc('res-type').textContent=exampleMode?(partial?'Учебный пример · не все расходы учтены':'Учебный пример · условные курсы и расходы'):(partial?'Промежуточная сумма · не все расходы учтены':'Предварительная смета со всеми введёнными расходами');
+  doc('total').textContent=fmt(r.total);
+  doc('context').textContent='Декларация '+dd(filed)+' · возраст '+AGE_TEXT[r.age]+(r.ua!==r.age||+filed!==+udate?' · утильсбор на '+dd(udate)+', '+AGE_TEXT[r.ua]:'');
+  const notes=[];
+  if(r.u===null)notes.push('Утильсбор не включён: условия не подтверждены или не выполнены.');
+  if(r.missing.length)notes.push('Не учтено: '+r.missing.map(k=>COSTS[k].toLowerCase()).join(', ')+'.');
+  if(p.cv===null)notes.push('Таможенная стоимость предварительно принята равной цене оплаты. Если она отличается, внесите её в дополнительные настройки.');
+  if(r.u!==null&&p.cc<=3000&&p.kw100<=11768)notes.push('В расчёте применена льготная ставка утильсбора.');
+  if(r.u!==null&&(p.cc>3000||p.kw100>11768))notes.push('По мощности или объёму применяется повышенный утильсбор.');
+  status.className='flag'+(partial?' warn':'');status.textContent=notes.join(' ');
+  br.innerHTML=[['Автомобиль',r.pay],['Таможенные платежи'+(r.u===null?' без утильсбора':''),r.customs],['Логистика и услуги',r.missing.length===4?null:r.costs],...(r.reserve?[['Резерв (не платёж)',r.reserve]]:[])].map(([l,v])=>line(l,v)).join('');
+  // Mandatory components always visible; optional cost rows are expandable.
+  br.innerHTML+=`<div class="note">Пошлина: ${fmt(r.d)} · сбор: ${fmt(r.f)} · утильсбор: ${r.u===null?'не учтён':fmt(r.u)}</div>`;
+  doc('detail-lines').innerHTML=[...Object.entries(COSTS).map(([k,v])=>[v,p[k]]),['База для таможни (справочно)',r.cv],['Сумма без резерва',r.sub]].map(([l,v])=>line(l,v)).join('');detail.hidden=false;
+  if(raw('comparison')){
+    const c=date(raw('comparison'));comp.hidden=false;
+    if(!c||![2026,2027].includes(year(c))||c<built){comp.textContent='Дата сравнения должна быть в 2026 или 2027 и не раньше выпуска.'}
+    else {const b=evaluate({...p,filed:c,udate:c});comp.textContent='На '+dd(c)+': '+fmt(b.total)+' ('+signed(money(b.total-r.total))+'). Возраст: '+AGE_TEXT[b.age]+'. '+(partial?'Сравниваем только учтённые расходы. ':'')+'Курсы и расходы те же.';}
+  }
+  if(raw('offer')){
+    const n=parse(raw('offer'));off.hidden=false;
+    off.textContent=partial?'Сравнение с предложением доступно, когда заполнены расходы и подтверждён утильсбор.':positive(n,1e9)?'Предложение минус наша смета: '+signed(money(n-r.total))+'. Сверьте набор услуг и город доставки.':'Проверьте цену из вашей сметы.';
+  }
+}
+doc('f').addEventListener('submit',e=>{e.preventDefault();draw()});
+doc('f').addEventListener('input',draw);
+doc('f').addEventListener('change',draw);
+doc('reset').addEventListener('click',()=>{doc('f').reset();exampleMode=true;for(const [key,val] of Object.entries(demo))doc(key).value=val;draw();});
+doc('clear').addEventListener('click',()=>{doc('f').reset();doc('advanced').open=false;doc('breakdown').open=false;exampleMode=false;draw();doc('route').focus();});
 draw();
 
 for(const a of document.querySelectorAll('.pay')){
