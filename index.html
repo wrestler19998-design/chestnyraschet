@@ -55,7 +55,7 @@ a{color:inherit}
 <header class="top"><div class="wrap">
 <a class="logo" href="#"><b>ЧР</b>Честный расчёт авто</a>
 <nav class="nav"><a href="#calc">Калькулятор</a><a href="#hidden">Где переплачивают</a><a href="#guide">Гайд</a><a href="#price">Цены</a><a href="#faq">Вопросы</a></nav>
-<a class="btn g" href="#price">Купить гайд</a>
+<a class="btn g" href="#guide">Что в гайде</a>
 </div></header>
 
 <style>
@@ -110,14 +110,14 @@ textarea{min-height:96px;resize:vertical}
 .res{position:sticky;top:76px;border-radius:14px;background:var(--navy);color:#fff;padding:22px}
 .res .years{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .res .y span{font-size:14px;color:#c7d2ea}
-.res .y b{display:block;font:800 clamp(28px,3.4vw,40px) "Inter Tight",sans-serif;white-space:nowrap}
+.res .y b{display:block;font:800 clamp(23px,2.2vw,32px) "Inter Tight",sans-serif;white-space:normal;overflow-wrap:anywhere}
 .res .note{font-size:14px;color:#c7d2ea;margin:10px 0 14px}
 .res .row{border-color:#2a3d73;color:#e9eef8}
 .res .row .bar{background:#1d3166}.res .row .bar i{background:#7fa2ff}
 .flag{margin-top:14px;padding:10px 12px;border-radius:9px;font-size:14px;background:#1b2d5c}
 .flag.ok{background:#14432f}.flag.warn{background:#5a2620}
 @media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}.res{position:static}}
-@media(max-width:480px){.form{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.form,.res .years{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="calc"><div class="wrap">
 <h2>Калькулятор цены под ключ</h2>
@@ -127,7 +127,7 @@ textarea{min-height:96px;resize:vertical}
 <div class="full"><label>Страна покупки</label><div class="seg" id="country"><button type="button" data-c="kr" aria-pressed="true">Корея</button><button type="button" data-c="cn" aria-pressed="false">Китай</button><button type="button" data-c="ot" aria-pressed="false">Другая</button></div></div>
 <div><label for="price">Цена авто, в валюте</label><input id="price" inputmode="decimal" value="22000000"><div class="hint" id="cur">в вонах, как на Encar</div></div>
 <div><label for="rate">Курс валюты, руб.</label><input id="rate" inputmode="decimal" value="0.0614"><div class="hint">курс ЦБ на сегодня</div></div>
-<div><label for="age">Возраст на дату оформления</label><select id="age"><option value="3">До 3 лет включительно</option><option value="4" selected>Свыше 3 до 5 лет включительно</option><option value="6">Свыше 5 лет</option></select><div class="hint">Сверьте дату выпуска. Ровно 3 года - первая группа.</div></div>
+<div><label for="age">Возраст на дату оформления</label><select id="age"><option value="3">До 3 лет включительно</option><option value="4" selected>Свыше 3 до 5 лет</option><option value="6">Свыше 5 лет</option></select><div class="hint">Ровно 3 года - первая группа; ровно 5 - вторая.</div></div>
 <div><label for="cc">Объём двигателя, см³</label><input id="cc" inputmode="numeric" value="1999"></div>
 <div><label for="kw">Мощность по документам, кВт</label><input id="kw" inputmode="decimal" value="110.32"><div class="hint">Не пересчитывайте округлённые л.с. из объявления. Порог 117,68 кВт включительно.</div></div>
 <div><label for="eur">Курс евро ЦБ, руб.</label><input id="eur" inputmode="decimal" value="90"></div>
@@ -135,7 +135,7 @@ textarea{min-height:96px;resize:vertical}
 <div><label for="com">Комиссия и доставка до города, руб.</label><input id="com" inputmode="numeric" value="250000"></div>
 <div><label for="mk">Наценка на конвертацию, %</label><input id="mk" inputmode="decimal" value="3"></div>
 <div><label for="rs">Резерв, %</label><input id="rs" inputmode="decimal" value="3"></div>
-<div class="full"><label for="route">Условия ввоза</label><select id="route"><option value="">Выберите условия</option><option value="personal">Прямой ввоз в РФ, условия личного пользования подтверждены</option><option value="manual">Другой маршрут, электромобиль, гибрид или условия не подтверждены</option></select><div class="hint">В том числе проверьте, не ввозили ли вы авто в предыдущие 12 месяцев, и условия владения и регистрации.</div></div>
+<div class="full"><label for="route">Условия ввоза</label><select id="route"><option value="">Выберите условия</option><option value="personal">Прямой личный ввоз в РФ, условия подтверждены</option><option value="manual">Другой маршрут, электромобиль, гибрид или условия не подтверждены</option></select><div class="hint">В том числе проверьте, не ввозили ли вы авто в предыдущие 12 месяцев, и условия владения и регистрации.</div></div>
 <div class="full"><label for="offer">Цена под ключ от компании, руб. (если есть)</label><input id="offer" inputmode="numeric" placeholder="например 1900000"></div>
 <div class="full"><button type="button" class="btn o" id="reset">Вернуть пример</button></div>
 </form>
@@ -387,7 +387,7 @@ const draw=()=>{
   document.getElementById('t26').textContent=fmt(a.tot);document.getElementById('t27').textContent=fmt(b.tot);
   const k=a.cv>0?(a.tot/a.cv).toFixed(2).replace('.',','):'-';
   const diff=b.tot-a.tot;
-  document.getElementById('ratio').textContent=`Итог в ${k} раза больше цены на площадке. `+(diff>0?`Оформление в 2027 дороже на ${fmt(diff)}.`:'Год оформления на цену не влияет.');
+  document.getElementById('ratio').textContent=`Итог в ${k} раза больше цены на площадке. `+(diff>0?`Оформление в 2027 дороже на ${fmt(diff)}`:'Год оформления на цену не влияет.');
   document.getElementById('br').innerHTML=rowsHTML(items(a),a.tot,false);
   const lg=p.kw100<=11768&&p.cc<=3000;
   f1.className='flag '+(lg?'ok':'warn');
