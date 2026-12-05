@@ -126,48 +126,9 @@ a{color:inherit}
 </style>
 <header class="top"><div class="wrap">
 <a class="logo" href="#"><b>ЧР</b>Честный расчёт авто</a>
-<nav class="nav"><a href="#calc">Калькулятор</a><a href="#zayavka">Разбор сметы</a><a href="#hidden">Где переплачивают</a><a href="#guide">Гайд</a><a href="#price">Цены</a><a href="#author">Об авторе</a><a href="#faq">Вопросы</a></nav>
-<a class="btn g" href="#guide">Что в гайде</a>
+<nav class="nav"><a href="#calc">Калькулятор</a><a href="#author">Об авторе</a></nav>
+<a class="top-review" href="#personal-review">Разобрать предложение </a>
 </div></header>
-
-<style>
-.hero{background:var(--navy);color:#fff;padding-top:clamp(28px,4vw,56px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(34px,4.4vw,54px)}
-.hero .lead{color:#c7d2ea;margin-top:16px}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.facts{display:flex;gap:24px;flex-wrap:wrap;margin-top:28px;color:#c7d2ea;font-size:14px}
-.facts strong{display:block;color:#fff;font:800 24px "Inter Tight",sans-serif}
-.receipt{background:#fff;color:#0f1830;border-radius:14px;padding:22px 22px 18px;box-shadow:0 24px 0 -12px rgba(0,0,0,.25)}
-.ad{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 14px;border-radius:10px;background:#fdeceb;color:#8f2a1c;font-weight:600;margin-bottom:14px}
-.ad s{font:800 22px "Inter Tight",sans-serif}
-.rcp-h{display:flex;justify-content:space-between;font-size:13px;color:#5a6478;border-bottom:1px dashed #c9d0de;padding-bottom:6px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:7px 0;border-bottom:1px dashed #e1e5ee;font-size:14px}
-.row .bar{grid-column:1/-1;height:6px;border-radius:3px;background:#edf1f7;overflow:hidden}
-.row .bar i{display:block;height:100%;background:#2d4c9b}
-.row.hid .bar i{background:var(--coral)}
-.row.hid span:first-child::after{content:" скрывают";color:var(--coral);font-size:12px;font-weight:600;margin-left:6px}
-.tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;font-weight:600}
-.tot b{font:800 30px "Inter Tight",sans-serif;color:#0c1a3c}
-.stamp{font-size:12px;color:#5a6478;margin-top:6px}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band hero"><div class="wrap">
-<div>
-<h1>Сколько на самом деле стоит авто из Китая и Кореи в 2026</h1>
-<p class="lead">Проверьте цену машины, таможенные платежи и доставку. Калькулятор покажет, что уже включено, а какие расходы ещё нужно уточнить.</p>
-<div class="cta"><a class="btn g" href="#calc">Посчитать свою машину</a><a class="btn o" href="#zayavka" data-intake-mode="review">Проверить чужую смету</a></div>
-<div class="facts"><div><strong>117,68 кВт</strong>порог мощности для льготного утильсбора</div><div><strong>2026 / 2027</strong>сравнение по действующим ставкам</div><div><strong>Китай / Корея</strong>оформление на Дальнем Востоке</div></div>
-</div>
-<div class="receipt" aria-label="Пример честной сметы">
-<div class="ad"><span>Цена на площадке</span><s class="num">22 000 000 ₩</s></div>
-<div class="rcp-h"><span>Пример: Корея → Владивосток → Москва</span><span>Корея, седан 2,0 л, 150 л.с., 4 года</span></div>
-<div id="rcp"></div>
-<div class="tot"><span>Промежуточная сумма</span><b class="num" id="hero-total">-</b></div>
-<div class="stamp">Учебный пример, не текущий расчёт. Автовоз Владивосток → Москва: ориентир 220 000 ₽. Логистика из Кореи до таможни, брокер и услуги не включены. Курсы условные.</div>
-</div>
-</div></section>
-
 <style>
 .calc{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-top:20px;align-items:start}
 .form{display:grid;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2.7vw,24px)}
@@ -201,38 +162,52 @@ textarea{min-height:96px;resize:vertical}
 @media(max-width:430px){.calc-step{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="calc"><div class="wrap">
-<h2>Калькулятор ввоза авто в Россию</h2>
-<p class="lead">Введите данные машины и расходы из вашей сметы. Сразу увидите, сколько стоит автомобиль, сколько уйдёт на таможню и что ещё не учтено.</p>
-<div class="calc-actions"><button type="button" class="btn o" id="reset">Показать пример: Корея</button><button type="button" class="btn o" id="clear">Очистить</button><a class="btn o calc-jump" href="#calc-result">К смете ↓</a></div>
+<div class="entry-grid">
+<div class="intro">
+<p class="eyebrow"><span aria-hidden="true"></span> АВТО ИЗ КИТАЯ И КОРЕИ</p>
+<h1>Сколько будет стоить авто в вашем городе?</h1>
+<p class="intro-lead">Выберите страну, введите цену и укажите, где хотите получить машину. Маршрут подставится сам.</p>
+<div class="intro-link"><small>Уже прислали цену «под ключ»?</small><a href="#personal-review">Попросить Шамсудина проверить </a></div>
+</div>
 <div class="calc">
 <form class="form" id="f">
-<fieldset class="calc-step"><legend>1. Автомобиль</legend>
-<div class="full"><label for="market">Страна покупки</label><select id="market"><option value="">Выберите страну</option><option value="cn">Китай</option><option value="kr">Корея</option></select></div>
-<div class="full"><label for="route">Как оформляете авто</label><select id="route"><option value="">Выберите условия</option><option value="personal">Бензин или дизель, ввожу на себя в РФ</option><option value="manual">Гибрид, электромобиль или другое оформление</option></select><p class="hint">Автоматический расчёт только для легковых авто (M1), когда таможенное оформление для личного пользования проходит в РФ.</p></div>
-<div><label for="vehicle-price" id="vehicle-price-label">Цена автомобиля, KRW</label><input id="vehicle-price" inputmode="decimal" placeholder="22 000 000" aria-describedby="price-currency-hint"><p class="hint" id="price-currency-hint">Сумма в корейских вонах.</p></div>
+<div class="form-head"><h2>Посчитать авто</h2><button type="button" class="example-link" id="reset">Показать пример</button></div>
+<fieldset class="calc-step quick-step">
+<div class="full"><label for="market">Где покупаете авто?</label><select id="market"><option value="">Выберите страну</option><option value="cn">Китай</option><option value="kr">Корея</option></select></div>
+<div class="full" id="condition-wrap" hidden><label for="condition">Новое или с пробегом?</label><select id="condition"><option value="">Выберите состояние</option><option value="new">Новое</option><option value="used">С пробегом</option></select></div>
+<div><label for="vehicle-price" id="vehicle-price-label">Цена в объявлении</label><input id="vehicle-price" inputmode="decimal" placeholder="Введите цену" aria-describedby="price-currency-hint"><p class="hint" id="price-currency-hint" hidden></p></div>
+<div><label for="destination">Где получите авто?</label><select id="destination"><option value="">Город получения</option><option value="moscow">Москва</option><option value="hub">Заберу сам после оформления</option><option value="custom">Другой город</option></select></div>
+<div class="full" id="custom-wrap" hidden><label for="destination-name">Ваш город</label><input id="destination-name" maxlength="80" placeholder="Например, Казань"></div>
+<p class="simple-route full" id="route-summary" hidden></p>
+<p class="hint full" id="route-hint" hidden></p>
+<input id="hub" type="hidden">
+</fieldset>
+<button type="button" class="btn g primary" id="to-details">Перейти к расчёту</button>
+<p class="hint quick-hint" id="quick-hint" role="status" hidden></p>
+<details class="calc-more" id="simple-details" hidden>
+<summary>Данные для расчёта</summary>
+<p class="hint">Если не знаете характеристики или курсы, откройте пример или пришлите предложение на разбор. По одной цене объявления итог посчитать нельзя. <a href="#personal-review">Не знаете, что указать?</a></p>
+<fieldset class="calc-step"><legend>Машина и курсы валют</legend>
+<div class="full"><label for="route">Какой двигатель и кто ввозит?</label><select id="route"><option value="">Выберите условия</option><option value="personal">Бензин или дизель, ввожу на себя в РФ</option><option value="manual">Гибрид, электромобиль или другое оформление</option></select><p class="hint">Калькулятор считает бензин и дизель, если вы оформляете легковое авто на себя для личного пользования в России.</p></div>
 <div><label for="currency">Валюта оплаты</label><select id="currency"><option value="KRW">KRW · корейская вона</option><option value="CNY">CNY · китайский юань</option><option value="RUB">RUB · российский рубль</option></select></div>
 <div id="rate-wrap"><label for="rate">Курс оплаты, ₽</label><input id="rate" inputmode="decimal" placeholder="0,0614"><p class="hint" id="rate-hint">Рублей за 1 единицу валюты.</p></div>
 <div id="eur-wrap"><label for="eur">Курс ЦБ: ₽ за 1 евро</label><input id="eur" inputmode="decimal" placeholder="90"><p class="hint"><a href="https://www.cbr.ru/currency_base/daily/" target="_blank" rel="noopener">Курсы Банка России</a> на дату декларации.</p></div>
 <div><label for="cc">Объём двигателя, см³</label><input id="cc" inputmode="numeric" placeholder="1 999"></div>
 <div><label for="kw">Мощность по документам, кВт</label><input id="kw" inputmode="decimal" placeholder="110,32" aria-describedby="kw-help"><p id="kw-help" class="hint">Не пересчитывайте округлённые л.с. из объявления.</p></div>
 </fieldset>
-<fieldset class="calc-step"><legend>2. Даты и условия утильсбора</legend>
+<fieldset class="calc-step"><legend>Дата выпуска и ввоза</legend>
 <div><label for="built">Дата изготовления</label><input id="built" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10"><p class="hint">По документам, а не первая регистрация. Можно 8 цифр без точек.</p></div>
-<div><label for="filed">Дата таможенной декларации</label><input id="filed" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10"><p class="hint">Можно указать плановую дату в 2026 или 2027.</p></div>
-<div class="full"><label for="elig">Условия личного ввоза для утильсбора</label><select id="elig"><option value="">Пока не проверил</option><option value="yes">Условия подтверждены</option><option value="no">Условия не выполнены</option></select><p class="hint">Например, проверьте предыдущий ввоз за 12 месяцев, регистрацию на плательщика и сроки до продажи. Без подтверждения не подставляем льготную ставку.</p></div>
+<div><label for="filed">Когда оформят на таможне?</label><input id="filed" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10"><p class="hint">Можно указать плановую дату в 2026 или 2027.</p></div>
+<div class="full"><label for="elig">Подтвердили право на льготный утильсбор?</label><select id="elig"><option value="">Пока не проверил</option><option value="yes">Условия подтверждены</option><option value="no">Условия не выполнены</option></select><p class="hint">Например, проверьте предыдущий ввоз за 12 месяцев, регистрацию на плательщика и сроки до продажи. Без подтверждения не подставляем льготную ставку.</p></div>
 </fieldset>
-<fieldset class="calc-step"><legend>3. Расходы до вашего города, ₽</legend>
-<div><label for="hub">Город таможенного оформления</label><select id="hub" disabled><option value="">Сначала выберите страну</option><option value="ussuriysk">Уссурийск</option><option value="blagoveshchensk">Благовещенск</option><option value="vladivostok">Владивосток</option></select></div>
-<div><label for="destination">Город выдачи авто</label><select id="destination"><option value="">Выберите город</option><option value="moscow">Москва</option><option value="hub">Самовывоз после оформления</option><option value="custom">Другой город</option></select></div>
-<p class="hint full" id="route-hint">Выберите страну покупки и город оформления.</p>
-<div class="full" id="custom-wrap" hidden><label for="destination-name">Название города выдачи</label><input id="destination-name" maxlength="80" placeholder="Например, Казань"><p class="hint">Введите сумму доставки до этого города из вашей сметы.</p></div>
+<fieldset class="calc-step"><legend>Расходы из вашей сметы, ₽</legend>
 <div><label for="log" id="log-label">Логистика до таможни</label><input id="log" inputmode="decimal"><p class="hint" id="log-hint">Введите сумму по конкретной машине.</p></div>
 <div><label for="broker">Брокер и оформление</label><input id="broker" inputmode="decimal"></div>
 <div><label for="delivery" id="delivery-label">Доставка после оформления</label><input id="delivery" inputmode="decimal" aria-describedby="route-hint" disabled></div>
 <div><label for="service">Услуги компании</label><input id="service" inputmode="decimal"></div>
 <p class="hint full">Не дублируйте сборы, которые уже сидят в другой строке. Если расхода нет или он включён выше, укажите 0. Пустая строка означает «не учтено».</p>
 </fieldset>
-<details class="calc-more" id="advanced"><summary>Точная таможенная стоимость, другая дата утиля и сравнение</summary>
+<details class="calc-more" id="advanced"><summary>Дополнительные параметры</summary>
 <div class="calc-step">
 <div><label for="cv">Таможенная стоимость, ₽</label><input id="cv" inputmode="decimal"><p class="hint">Из расчёта брокера или по цене покупки по курсу ЦБ. Иначе оценим по цене оплаты; это не одно и то же.</p></div>
 <div><label for="util-date">Дата уплаты утильсбора</label><input id="util-date" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10"><p class="hint">Если отличается от даты декларации.</p></div>
@@ -241,15 +216,17 @@ textarea{min-height:96px;resize:vertical}
 <div><label for="offer">Цена из вашей сметы, ₽</label><input id="offer" inputmode="decimal"><p class="hint">Только если в неё входят те же расходы.</p></div>
 <div><label for="comparison">Дата декларации для сравнения</label><input id="comparison" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10"><p class="hint">Курсы и расходы те же. Для сравнения считаем утильсбор на эту же дату.</p></div>
 </div></details>
-<a class="btn o calc-jump" href="#calc-result">Посмотреть смету ↓</a>
+<button type="submit" class="btn g primary">Посмотреть смету</button>
+</details>
+<button type="button" class="example-link clear-link" id="clear" hidden>Начать заново</button>
 </form>
-<section class="res" id="calc-result" aria-labelledby="result-title">
+<section class="res" id="calc-result" aria-labelledby="result-title" tabindex="-1" hidden>
 <h3 id="result-title">Ваша смета</h3>
 <div aria-live="polite"><p class="note" id="res-type">Заполните данные автомобиля</p><strong class="total" id="total">—</strong><p class="note" id="context"></p><div class="milestones" id="milestones" hidden></div><p id="calc-status" class="flag"></p></div>
 <div id="br"></div><details id="breakdown" hidden><summary>Все расходы по строкам</summary><div id="detail-lines"></div></details>
 <p id="comparison-out" class="flag" hidden></p><p id="offer-out" class="flag" hidden></p>
-<div id="cr-share" class="cr-share" hidden>
- <span class="cr-kicker">Сохранить или отправить</span>
+<details id="cr-share" class="cr-share" hidden>
+ <summary>Сохранить или отправить смету</summary>
  <label for="cr-share-car">Авто для карточки <span class="hint">(по желанию)</span></label>
  <input id="cr-share-car" type="text" placeholder="Например, Kia K5 2022" maxlength="65">
  <label for="cr-share-until">Курс действителен до <span class="hint">(только если подтверждено)</span></label>
@@ -260,9 +237,11 @@ textarea{min-height:96px;resize:vertical}
   <button class="btn g" type="button" id="cr-share-req">Заявка с этой сметой</button>
  </div>
  <p class="hint" id="cr-share-state" role="status"></p>
-</div>
+</details>
 </section>
 </div>
+</div>
+<details class="tool-drawer" id="extra-tools"><summary>Сравнить машины или посчитать от бюджета</summary>
 <section class="calc-toolbox" aria-labelledby="calc-tools-heading">
 <h3 id="calc-tools-heading">Проверьте бюджет и сравните варианты</h3>
 <details class="calc-tool">
@@ -290,6 +269,7 @@ textarea{min-height:96px;resize:vertical}
 </details>
 </section>
 <details class="calc-more" style="margin-top:18px"><summary>Как считаем и где проверить ставки</summary><p class="hint">Возраст для пошлины считаем на дату декларации, для утильсбора - на выбранную дату уплаты. Ровно 3 года относятся к группе «до 3 лет включительно», ровно 5 - к группе «свыше 3 до 5 лет включительно». Если точной даты изготовления нет, уточните расчётную дату у таможенного представителя; правила для пошлины и утильсбора могут различаться. Калькулятор не рассчитывает гибриды, электромобили, оформление в других странах ЕАЭС и нестандартные сценарии утильсбора.</p><p class="hint">Пошлина в примере - единая ставка пошлин и налогов для личного ввоза. Таможенный сбор за оформление и утильсбор показаны отдельно. Условия не подтверждены - утильсбор не включаем. Ставки на 2027 год применены по опубликованным правилам, которые могут измениться.</p><p class="hint"><a href="https://docs.eaeunion.org/upload/iblock/dfd/7gwn0syz11yzy0nh1wo6wu1q9z1uzx4t/cncd_19032018_107_doc.pdf" target="_blank" rel="noopener">Пошлина: ЕЭК № 107, прил. 2</a> · <a href="https://docs.eaeunion.org/upload/iblock/65f/bjalok8l57pkctnq06rgg2gj22i466jr/clcd_03072017_74_doc.pdf" target="_blank" rel="noopener">Дата изготовления: ЕЭК № 74</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_156832/fa680b07af423adb3a41d702b10b38386564470d/" target="_blank" rel="noopener">Утильсбор: постановление № 1291</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_491874/92d969e26a4326c5d02fa79b8f9cf4994ee5633b/" target="_blank" rel="noopener">Таможенный сбор: постановление № 1637</a>.</p></details>
+</details>
 </div></section>
 
 <style>
@@ -305,6 +285,11 @@ textarea{min-height:96px;resize:vertical}
 @media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.grid4,.signs{grid-template-columns:minmax(0,1fr)}}
 </style>
+<section class="band" id="personal-review"><div class="wrap review-shell">
+<div><p class="eyebrow">ЛИЧНЫЙ РАЗБОР</p><h2>Вам уже посчитали авто? Я проверю предложение.</h2><p class="lead">Я Шамсудин. Пришлите скрин расчёта и ваш город. Скажу, какие расходы вошли в цену, чего не хватает и что уточнить до предоплаты.</p></div>
+<div><a class="btn g primary" href="https://t.me/chestny_raschet_auto_bot" target="_blank" rel="noopener">Открыть Telegram</a><p class="hint">В боте выберите «Разбор вашего авто». На скрине закройте личные и платёжные данные.</p><a class="text-action" href="#zayavka" data-intake-mode="review">Подготовить текст заявки</a></div>
+</div></section>
+<details class="site-drawer" id="reading"><summary>Примеры расчётов, гайд и частые вопросы</summary>
 <section class="band alt" id="hidden"><div class="wrap">
 <h2>Какие расходы проверять в смете</h2>
 <p class="lead">Разница зависит от маршрута и условий сделки. Вот четыре строки, которые стоит отдельно проверить в любой смете.</p>
@@ -382,7 +367,6 @@ textarea{min-height:96px;resize:vertical}
 .paynote{font-size:14px;margin-top:8px;min-height:1.4em}
 @media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="author"><div class="wrap"><h2>Кто сделал «Честный расчёт»</h2><p class="lead">Меня зовут Шамсудин Шахбанов. Я больше четырёх лет работаю в автобизнесе, считаю стоимость привоза и руковожу продажами.</p><p>Я сделал этот проект, потому что «под ключ» в разных сметах может означать совсем разные вещи. Хочу, чтобы до перевода денег за бронь вы могли сами проверить, какие расходы учли и во сколько машина обойдётся в вашем городе.</p><p style="margin-top:16px"><a class="btn o" href="#calc">Проверить смету в калькуляторе</a></p></div></section>
 <section class="band alt" id="price"><div class="wrap">
 <h2>Цены</h2>
 <p class="lead">Продажи гайда ещё не открыты. Пока можно бесплатно открыть чек-лист.</p>
@@ -398,6 +382,19 @@ textarea{min-height:96px;resize:vertical}
 .done{display:none;padding:14px;border-radius:10px;background:color-mix(in srgb,var(--green) 15%,transparent);margin-top:12px}
 .copy{width:100%;min-height:140px;font-size:14px}
 </style>
+<section class="band alt" id="faq"><div class="wrap faq">
+<h2>Частые вопросы</h2>
+<details><summary>Вы продаёте машины?</summary><p>Нет. Мы не продаём автомобили и не рекламируем компании. Наша задача - чтобы вы понимали честную цену и могли проверить любое предложение сами.</p></details>
+<details><summary>Насколько точен калькулятор?</summary><p>Пошлина, утильсбор и таможенный сбор считаются по ставкам на дату обновления. Калькулятор подставляет ориентир по российскому плечу до Москвы. Международную логистику, оформление и услуги вводите по своей смете. Курсы вводятся вручную; резерв можно добавить отдельно.</p></details>
+<details><summary>Как я получу гайд после оплаты?</summary><p>После подтверждения оплаты мы отправим файл Excel с гайдом и калькулятором на электронную почту, указанную при оформлении заказа. Кассовый чек направляется в электронном виде. Продажи пока не открыты.</p></details>
+<details><summary>Подойдёт ли гайд для Китая и Кореи?</summary><p>Да. Для прямого личного ввоза применяются единые ставки, но маршрут и условия ввоза могут изменить итоговую смету. Основные направления на сайте - Китай и Корея.</p></details>
+<details><summary>Что будет, если я оформлю машину в 2027 году?</summary><p>Для бензиновых и дизельных авто до 3 л и до 117,68 кВт включительно льготные суммы не меняются, если выполнены условия личного ввоза. Для остальных вариантов укажите вторую дату в настройках сравнения. Если машина пересечёт возрастной порог, калькулятор пересчитает и пошлину.</p></details>
+<details><summary>Можно ли вернуть деньги?</summary><p>После запуска от гайда можно отказаться в течение 7 дней, не считая дня покупки. Если файл не пришёл, не открывается или есть другая проблема, напишите нам. Подробно - в разделе «Документы».</p></details>
+</div></section>
+
+</details>
+<section class="band" id="author"><div class="wrap"><h2>Кто сделал «Честный расчёт»</h2><p class="lead">Меня зовут Шамсудин Шахбанов. Я больше четырёх лет работаю в автобизнесе, считаю стоимость привоза и руковожу продажами.</p><p>Я сделал этот проект, потому что «под ключ» в разных сметах может означать совсем разные вещи. Хочу, чтобы до перевода денег за бронь вы могли сами проверить, какие расходы учли и во сколько машина обойдётся в вашем городе.</p></div></section>
+<details class="site-drawer" id="intake-drawer"><summary>Форма для заявки или разбора сметы</summary>
 <section class="band chr-intake" id="zayavka" aria-labelledby="chr-intake-title">
   <div class="wrap">
     <div class="chr-intake-eyebrow">Перед покупкой</div>
@@ -481,28 +478,19 @@ textarea{min-height:96px;resize:vertical}
       <textarea id="chri-output" rows="11" readonly></textarea>
       <div class="chr-intake-actions">
         <button class="btn g" id="chri-copy" type="button">Скопировать текст</button>
-        <a class="btn o" href="#contacts">Посмотреть контакты</a>
+        <a class="btn o" href="https://t.me/chestny_raschet_auto_bot" target="_blank" rel="noopener">Открыть Telegram</a>
       </div>
       <p class="hint" id="chri-copy-status" role="status" aria-live="polite">Скопируйте текст и отправьте его сами через контакты проекта.</p>
     </div>
   </div>
 </section>
+</details>
 
 <style>
 .faq details{border-bottom:1px solid var(--line);padding:14px 0}
 .faq summary{cursor:pointer;font-weight:600;font-size:17px;min-height:30px}
 .faq details p{margin:10px 0 0;color:var(--mute);max-width:75ch}
 </style>
-<section class="band alt" id="faq"><div class="wrap faq">
-<h2>Частые вопросы</h2>
-<details><summary>Вы продаёте машины?</summary><p>Нет. Мы не продаём автомобили и не рекламируем компании. Наша задача - чтобы вы понимали честную цену и могли проверить любое предложение сами.</p></details>
-<details><summary>Насколько точен калькулятор?</summary><p>Пошлина, утильсбор и таможенный сбор считаются по ставкам на дату обновления. Калькулятор подставляет ориентир по российскому плечу до Москвы. Международную логистику, оформление и услуги вводите по своей смете. Курсы вводятся вручную; резерв можно добавить отдельно.</p></details>
-<details><summary>Как я получу гайд после оплаты?</summary><p>После подтверждения оплаты мы отправим файл Excel с гайдом и калькулятором на электронную почту, указанную при оформлении заказа. Кассовый чек направляется в электронном виде. Продажи пока не открыты.</p></details>
-<details><summary>Подойдёт ли гайд для Китая и Кореи?</summary><p>Да. Для прямого личного ввоза применяются единые ставки, но маршрут и условия ввоза могут изменить итоговую смету. Основные направления на сайте - Китай и Корея.</p></details>
-<details><summary>Что будет, если я оформлю машину в 2027 году?</summary><p>Для бензиновых и дизельных авто до 3 л и до 117,68 кВт включительно льготные суммы не меняются, если выполнены условия личного ввоза. Для остальных вариантов укажите вторую дату в настройках сравнения. Если машина пересечёт возрастной порог, калькулятор пересчитает и пошлину.</p></details>
-<details><summary>Можно ли вернуть деньги?</summary><p>После запуска от гайда можно отказаться в течение 7 дней, не считая дня покупки. Если файл не пришёл, не открывается или есть другая проблема, напишите нам. Подробно - в разделе «Документы».</p></details>
-</div></section>
-
 <style>
 .foot{background:var(--navy);color:#c7d2ea;font-size:14px}
 .foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
@@ -549,6 +537,69 @@ textarea{min-height:96px;resize:vertical}
 <details id="vozvrat"><summary>Доставка и возврат</summary><div class="t"><p>Гайд - электронный файл, физической доставки нет. После подтверждения оплаты отправим файл на электронную почту, указанную при оформлении заказа. Условия возврата указаны в разделе 6 публичной оферты.</p></div></details>
 </div>
 </div></footer>
+
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#112820;--mute:#4e6359;--line:#d4e2d9;--panel:#f5f9f6;--green:#087457;--navy:#123a2f;--navy2:#153d31;--coral:#a04329}
+[hidden]{display:none!important}
+body{background:#fff}
+.top{background:white;color:var(--ink);border-bottom:1px solid var(--line);position:relative}
+.top .wrap{min-height:65px;gap:18px}
+.top .logo,.top .nav a{color:var(--ink)}
+.top .logo b{color:#fff;box-shadow:none}
+.top-review,.text-action{color:#08664d;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+.top-review{white-space:nowrap;font-size:14px}
+#calc{padding-block:clamp(26px,5vw,66px);background:#f1f8f3}
+.entry-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);align-items:start;gap:clamp(28px,6vw,92px)}
+.intro{padding-top:9px}
+.eyebrow{font-size:12px;font-weight:750;letter-spacing:.13em;color:#18604c;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.eyebrow span{width:7px;height:7px;border-radius:50%;background:#138a66}
+.intro h1{font-size:clamp(35px,5.1vw,68px);letter-spacing:-.045em;text-wrap:balance;line-height:1.03}
+.intro-lead{font-size:clamp(16px,1.65vw,20px);color:var(--mute);margin:18px 0 0;max-width:40ch}
+.intro-link{display:grid;justify-items:start;gap:2px;margin-top:24px}
+.intro-link small{color:var(--mute);font-size:13px}
+.intro-link a{color:#08664d;text-underline-offset:4px;font-weight:750}
+#calc .calc{display:grid;grid-template-columns:minmax(0,1fr);margin:0;gap:13px}
+#f{background:#fff;border:1px solid #cee0d3;border-radius:22px;padding:clamp(14px,3vw,27px);box-shadow:0 8px 26px #123a2f0b;gap:13px}
+.form-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.form-head h2{font-size:clamp(23px,3vw,32px);margin:0;text-wrap:initial}
+#calc label{font-weight:700;color:#263b32}
+#calc input,#calc select{border-color:#aebfb4}
+.example-link{padding:7px 0;background:none;border:0;color:#08664d;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:650 13px/1.25 Inter,system-ui,sans-serif;text-align:right}
+.clear-link{justify-self:start}
+.quick-step{gap:9px}
+.simple-route{background:#eaf6ef;color:#174f3e;border-radius:9px;font-size:14px;font-weight:700;padding:8px 11px;margin:0}
+#route-hint,#price-currency-hint,.quick-hint{margin:0}
+.quick-hint{color:#9b2f1b}
+#simple-details .calc-step{margin-top:14px}
+#simple-details>summary{margin-bottom:4px}
+#simple-details .primary{margin-top:13px}
+.primary{width:100%}
+#calc .res{position:static;background:#123a2f}
+#calc .res label{color:#fff}
+#calc .res .line,#calc .res details{border-color:#557469}
+#calc .res .flag{background:#245848}
+#calc .res .flag.warn{background:#663a25}
+#calc .res .milestones{border-color:#557469;background:#557469}
+#calc .res .milestone{background:#214d3f}
+.tool-drawer,.site-drawer{max-width:1180px;border-top:1px solid var(--line);margin:24px auto 0;padding:12px 0}
+.tool-drawer>summary,.site-drawer>summary{font-weight:700;color:#39584c;cursor:pointer;font-size:14px}
+.site-drawer{margin-inline:max(5vw,16px);margin-block:0}
+.site-drawer>.band{padding-inline:0}
+#personal-review{padding-block:30px}
+.review-shell{display:grid;grid-template-columns:1.25fr .75fr;gap:24px 36px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:clamp(17px,3vw,33px)}
+.review-shell h2{font-size:clamp(25px,3.2vw,39px)}
+.review-shell .lead{margin:0}
+.review-shell .hint{margin:7px 0}
+#author{padding-block:26px}
+#author h2{font-size:27px}
+@media(max-width:800px){
+ .entry-grid,.review-shell{grid-template-columns:minmax(0,1fr);gap:18px}
+ .intro-link{margin-top:12px}.intro-lead{margin-top:10px}
+ .top .nav,.top-review{display:none}
+ .quick-step{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:370px){.intro h1{font-size:34px}.form-head h2{font-size:21px}.example-link{font-size:12px}.quick-step{grid-template-columns:minmax(0,1fr)}}
+</style>
 
 <script>
 {
@@ -609,15 +660,11 @@ const evaluate=p=>{
   return {pay,cv,age,ua,d,f,u,missing,costs,customs,sub,reserve,total:money(sub+reserve)};
 };
 const ROUTES={
-  cn:{market:'Китай',currency:'CNY',hubs:{ussuriysk:{name:'Уссурийск',moscow:220000},blagoveshchensk:{name:'Благовещенск',moscow:220000}}},
+  cn:{market:'Китай',currency:'CNY',hubs:{khorgos:{name:'Хоргос',moscow:null,transit:true},used:{name:'Благовещенск или Уссурийск',moscow:220000,unresolved:true}}},
   kr:{market:'Корея',currency:'KRW',hubs:{vladivostok:{name:'Владивосток',moscow:220000}}}
 };
 const demo={route:'personal',market:'kr',hub:'vladivostok',destination:'moscow',currency:'KRW','vehicle-price':22000000,rate:.063242,eur:90,cc:1999,kw:110.32,built:'10.11.2022',filed:'05.12.2026',elig:'yes',log:null,broker:null,delivery:ROUTES.kr.hubs.vladivostok.moscow,service:null,rs:0,cv:1350800,comparison:'15.01.2027'};
 const hero={...demo,price:demo['vehicle-price'],rate:.0614*1.03,kw100:11032,built:date(demo.built),filed:date(demo.filed),udate:date(demo.filed)};
-const h=evaluate(hero);
-const heroRows=[['Авто с конвертацией',h.pay],['Пошлина',h.d],['Утильсбор',h.u],['Таможенный сбор',h.f],['Владивосток → Москва',hero.delivery]];
-doc('rcp').innerHTML=heroRows.map(([label,v])=>`<div class="row"><span>${label}</span><span class="num">${fmt(v)}</span><div class="bar"><i style="width:${(v/h.total*100).toFixed(1)}%"></i></div></div>`).join('');
-doc('hero-total').textContent=fmt(h.total);
 const gd=date('2027-01-15');
 doc('guide-preview-total').textContent=[evaluate({...hero,kw100:13239}).customs,evaluate({...hero,kw100:13239,filed:gd,udate:gd}).customs].map(fmt).join(' / ');
 const line=(label,value)=>`<div class="line"><span>${label}</span><b>${value===null?'не учтено':fmt(value)}</b></div>`;
@@ -641,24 +688,25 @@ const getHub=()=>{
   return r&&Object.hasOwn(r.hubs,k)?r.hubs[k]:null;
 };
 function routeUI(fillPreset=false){
-  const route=getRoute(), hubSelect=doc('hub'), hubs=Object.keys(route?.hubs??{}), dest=raw('destination');
-  hubSelect.disabled=hubs.length===0;
-  for(const opt of hubSelect.options){
-    if(opt.value){opt.hidden=opt.disabled=!hubs.includes(opt.value);}
-    else opt.textContent=route?'Выберите город оформления':'Сначала выберите страну';
-  }
-  if(hubs.length===1)hubSelect.value=hubs[0];
-  else if(!hubs.includes(hubSelect.value))hubSelect.value='';
-  const hub=getHub();
-  doc('custom-wrap').hidden=dest!=='custom';
-  doc('log-label').textContent=hub?'Логистика до таможни: '+hub.name:'Логистика до таможни';
-  doc('delivery-label').textContent=hub&&dest==='moscow'?hub.name+' → Москва':hub&&dest==='hub'?'Доставка после оформления: самовывоз':'Доставка после оформления';
-  doc('route-hint').textContent=!route?'Выберите Китай или Корею.':!hub?'Укажите город таможенного оформления.':dest==='moscow'?hub.name+' → Москва: '+fmt(hub.moscow)+' за автовоз по России. Это ориентир, а не фиксированная цена. Если есть свой тариф, замените сумму ниже.':dest==='hub'?'Самовывоз: '+hub.name+'. Доставку после оформления не добавляем.':dest==='custom'?'Укажите город и сумму вручную. Ставка на Москву сюда не переносится.':'Выберите город выдачи, чтобы добавить доставку после оформления.';
-  doc('log-hint').textContent=hub?'Укажите цену доставки из страны покупки до этого города. Универсальной ставки нет.':'Укажите стоимость по фактическому маршруту.';
-  doc('delivery').disabled=!hub||!['moscow','custom'].includes(dest);
+  const route=getRoute(), market=raw('market'), dest=raw('destination'), condition=raw('condition');
+  doc('condition-wrap').hidden=market!=='cn';
+  doc('hub').value=market==='kr'?'vladivostok':market==='cn'?(condition==='new'?'khorgos':condition==='used'?'used':''):'';
+  if(market!=='kr'&&dest==='hub')doc('destination').value='';
+  doc('destination').querySelector('[value="hub"]').disabled=market!=='kr';
+  doc('destination').querySelector('[value="hub"]').hidden=market!=='kr';
+  const activeDest=raw('destination'),hub=getHub();
+  doc('custom-wrap').hidden=activeDest!=='custom';
+  doc('log-label').textContent='Доставка из страны покупки';
+  doc('delivery-label').textContent='Доставка по России';
+  doc('route-summary').hidden=!hub;
+  doc('route-summary').textContent=hub?'Маршрут: через '+hub.name:'';
+  doc('route-hint').hidden=!hub||!activeDest;
+  doc('route-hint').textContent=!hub?'':activeDest==='moscow'?(hub.moscow===null?'Стоимость доставки через Хоргос до Москвы уточняется.':'Доставка по России до Москвы: ориентир 220 000 ₽.') : activeDest==='hub'?'После оформления заберёте авто сами.':activeDest==='custom'?'Доставку до вашего города нужно уточнить.':'';
+  doc('log-hint').textContent='Если есть цена в предложении, внесите её. Иначе оставьте поле пустым.';
+  doc('delivery').disabled=!hub||!['moscow','custom'].includes(activeDest);
   if(fillPreset){
-    doc('delivery').value=hub&&dest==='moscow'?hub.moscow:hub&&dest==='hub'?0:'';
-    deliveryPreset=Boolean(hub&&dest==='moscow');
+    doc('delivery').value=hub&&activeDest==='moscow'?hub.moscow??'':hub&&activeDest==='hub'?0:'';
+    deliveryPreset=Boolean(hub&&activeDest==='moscow'&&hub.moscow!==null);
   }
 }
 // The helper scenarios use the same validated calculator inputs and evaluate() as the main estimate.
@@ -809,18 +857,19 @@ function draw(){
   for(const key of Object.keys(COSTS))p[key]=raw(key)?parse(raw(key)):null;
   const badDelivery=Boolean(destination)&&p.delivery!==null&&(!Number.isFinite(p.delivery)||p.delivery>1e9);
   if(!destination||badDelivery)p.delivery=null;
-  doc('vehicle-price-label').textContent='Цена автомобиля, '+currency;
-  doc('vehicle-price').placeholder=PRICE_EXAMPLES[currency];
+  doc('vehicle-price-label').textContent=getRoute()?'Цена в объявлении, '+({KRW:'₩',CNY:'¥',RUB:'₽'}[currency]):'Цена в объявлении';
+  doc('vehicle-price').placeholder=getRoute()?PRICE_EXAMPLES[currency]:'Введите цену';
   doc('rate').placeholder=RATE_EXAMPLES[currency];
-  doc('price-currency-hint').textContent=priceNeedsReview?'Валюта изменилась. Введите цену в '+UNITS[currency]+' заново.':'Сумма в '+UNITS[currency]+'.';
+  doc('price-currency-hint').hidden=!getRoute();doc('price-currency-hint').textContent=priceNeedsReview?'Валюта изменилась. Введите цену в '+UNITS[currency]+' заново.':'Сумма в '+UNITS[currency]+'.';
   doc('rate-wrap').hidden=currency==='RUB';doc('rate-hint').textContent='Введите ₽ '+captions[currency]+'. Прибавьте наценку банка, если она есть.';
   const status=doc('calc-status'), br=doc('br'), detail=doc('breakdown'), comp=doc('comparison-out'), off=doc('offer-out'), stages=doc('milestones');
   doc('total').textContent='—';doc('context').textContent='';doc('res-type').textContent='Предварительная смета';br.innerHTML='';detail.hidden=true;comp.hidden=true;off.hidden=true;stages.hidden=true;
   status.className='flag';
   const positive=(v,max)=>Number.isFinite(v)&&v>0&&v<=max;
-  if(mode!=='personal'){calcTools.sync(null);status.textContent=mode==='manual'?'Для гибрида, электромобиля или другого оформления нужен отдельный расчёт. Уточните тип силовой установки и мощность по документам: не подставляйте пиковую мощность вместо 30-минутной.':'Выберите условия ввоза в шаге 1.';return;}
+  if(mode!=='personal'){calcTools.sync(null);status.textContent=mode==='manual'?'Для гибрида, электромобиля или другого оформления нужен отдельный расчёт. Уточните тип силовой установки и мощность по документам: не подставляйте пиковую мощность вместо 30-минутной.':'Укажите тип двигателя в разделе «Данные для расчёта».';return;}
   const errors=[];
   if(!getRoute())errors.push('страну покупки');
+  else if(!getHub())errors.push('новое авто или с пробегом');
   if(!positive(rate,1e6))errors.push('курс оплаты (₽ за единицу валюты)');
   if(!positive(eur,1e5))errors.push('курс евро ЦБ');
   if(!Number.isInteger(p.cc)||!positive(p.cc,20000))errors.push('объём двигателя целым числом');
@@ -835,25 +884,25 @@ function draw(){
   const budgetValid=errors.length===0;
   if(!positive(p.price,1e12)||priceNeedsReview||money(p.price*rate)>1e9||money(p.price*rate)<=0)errors.push('цену авто в '+currency+' в пределах расчёта');
   const toolInputs={p,currency,destination,exampleMode,deliveryPreset,budgetValid};
-  if(errors.length){calcTools.sync(toolInputs);status.className='flag warn';status.textContent='Проверьте или заполните: '+errors.join(', ')+'.';return;}
+  if(errors.length){calcTools.sync(toolInputs);status.className='flag warn';status.textContent='Для расчёта ещё нужно указать: '+errors.join(', ')+'.';return;}
   const r=evaluate(p),partial=r.u===null||r.missing.length>0;
   doc('res-type').textContent=exampleMode?(partial?'Учебный пример · не все расходы учтены':'Учебный пример · условные курсы и расходы'):(partial?'Промежуточная сумма · не все расходы учтены':'Предварительная смета со всеми введёнными расходами');
   doc('total').textContent=fmt(r.total);
   const routeText=[rroute.market,hub?.name,dest==='hub'&&destination?'самовывоз':destination].filter(Boolean).join(' → ');
   calcTools.sync({...toolInputs,r,routeText});
-  doc('context').textContent=routeText+' · декларация '+dd(filed)+' · возраст '+AGE_TEXT[r.age]+(r.ua!==r.age||+filed!==+udate?' · утильсбор на '+dd(udate)+', '+AGE_TEXT[r.ua]:'');
+  doc('context').textContent=routeText;
   const toHub=money(r.pay+r.customs+(p.log??0)+(p.broker??0)+p.extra);
   const hubComplete=r.u!==null&&p.log!==null&&p.broker!==null;
   const before='Авто, учтённые платежи и расходы до оформления. Без услуг компании и резерва.';
-  const next=(!hub?'Укажите город оформления.':!destination?'Укажите город выдачи.':badDelivery?'Проверьте сумму доставки.':p.delivery===null?'Доставка не включена. Введите её стоимость.':!hubComplete||p.service===null?'Не все расходы учтены.':'Включая введённые услуги компании'+(r.reserve?' и резерв.':'.'))+(deliveryPreset&&p.delivery!==null?' Доставка по ориентиру, не по фиксированному тарифу.':'');
-  stages.innerHTML=milestone((hubComplete?'До города оформления':'До города оформления · неполная сумма')+(hub?' ('+hub.name+')':''),hub?toHub:null,hub?before:'Выберите город таможенного оформления.')+
+  const next=(!hub?'Уточните данные авто.':!destination?'Укажите город получения.':badDelivery?'Проверьте сумму доставки.':p.delivery===null?'Доставка в ваш город пока не учтена.':!hubComplete||p.service===null?'Не все расходы учтены.':'Включая введённые услуги компании'+(r.reserve?' и резерв.':'.'))+(deliveryPreset&&p.delivery!==null?' Доставка по ориентиру, не по фиксированному тарифу.':'');
+  stages.innerHTML=(hub?.transit||hub?.unresolved?'':milestone((hubComplete?'До города оформления':'До города оформления · неполная сумма')+(hub?' ('+hub.name+')':''),hub?toHub:null,hub?before:'Маршрут пока не определён.'))+
     milestone('До города выдачи'+(destination?' ('+destination+')':''),p.delivery===null?null:r.total,next);
   stages.hidden=false;
   const notes=[];
-  if(r.u===null)notes.push('Утильсбор не включён: условия не подтверждены или не выполнены.');
+  if(r.u===null)notes.push('Утильсбор пока не учтён.');
   if(badDelivery)notes.push('Проверьте сумму доставки после оформления. Сейчас она не включена.');
   if(r.missing.length)notes.push('Не учтено: '+r.missing.map(k=>COSTS[k].toLowerCase()).join(', ')+'.');
-  if(p.cv===null)notes.push('Таможенная стоимость предварительно принята равной цене оплаты. Если она отличается, внесите её в дополнительные настройки.');
+  if(p.cv===null)notes.push('Для таможни пока использована цена покупки.');
   if(r.u!==null&&p.cc<=3000&&p.kw100<=11768)notes.push('В расчёте применена льготная ставка утильсбора.');
   if(r.u!==null&&(p.cc>3000||p.kw100>11768))notes.push('По мощности или объёму применяется повышенный утильсбор.');
   status.className='flag'+(partial?' warn':'');status.textContent=notes.join(' ');
@@ -871,9 +920,18 @@ function draw(){
     off.textContent=partial?'Сравнение с предложением доступно, когда заполнены расходы и подтверждён утильсбор.':positive(n,1e9)?'Предложение минус наша смета: '+signed(money(n-r.total))+'. Сверьте набор услуг и город доставки.':'Проверьте цену из вашей сметы.';
   }
 }
-doc('f').addEventListener('submit',e=>{e.preventDefault();draw()});
+const showResult=()=>{doc('calc-result').hidden=false;draw();doc('calc-result').focus({preventScroll:true});doc('calc-result').scrollIntoView({block:'nearest'});};
+doc('f').addEventListener('submit',e=>{e.preventDefault();showResult();});
+doc('to-details').addEventListener('click',()=>{
+  const hint=doc('quick-hint'), price=parse(raw('vehicle-price'));
+  const error=!getRoute()?['market','Выберите Китай или Корею.']:!getHub()?['condition','Укажите, новое авто или с пробегом.']:!Number.isFinite(price)||price<=0||priceNeedsReview?['vehicle-price','Введите цену из объявления.']:!raw('destination')?['destination','Выберите город получения.']:raw('destination')==='custom'&&!raw('destination-name')?['destination-name','Напишите, где получите авто.']:null;
+  hint.hidden=!error;hint.textContent=error?error[1]:'';
+  if(error){doc(error[0]).focus();return;}
+  doc('simple-details').hidden=false;doc('simple-details').open=true;doc('route').focus();
+});
+
 doc('f').addEventListener('input',e=>{
-  if(e.target.id==='vehicle-price')priceNeedsReview=false;
+  if(e.target.id==='vehicle-price')priceNeedsReview=false;doc('quick-hint').hidden=true;doc('clear').hidden=false;
   if(e.target.id==='delivery')deliveryPreset=false;
   if(e.target.id==='destination-name'&&lastCustomName&&lastCustomName!==raw('destination-name')){
     doc('delivery').value='';doc('offer').value='';lastCustomName='';
@@ -884,7 +942,7 @@ doc('f').addEventListener('change',e=>{
   if(e.target.id==='market'){
     const market=raw('market'),r=getRoute();
     if(lastMarket&&market!==lastMarket){
-      for(const id of ['hub','log','broker','origin-extra','cv','offer'])doc(id).value='';
+      for(const id of ['hub','condition','log','broker','origin-extra','cv','offer','vehicle-price'])doc(id).value='';
       priceNeedsReview=Boolean(raw('vehicle-price'));
       doc('rate').value='';
       if(exampleMode){
@@ -896,14 +954,15 @@ doc('f').addEventListener('change',e=>{
     if(r){doc('currency').value=r.currency;switchCurrency();}
     routeUI(true);
   }
-  if(e.target.id==='hub'){for(const id of ['log','broker','offer'])doc(id).value='';routeUI(true);}
+  if(e.target.id==='condition'){for(const id of ['log','broker','offer'])doc(id).value='';routeUI(true);}
   if(e.target.id==='destination'){doc('offer').value='';routeUI(true);}
   if(e.target.id==='destination-name')lastCustomName=raw('destination-name');
   if(e.target.id==='currency')switchCurrency();
+  doc('clear').hidden=false;doc('quick-hint').hidden=true;if(['market','condition'].includes(e.target.id))doc('calc-result').hidden=true;
   draw();
 });
-doc('reset').addEventListener('click',()=>{doc('f').reset();exampleMode=true;for(const [key,val] of Object.entries(demo))doc(key).value=val??'';lastCurrency=raw('currency');lastMarket=raw('market');lastCustomName='';priceNeedsReview=false;routeUI(true);draw();});
-doc('clear').addEventListener('click',()=>{doc('f').reset();doc('advanced').open=false;doc('breakdown').open=false;exampleMode=false;lastCurrency=raw('currency');lastMarket=raw('market');lastCustomName='';priceNeedsReview=false;routeUI(true);draw();doc('market').focus();});
+doc('reset').addEventListener('click',()=>{HTMLFormElement.prototype.reset.call(doc('f'));exampleMode=true;for(const [key,val] of Object.entries(demo))doc(key).value=val??'';lastCurrency=raw('currency');lastMarket=raw('market');lastCustomName='';priceNeedsReview=false;routeUI(true);doc('clear').hidden=false;doc('quick-hint').hidden=true;doc('simple-details').hidden=false;doc('simple-details').open=false;showResult();});
+doc('clear').addEventListener('click',()=>{HTMLFormElement.prototype.reset.call(doc('f'));doc('simple-details').open=false;doc('simple-details').hidden=true;doc('calc-result').hidden=true;doc('clear').hidden=true;doc('quick-hint').hidden=true;doc('advanced').open=false;doc('breakdown').open=false;exampleMode=false;lastCurrency=raw('currency');lastMarket=raw('market');lastCustomName='';priceNeedsReview=false;routeUI(true);draw();doc('market').focus();});
 routeUI();draw();
 
 for(const a of document.querySelectorAll('.pay')){
@@ -1164,6 +1223,7 @@ if(CONFIG.email){const p=document.getElementById('contacts');p.append(document.c
     open(name,preset) {
       if (!validMode(name)) return false;
       selectMode(name);
+      document.getElementById('intake-drawer').open=true;
       prefill(preset);
       section.scrollIntoView({block:'start'});
       const tab = modeButtons.find(b=>b.dataset.chriPick===name);
@@ -1192,7 +1252,7 @@ function snapshot(){
   const omissions=details.split(/(?<=[.!?])\s+/u).filter(x=>/не включ|не учт|проверьте сумму/i.test(x));
   const ctx=txt('context');
   const market=val('market')==='cn'?'Китай':val('market')==='kr'?'Корея':'';
-  const city=val('destination')==='moscow'?'Москва':val('destination')==='hub'?$('hub')?.selectedOptions[0]?.textContent.trim():val('destination-name');
+  const city=val('destination')==='moscow'?'Москва':val('destination')==='hub'?'Владивосток':val('destination-name');
   const currency=val('currency'), rate=currency==='RUB'?'Оплата в рублях':(val('rate')+' ₽ за 1 '+currency);
   const until=val('cr-share-until');
   const untilText=currency==='RUB'?'':until?' · срок по данным пользователя: '+until.split('-').reverse().join('.'):' · срок не подтверждён';
@@ -1285,10 +1345,19 @@ document.addEventListener('chestny:intake-ready',e=>{
 document.getElementById('cr-budget-req').addEventListener('click',()=>{
  const v=id=>document.getElementById(id)?.value.trim()||'';
  const d=v('destination');
- const p={market:v('market'),car:v('calc-lot-name'),budget:v('calc-budget'),city:d==='moscow'?'Москва':d==='hub'?document.getElementById('hub').selectedOptions[0]?.value?document.getElementById('hub').selectedOptions[0].textContent.trim():'':v('destination-name')};
+ const p={market:v('market'),car:v('calc-lot-name'),budget:v('calc-budget'),city:d==='moscow'?'Москва':d==='hub'?v('hub')==='vladivostok'?'Владивосток':'':v('destination-name')};
  window.ChestnyIntake?.open('selection',p);location.hash='zayavka';
 });
 
+</script>
+<script>
+(() => {
+  const openSection=hash=>{if(!/^#[a-z][a-z0-9-]*$/.test(hash))return;let el=document.getElementById(hash.slice(1));for(let p=el?.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;};
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)openSection(a.getAttribute('href'));},true);
+  addEventListener('hashchange',()=>openSection(location.hash));
+  document.addEventListener('chr:intake-prefill',()=>document.getElementById('intake-drawer').open=true,true);
+  openSection(location.hash);
+})();
 </script>
 </body>
 </html>
