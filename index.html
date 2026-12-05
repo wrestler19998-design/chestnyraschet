@@ -133,7 +133,7 @@ textarea{min-height:96px;resize:vertical}
 <fieldset class="calc-step"><legend>1. Автомобиль</legend>
 <div class="full"><label for="route">Как оформляете авто</label><select id="route"><option value="">Выберите условия</option><option value="personal">Бензин или дизель, ввожу на себя в РФ</option><option value="manual">Гибрид, электромобиль или другое оформление</option></select><p class="hint">Автоматический расчёт только для легковых авто (M1), когда таможенное оформление для личного пользования проходит в РФ.</p></div>
 <div class="full"><label for="market">Страна покупки</label><select id="market"><option value="">Выберите страну</option><option value="cn">Китай</option><option value="kr">Корея</option></select></div>
-<div><label for="vehicle-price">Цена автомобиля</label><input id="vehicle-price" inputmode="decimal" placeholder="22 000 000"></div>
+<div><label for="vehicle-price" id="vehicle-price-label">Цена автомобиля, KRW</label><input id="vehicle-price" inputmode="decimal" placeholder="22 000 000" aria-describedby="price-currency-hint"><p class="hint" id="price-currency-hint">Сумма в корейских вонах.</p></div>
 <div><label for="currency">Валюта оплаты</label><select id="currency"><option value="KRW">KRW · корейская вона</option><option value="CNY">CNY · китайский юань</option><option value="RUB">RUB · российский рубль</option></select></div>
 <div id="rate-wrap"><label for="rate">Курс оплаты, ₽</label><input id="rate" inputmode="decimal" placeholder="0,0614"><p class="hint" id="rate-hint">Рублей за 1 единицу валюты.</p></div>
 <div id="eur-wrap"><label for="eur">Курс ЦБ: ₽ за 1 евро</label><input id="eur" inputmode="decimal" placeholder="90"><p class="hint"><a href="https://www.cbr.ru/currency_base/daily/" target="_blank" rel="noopener">Курсы Банка России</a> на дату декларации.</p></div>
@@ -146,7 +146,7 @@ textarea{min-height:96px;resize:vertical}
 <div class="full"><label for="elig">Условия личного ввоза для утильсбора</label><select id="elig"><option value="">Пока не проверил</option><option value="yes">Условия подтверждены</option><option value="no">Условия не выполнены</option></select><p class="hint">Например, проверьте предыдущий ввоз за 12 месяцев, регистрацию на плательщика и сроки до продажи. Без подтверждения не подставляем льготную ставку.</p></div>
 </fieldset>
 <fieldset class="calc-step"><legend>3. Расходы до вашего города, ₽</legend>
-<div class="full"><label for="destination">Куда доставить авто</label><select id="destination"><option value="">Выберите город</option><option value="moscow">Москва</option><option value="hub">Самовывоз в точке оформления</option><option value="custom">Другой город или маршрут</option></select><p class="hint" id="route-hint">Выберите страну покупки и город. Ориентир подставится только для известного маршрута.</p></div>
+<div class="full"><label for="destination">Куда доставить авто</label><select id="destination"><option value="">Выберите город</option><option value="moscow">Москва</option><option value="hub">Самовывоз в точке оформления</option><option value="custom">Другой город или маршрут</option></select><p class="hint" id="route-hint">Выберите страну покупки и город. Ориентир подставится только для известного маршрута.</p><p class="hint">Если знаете точную цену, замените ориентир в строке доставки. Сумма, которую вы ввели, используется в расчёте.</p></div>
 <div class="full" id="custom-wrap" hidden><label for="destination-name">Ваш город и откуда везём</label><input id="destination-name" maxlength="80" placeholder="Например, Владивосток → Казань"><p class="hint">Введите сумму доставки из вашей сметы.</p></div>
 <div><label for="log" id="log-label">Логистика до таможни</label><input id="log" inputmode="decimal"><p class="hint" id="log-hint">Введите сумму по конкретной машине.</p></div>
 <div><label for="broker">Брокер и оформление</label><input id="broker" inputmode="decimal"></div>
@@ -158,6 +158,7 @@ textarea{min-height:96px;resize:vertical}
 <div class="calc-step">
 <div><label for="cv">Таможенная стоимость, ₽</label><input id="cv" inputmode="decimal"><p class="hint">Из расчёта брокера или по цене покупки по курсу ЦБ. Иначе оценим по цене оплаты; это не одно и то же.</p></div>
 <div><label for="util-date">Дата уплаты утильсбора</label><input id="util-date" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10"><p class="hint">Если отличается от даты декларации.</p></div>
+<div><label for="origin-extra">Дополнительные расходы в стране покупки, ₽</label><input id="origin-extra" inputmode="decimal"><p class="hint">Например, осмотр или услуги на месте, если они не включены в цену и доставку. Пустое поле не добавляет расход.</p></div>
 <div><label for="rs">Резерв, %</label><input id="rs" inputmode="decimal"><p class="hint">По умолчанию 0. Не обязательный платёж.</p></div>
 <div><label for="offer">Цена из вашей сметы, ₽</label><input id="offer" inputmode="decimal"><p class="hint">Только если в неё входят те же расходы.</p></div>
 <div><label for="comparison">Дата декларации для сравнения</label><input id="comparison" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10"><p class="hint">Курсы и расходы те же. Для сравнения считаем утильсбор на эту же дату.</p></div>
@@ -407,7 +408,7 @@ const COSTS={log:'Логистика до таможни',broker:'Брокер �
 const evaluate=p=>{
   const pay=money(p.price*p.rate),cv=p.cv??pay,age=ageGroup(p.built,p.filed),ua=ageGroup(p.built,p.udate),
         d=duty(age,cv,p.cc,p.eur),f=fee(cv),u=p.elig==='yes'?util(p.kw100,p.cc,ua,year(p.udate)):null,
-        missing=Object.keys(COSTS).filter(id=>p[id]===null),costs=Object.keys(COSTS).reduce((a,id)=>a+(p[id]??0),0),
+        missing=Object.keys(COSTS).filter(id=>p[id]===null),costs=money(Object.keys(COSTS).reduce((a,id)=>a+(p[id]??0),p.extra??0)),
         customs=money(d+f+(u??0)),sub=money(pay+customs+costs),reserve=money(sub*p.rs/100);
   return {pay,cv,age,ua,d,f,u,missing,costs,customs,sub,reserve,total:money(sub+reserve)};
 };
@@ -422,7 +423,17 @@ const gd=date('2027-01-15');
 doc('guide-preview-total').textContent=[evaluate({...hero,kw100:13239}).customs,evaluate({...hero,kw100:13239,filed:gd,udate:gd}).customs].map(fmt).join(' / ');
 const line=(label,value)=>`<div class="line"><span>${label}</span><b>${value===null?'не учтено':fmt(value)}</b></div>`;
 const captions={KRW:'за 1 вону, не за 100 или 1000',CNY:'за 1 юань',RUB:''};
-let exampleMode=false;
+let exampleMode=false, lastCurrency='KRW', lastMarket='', priceNeedsReview=false;
+const UNITS={KRW:'корейских вонах',CNY:'китайских юанях',RUB:'российских рублях'};
+const PRICE_EXAMPLES={KRW:'22 000 000',CNY:'100 000',RUB:'1 300 000'};
+const RATE_EXAMPLES={KRW:'0,0614',CNY:'12,40',RUB:''};
+function switchCurrency(){
+  const currency=raw('currency');
+  if(currency===lastCurrency)return;
+  priceNeedsReview=Boolean(raw('vehicle-price'));
+  doc('rate').value='';
+  lastCurrency=currency;
+}
 const getRoute=()=>Object.hasOwn(ROUTES,raw('market'))?ROUTES[raw('market')]:null;
 function routeUI(fillPreset=false){
   const route=getRoute(), dest=raw('destination'),known=route&&['moscow','hub'].includes(dest);
@@ -437,8 +448,12 @@ function draw(){
   const currency=raw('currency'),mode=raw('route'),filed=date(raw('filed')),built=date(raw('built')),ud=date(raw('util-date')),udate=ud??filed;
   const rate=currency==='RUB'?1:parse(raw('rate'),8),eur=parse(raw('eur'),6),
     p={built,filed,udate,price:parse(raw('vehicle-price')),rate,eur,cc:parse(raw('cc')),kw100:Math.round(parse(raw('kw'))*100),
-      cv:raw('cv')?parse(raw('cv')):null,rs:raw('rs')?parse(raw('rs')):0,elig:raw('elig')};
+      cv:raw('cv')?parse(raw('cv')):null,rs:raw('rs')?parse(raw('rs')):0,extra:raw('origin-extra')?parse(raw('origin-extra')):0,elig:raw('elig')};
   for(const key of Object.keys(COSTS))p[key]=raw(key)?parse(raw(key)):null;
+  doc('vehicle-price-label').textContent='Цена автомобиля, '+currency;
+  doc('vehicle-price').placeholder=PRICE_EXAMPLES[currency];
+  doc('rate').placeholder=RATE_EXAMPLES[currency];
+  doc('price-currency-hint').textContent=priceNeedsReview?'Валюта изменилась. Введите цену в '+UNITS[currency]+' заново.':'Сумма в '+UNITS[currency]+'.';
   doc('rate-wrap').hidden=currency==='RUB';doc('rate-hint').textContent='Введите ₽ '+captions[currency]+'. Прибавьте наценку банка, если она есть.';
   const status=doc('calc-status'), br=doc('br'), detail=doc('breakdown'), comp=doc('comparison-out'), off=doc('offer-out');
   doc('total').textContent='—';doc('context').textContent='';doc('res-type').textContent='Предварительная смета';br.innerHTML='';detail.hidden=true;comp.hidden=true;off.hidden=true;
@@ -448,7 +463,7 @@ function draw(){
   const errors=[];
   if(!getRoute())errors.push('страну покупки');
   if(!raw('destination')||(raw('destination')==='custom'&&!raw('destination-name')))errors.push('город и маршрут доставки');
-  if(!positive(p.price,1e12))errors.push('цену авто');
+  if(!positive(p.price,1e12)||priceNeedsReview)errors.push('цену авто в '+currency);
   if(!positive(rate,1e6)||money(p.price*rate)>1e9||money(p.price*rate)<=0)errors.push('курс оплаты (₽ за единицу валюты)');
   if(!positive(eur,1e5))errors.push('курс евро ЦБ');
   if(!Number.isInteger(p.cc)||!positive(p.cc,20000))errors.push('объём двигателя целым числом');
@@ -458,6 +473,7 @@ function draw(){
   if(raw('util-date')&&(!ud||![2026,2027].includes(year(ud))||!filed||ud<filed))errors.push('дату утильсбора (не раньше декларации)');
   if(p.cv!==null&&!positive(p.cv,1e9))errors.push('таможенную стоимость');
   if(!Number.isFinite(p.rs)||p.rs>100)errors.push('резерв от 0 до 100%');
+  if(!Number.isFinite(p.extra)||p.extra>1e9)errors.push('дополнительные расходы в стране покупки');
   for(const [key,label] of Object.entries(COSTS))if(p[key]!==null&&(!Number.isFinite(p[key])||p[key]>1e9))errors.push(label.toLowerCase());
   if(errors.length){status.className='flag warn';status.textContent='Проверьте или заполните: '+errors.join(', ')+'.';return;}
   const r=evaluate(p),partial=r.u===null||r.missing.length>0;
@@ -473,10 +489,10 @@ function draw(){
   if(r.u!==null&&p.cc<=3000&&p.kw100<=11768)notes.push('В расчёте применена льготная ставка утильсбора.');
   if(r.u!==null&&(p.cc>3000||p.kw100>11768))notes.push('По мощности или объёму применяется повышенный утильсбор.');
   status.className='flag'+(partial?' warn':'');status.textContent=notes.join(' ');
-  br.innerHTML=[['Автомобиль',r.pay],['Таможенные платежи'+(r.u===null?' без утильсбора':''),r.customs],['Логистика и услуги',r.missing.length===4?null:r.costs],...(r.reserve?[['Резерв (не платёж)',r.reserve]]:[])].map(([l,v])=>line(l,v)).join('');
+  br.innerHTML=[['Автомобиль',r.pay],['Таможенные платежи'+(r.u===null?' без утильсбора':''),r.customs],['Логистика и услуги',r.missing.length===4&&!p.extra?null:r.costs],...(r.reserve?[['Резерв (не платёж)',r.reserve]]:[])].map(([l,v])=>line(l,v)).join('');
   // Mandatory components always visible; optional cost rows are expandable.
   br.innerHTML+=`<div class="note">Пошлина: ${fmt(r.d)} · сбор: ${fmt(r.f)} · утильсбор: ${r.u===null?'не учтён':fmt(r.u)}</div>`;
-  doc('detail-lines').innerHTML=[...Object.entries(COSTS).map(([k,v])=>[v,p[k]]),['База для таможни (справочно)',r.cv],['Сумма без резерва',r.sub]].map(([l,v])=>line(l,v)).join('');detail.hidden=false;
+  doc('detail-lines').innerHTML=[...Object.entries(COSTS).map(([k,v])=>[v,p[k]]),...(raw('origin-extra')?[['Расходы в стране покупки',p.extra]]:[]),['База для таможни (справочно)',r.cv],['Сумма без резерва',r.sub]].map(([l,v])=>line(l,v)).join('');detail.hidden=false;
   if(raw('comparison')){
     const c=date(raw('comparison'));comp.hidden=false;
     if(!c||![2026,2027].includes(year(c))||c<built){comp.textContent='Дата сравнения должна быть в 2026 или 2027 и не раньше выпуска.'}
@@ -488,15 +504,24 @@ function draw(){
   }
 }
 doc('f').addEventListener('submit',e=>{e.preventDefault();draw()});
-doc('f').addEventListener('input',draw);
+doc('f').addEventListener('input',e=>{if(e.target.id==='vehicle-price')priceNeedsReview=false;draw();});
 doc('f').addEventListener('change',e=>{
-  if(e.target.id==='market'){const r=getRoute();if(r&&!raw('vehicle-price')){doc('currency').value=r.currency;doc('rate').value='';}routeUI(true);}
+  if(e.target.id==='market'){
+    const market=raw('market'),r=getRoute();
+    if(lastMarket&&market!==lastMarket){
+      for(const id of ['log','origin-extra','cv','offer'])doc(id).value='';
+      priceNeedsReview=Boolean(raw('vehicle-price'));
+    }
+    lastMarket=market;
+    if(r){doc('currency').value=r.currency;switchCurrency();}
+    routeUI(true);
+  }
   if(e.target.id==='destination'){routeUI(true);}
-  if(e.target.id==='currency')doc('rate').value='';
+  if(e.target.id==='currency')switchCurrency();
   draw();
 });
-doc('reset').addEventListener('click',()=>{doc('f').reset();exampleMode=true;for(const [key,val] of Object.entries(demo))doc(key).value=val??'';routeUI();draw();});
-doc('clear').addEventListener('click',()=>{doc('f').reset();doc('advanced').open=false;doc('breakdown').open=false;exampleMode=false;routeUI();draw();doc('route').focus();});
+doc('reset').addEventListener('click',()=>{doc('f').reset();exampleMode=true;for(const [key,val] of Object.entries(demo))doc(key).value=val??'';lastCurrency=raw('currency');lastMarket=raw('market');priceNeedsReview=false;routeUI();draw();});
+doc('clear').addEventListener('click',()=>{doc('f').reset();doc('advanced').open=false;doc('breakdown').open=false;exampleMode=false;lastCurrency=raw('currency');lastMarket=raw('market');priceNeedsReview=false;routeUI();draw();doc('route').focus();});
 routeUI();draw();
 
 for(const a of document.querySelectorAll('.pay')){
