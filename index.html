@@ -110,6 +110,7 @@ a{color:inherit}
  .res .line>span:first-child{overflow-wrap:anywhere;min-width:0}
 }
 </style>
+<meta name="theme-color" content="#151b1b">
 </head>
 <body>
 
@@ -696,6 +697,63 @@ sup a{padding:0 2px;font-weight:750} #calc-result sup a{color:#c4f4df}
 .pro-law-link{display:inline-block;margin-top:10px;color:#d9f0e2;font-size:13px}
 @media(max-width:850px){.pro-doc-grid{grid-template-columns:1fr 1fr}.entry-grid{gap:20px;grid-template-columns:1fr}.intro h1{max-width:17ch}.pro-hero-photo{aspect-ratio:3.15}.law-shell{gap:14px}}
 @media(max-width:600px){.pro-doc-grid,.law-shell,.pro-route-grid{grid-template-columns:1fr}.intro h1{font-size:clamp(32px,9vw,44px)}.pro-hero-photo{margin-top:10px;aspect-ratio:3.45;border-radius:11px}.pro-hero-photo img{object-position:center 58%}.pro-hero-photo figcaption{font-size:9px;bottom:5px;left:5px;padding:3px 6px}.intro-link{grid-template-columns:auto;gap:0;margin-top:8px}.pro-note-list{font-size:10px}.pro-note-list b{font-size:11px}.review-shell{gap:15px}.pro-route-grid img{aspect-ratio:2.7}}
+</style>
+<style id="emerald-theme">
+/* Charcoal and emerald */
+:root,:root[data-theme] {
+  color-scheme:dark;
+  --bg:#111518;--ink:#eef3f1;--mute:#abb9b5;--line:#34423f;--panel:#1a211f;
+  --green:#69c5a1;--emerald:#11634c;--emerald-hover:#19765a;--navy:#141f1c;--navy2:#1b2b25;--coral:#ffae97;
+  --raised:#1b2322;--input:#131a19;--edge:#586d65;--signal:#94d8bd;--on-emerald:#f4f9f6;
+}
+body{background:var(--bg);color:var(--ink)}
+.top{background:#151b1b;border-color:var(--line)}
+.top .nav a{color:#c2ceca}
+.top .nav a:hover,.top-review,.text-action,.intro-link a,.example-link,.pro-form-meta a{color:var(--signal)}
+.top .logo b{background:#1e3530;box-shadow:inset 0 0 0 1.5px #5c8879}
+.logo b::after,.toc li::before{background-color:#087956}
+#calc{background:radial-gradient(ellipse at 12% 0%,#143a2e 0%,transparent 58%),#151b1b;border-color:var(--line)}
+.eyebrow,.review-shell .eyebrow{color:var(--signal)}
+.eyebrow span{background:var(--green)}
+.pro-hero-photo{background:#272f30;box-shadow:0 15px 35px #0005}
+.pro-hero-photo img{filter:brightness(.83) saturate(.85)}
+.pro-hero-photo figcaption{background:#111917ef;color:#edf7f3}
+#f{background:var(--raised);border-color:#41564f;box-shadow:0 18px 52px #0005}
+input,select,textarea,#calc input,#calc select{background:var(--input);color:var(--ink);border-color:var(--edge)}
+input::placeholder,textarea::placeholder{color:#9aaba5;opacity:1}
+:is(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+#calc label{color:#e2ebe7}
+.simple-route{color:#c9f6e4;background:#193e31}
+.quick-hint,.chr-intake-form .chri-error{color:#ffb6a0}
+.pro-note-list,.pro-note-list li:not(:first-child){border-color:var(--line);color:var(--mute)}
+.pro-note-list b{color:#e4efeb}
+.tool-drawer>summary,.site-drawer>summary{color:#d4e3dd}
+.btn.g,.review-actions .btn.g{background:var(--emerald);color:var(--on-emerald);box-shadow:inset 0 0 0 1px #5aa88c}
+.btn.g:hover,.review-actions .btn.g:hover{background:var(--emerald-hover);color:var(--on-emerald)}
+.signs li::before{color:#09251c}
+#calc .res{background:#182c25;border-color:#466a5c}
+#calc .res .line,#calc .res details,.cr-share{border-color:#4d7063}
+#calc .res .flag{background:#294d40}
+#calc .res .flag.warn{background:#703c2e;color:#fff1e9}
+#calc .res .milestones{border-color:#4d7063;background:#4d7063}
+#calc .res .milestone{background:#243d35}
+.cr-share input,.cr-share textarea{background:var(--input);color:var(--ink);border-color:var(--edge)}
+.review-shell{background:linear-gradient(115deg,#133c30,#172a23);border:1px solid #3b5b4f}
+.review-shell .lead,.review-actions p{color:#c3d4cd}
+.pro-document,.pro-route-grid article{background:var(--raised)}
+.pro-routes{background:#161d1c}
+.doc-sheet{background:#121b19;border-color:#465953}
+.doc-sheet header{color:#c6e5d8;border-color:#40554d}
+.doc-sheet small{color:#b9cbc4;border-color:#586f65}
+.doc-sheet dt{color:#bbcdc7}
+.doc-highlight,.law-list li:target{background:#233f34}
+.law-list li::marker,.pro-law-link,.chr-intake a:not(.btn){color:var(--signal)}
+.chr-intake-modes button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);background:#263e35}
+.chr-intake-evidence input{accent-color:#198563}
+.chr-intake-next .chr-intake-warning{border-color:#4b6259}
+.docs details{border-color:var(--line)}
+.sheet tr.y td:last-child{background:#2d4a3e;color:#adffda}
+::selection{background:#3cc997;color:#0a221a}
 </style>
 
 <script>
