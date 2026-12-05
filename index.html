@@ -140,7 +140,7 @@ textarea{min-height:96px;resize:vertical}
 <div><label for="kw">Мощность по документам, кВт</label><input id="kw" inputmode="decimal" placeholder="110,32" aria-describedby="kw-help"><p id="kw-help" class="hint">Не пересчитывайте округлённые л.с. из объявления.</p></div>
 </fieldset>
 <fieldset class="calc-step"><legend>2. Даты и условия утильсбора</legend>
-<div><label for="built">Дата изготовления</label><input id="built" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10"><p class="hint">По документам, а не первая регистрация.</p></div>
+<div><label for="built">Дата изготовления</label><input id="built" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10"><p class="hint">По документам, а не первая регистрация. Можно 8 цифр без точек.</p></div>
 <div><label for="filed">Дата таможенной декларации</label><input id="filed" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" maxlength="10"><p class="hint">Можно указать плановую дату в 2026 или 2027.</p></div>
 <div class="full"><label for="elig">Условия личного ввоза для утильсбора</label><select id="elig"><option value="">Пока не проверил</option><option value="yes">Условия подтверждены</option><option value="no">Условия не выполнены</option></select><p class="hint">Например, проверьте предыдущий ввоз за 12 месяцев, регистрацию на плательщика и сроки до продажи. Без подтверждения не подставляем льготную ставку.</p></div>
 </fieldset>
@@ -371,6 +371,7 @@ const parse = (str, places=2)=>{
   return new RegExp('^\\d+(?:\\.\\d{1,'+places+'})?$').test(s)?Number(s):NaN;
 };
 const date = s=>{
+  if(/^\d{8}$/.test(s))s=s.slice(0,2)+'.'+s.slice(2,4)+'.'+s.slice(4);
   const local=/^(\d{2})\.(\d{2})\.(\d{4})$/.exec(s);
   if(local)s=local[3]+'-'+local[2]+'-'+local[1];
   if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;
