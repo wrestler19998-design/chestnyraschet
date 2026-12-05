@@ -7,9 +7,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://chestnyraschet.ru/">
 <meta property="og:title" content="Честный расчёт авто">
-<meta property="og:description" content="Сколько на самом деле стоит авто из Китая и Кореи в 2026. Калькулятор цены под ключ и гайд.">
+<meta property="og:description" content="Калькулятор ввоза авто из Китая и Кореи: расходы до оформления и до вашего города. Гайд по проверке сметы.">
 <meta property="og:url" content="https://chestnyraschet.ru/">
-<meta name="description" content="Сколько на самом деле стоит авто из Китая и Кореи в 2026: калькулятор цены под ключ, гайд по пошлинам и утильсбору, разбор вашего авто перед оплатой.">
+<meta name="description" content="Калькулятор ввоза авто из Китая и Кореи: смета до оформления и до вашего города, гайд по пошлинам и утильсбору, разбор перед оплатой.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -85,14 +85,14 @@ a{color:inherit}
 <h1>Сколько на самом деле стоит авто из Китая и Кореи в 2026</h1>
 <p class="lead">Проверьте цену машины, таможенные платежи и доставку. Калькулятор покажет, что уже включено, а какие расходы ещё нужно уточнить.</p>
 <div class="cta"><a class="btn g" href="#calc">Посчитать свою машину</a><a class="btn o" href="#guide">Что в гайде</a></div>
-<div class="facts"><div><strong>117,68 кВт</strong>порог мощности для льготного утильсбора</div><div><strong>2026 / 2027</strong>сравнение по действующим ставкам</div><div><strong>Китай / Корея</strong>два маршрута через Дальний Восток</div></div>
+<div class="facts"><div><strong>117,68 кВт</strong>порог мощности для льготного утильсбора</div><div><strong>2026 / 2027</strong>сравнение по действующим ставкам</div><div><strong>Китай / Корея</strong>оформление на Дальнем Востоке</div></div>
 </div>
 <div class="receipt" aria-label="Пример честной сметы">
 <div class="ad"><span>Цена на площадке</span><s class="num">22 000 000 ₩</s></div>
 <div class="rcp-h"><span>Пример: Корея → Владивосток → Москва</span><span>Корея, седан 2,0 л, 150 л.с., 4 года</span></div>
 <div id="rcp"></div>
 <div class="tot"><span>Промежуточная сумма</span><b class="num" id="hero-total">-</b></div>
-<div class="stamp">Учебный пример. Автовоз Владивосток → Москва: 190 000 ₽. Логистика из Кореи до таможни, брокер и услуги не включены. Курсы условные.</div>
+<div class="stamp">Учебный пример, не текущий расчёт. Автовоз Владивосток → Москва: ориентир 220 000 ₽. Логистика из Кореи до таможни, брокер и услуги не включены. Курсы условные.</div>
 </div>
 </div></section>
 
@@ -119,6 +119,10 @@ textarea{min-height:96px;resize:vertical}
 .res details{border-top:1px solid #38507a;margin-top:8px;padding-top:8px}
 .res .flag{background:#1c3969;padding:9px 11px;border-radius:8px;margin:10px 0;font-size:14px}
 .res .flag.warn{background:#662d22}
+.res .milestones{display:grid;gap:1px;margin:12px 0 16px;overflow:hidden;border:1px solid #38507a;border-radius:9px;background:#38507a}
+.res .milestone{display:grid;gap:5px;padding:9px 11px;background:#162e54;font-size:14px}
+.res .milestone b{font-size:18px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.res .milestone small{color:#d6e0f4}
 .res [hidden],.form [hidden]{display:none!important}
 .calc-jump{display:none}
 @media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}.res{position:static;scroll-margin-top:65px}.calc-jump{display:inline-flex}}
@@ -131,8 +135,8 @@ textarea{min-height:96px;resize:vertical}
 <div class="calc">
 <form class="form" id="f">
 <fieldset class="calc-step"><legend>1. Автомобиль</legend>
-<div class="full"><label for="route">Как оформляете авто</label><select id="route"><option value="">Выберите условия</option><option value="personal">Бензин или дизель, ввожу на себя в РФ</option><option value="manual">Гибрид, электромобиль или другое оформление</option></select><p class="hint">Автоматический расчёт только для легковых авто (M1), когда таможенное оформление для личного пользования проходит в РФ.</p></div>
 <div class="full"><label for="market">Страна покупки</label><select id="market"><option value="">Выберите страну</option><option value="cn">Китай</option><option value="kr">Корея</option></select></div>
+<div class="full"><label for="route">Как оформляете авто</label><select id="route"><option value="">Выберите условия</option><option value="personal">Бензин или дизель, ввожу на себя в РФ</option><option value="manual">Гибрид, электромобиль или другое оформление</option></select><p class="hint">Автоматический расчёт только для легковых авто (M1), когда таможенное оформление для личного пользования проходит в РФ.</p></div>
 <div><label for="vehicle-price" id="vehicle-price-label">Цена автомобиля, KRW</label><input id="vehicle-price" inputmode="decimal" placeholder="22 000 000" aria-describedby="price-currency-hint"><p class="hint" id="price-currency-hint">Сумма в корейских вонах.</p></div>
 <div><label for="currency">Валюта оплаты</label><select id="currency"><option value="KRW">KRW · корейская вона</option><option value="CNY">CNY · китайский юань</option><option value="RUB">RUB · российский рубль</option></select></div>
 <div id="rate-wrap"><label for="rate">Курс оплаты, ₽</label><input id="rate" inputmode="decimal" placeholder="0,0614"><p class="hint" id="rate-hint">Рублей за 1 единицу валюты.</p></div>
@@ -146,11 +150,13 @@ textarea{min-height:96px;resize:vertical}
 <div class="full"><label for="elig">Условия личного ввоза для утильсбора</label><select id="elig"><option value="">Пока не проверил</option><option value="yes">Условия подтверждены</option><option value="no">Условия не выполнены</option></select><p class="hint">Например, проверьте предыдущий ввоз за 12 месяцев, регистрацию на плательщика и сроки до продажи. Без подтверждения не подставляем льготную ставку.</p></div>
 </fieldset>
 <fieldset class="calc-step"><legend>3. Расходы до вашего города, ₽</legend>
-<div class="full"><label for="destination">Куда доставить авто</label><select id="destination"><option value="">Выберите город</option><option value="moscow">Москва</option><option value="hub">Самовывоз в точке оформления</option><option value="custom">Другой город или маршрут</option></select><p class="hint" id="route-hint">Выберите страну покупки и город. Ориентир подставится только для известного маршрута.</p><p class="hint">Если знаете точную цену, замените ориентир в строке доставки. Сумма, которую вы ввели, используется в расчёте.</p></div>
-<div class="full" id="custom-wrap" hidden><label for="destination-name">Ваш город и откуда везём</label><input id="destination-name" maxlength="80" placeholder="Например, Владивосток → Казань"><p class="hint">Введите сумму доставки из вашей сметы.</p></div>
+<div><label for="hub">Город таможенного оформления</label><select id="hub" disabled><option value="">Сначала выберите страну</option><option value="ussuriysk">Уссурийск</option><option value="blagoveshchensk">Благовещенск</option><option value="vladivostok">Владивосток</option></select></div>
+<div><label for="destination">Город выдачи авто</label><select id="destination"><option value="">Выберите город</option><option value="moscow">Москва</option><option value="hub">Самовывоз после оформления</option><option value="custom">Другой город</option></select></div>
+<p class="hint full" id="route-hint">Выберите страну покупки и город оформления.</p>
+<div class="full" id="custom-wrap" hidden><label for="destination-name">Название города выдачи</label><input id="destination-name" maxlength="80" placeholder="Например, Казань"><p class="hint">Введите сумму доставки до этого города из вашей сметы.</p></div>
 <div><label for="log" id="log-label">Логистика до таможни</label><input id="log" inputmode="decimal"><p class="hint" id="log-hint">Введите сумму по конкретной машине.</p></div>
 <div><label for="broker">Брокер и оформление</label><input id="broker" inputmode="decimal"></div>
-<div><label for="delivery" id="delivery-label">Доставка после таможни</label><input id="delivery" inputmode="decimal"></div>
+<div><label for="delivery" id="delivery-label">Доставка после оформления</label><input id="delivery" inputmode="decimal" aria-describedby="route-hint" disabled></div>
 <div><label for="service">Услуги компании</label><input id="service" inputmode="decimal"></div>
 <p class="hint full">Не дублируйте сборы, которые уже сидят в другой строке. Если расхода нет или он включён выше, укажите 0. Пустая строка означает «не учтено».</p>
 </fieldset>
@@ -167,7 +173,7 @@ textarea{min-height:96px;resize:vertical}
 </form>
 <section class="res" id="calc-result" aria-labelledby="result-title">
 <h3 id="result-title">Ваша смета</h3>
-<div aria-live="polite"><p class="note" id="res-type">Заполните данные автомобиля</p><strong class="total" id="total">—</strong><p class="note" id="context"></p><p id="calc-status" class="flag"></p></div>
+<div aria-live="polite"><p class="note" id="res-type">Заполните данные автомобиля</p><strong class="total" id="total">—</strong><p class="note" id="context"></p><div class="milestones" id="milestones" hidden></div><p id="calc-status" class="flag"></p></div>
 <div id="br"></div><details id="breakdown" hidden><summary>Все расходы по строкам</summary><div id="detail-lines"></div></details>
 <p id="comparison-out" class="flag" hidden></p><p id="offer-out" class="flag" hidden></p>
 </section>
@@ -412,8 +418,11 @@ const evaluate=p=>{
         customs=money(d+f+(u??0)),sub=money(pay+customs+costs),reserve=money(sub*p.rs/100);
   return {pay,cv,age,ua,d,f,u,missing,costs,customs,sub,reserve,total:money(sub+reserve)};
 };
-const ROUTES={cn:{market:'Китай',hub:'Уссурийск',moscow:220000,currency:'CNY'},kr:{market:'Корея',hub:'Владивосток',moscow:190000,currency:'KRW'}};
-const demo={route:'personal',market:'kr',destination:'moscow',currency:'KRW','vehicle-price':22000000,rate:.063242,eur:90,cc:1999,kw:110.32,built:'10.11.2022',filed:'05.12.2026',elig:'yes',log:null,broker:null,delivery:190000,service:null,rs:0,cv:1350800,comparison:'15.01.2027'};
+const ROUTES={
+  cn:{market:'Китай',currency:'CNY',hubs:{ussuriysk:{name:'Уссурийск',moscow:220000},blagoveshchensk:{name:'Благовещенск',moscow:220000}}},
+  kr:{market:'Корея',currency:'KRW',hubs:{vladivostok:{name:'Владивосток',moscow:220000}}}
+};
+const demo={route:'personal',market:'kr',hub:'vladivostok',destination:'moscow',currency:'KRW','vehicle-price':22000000,rate:.063242,eur:90,cc:1999,kw:110.32,built:'10.11.2022',filed:'05.12.2026',elig:'yes',log:null,broker:null,delivery:ROUTES.kr.hubs.vladivostok.moscow,service:null,rs:0,cv:1350800,comparison:'15.01.2027'};
 const hero={...demo,price:demo['vehicle-price'],rate:.0614*1.03,kw100:11032,built:date(demo.built),filed:date(demo.filed),udate:date(demo.filed)};
 const h=evaluate(hero);
 const heroRows=[['Авто с конвертацией',h.pay],['Пошлина',h.d],['Утильсбор',h.u],['Таможенный сбор',h.f],['Владивосток → Москва',hero.delivery]];
@@ -422,8 +431,10 @@ doc('hero-total').textContent=fmt(h.total);
 const gd=date('2027-01-15');
 doc('guide-preview-total').textContent=[evaluate({...hero,kw100:13239}).customs,evaluate({...hero,kw100:13239,filed:gd,udate:gd}).customs].map(fmt).join(' / ');
 const line=(label,value)=>`<div class="line"><span>${label}</span><b>${value===null?'не учтено':fmt(value)}</b></div>`;
+const escapeText=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const milestone=(label,value,note)=>`<div class="milestone"><span>${escapeText(label)}</span><b>${value===null?'Не рассчитано':fmt(value)}</b><small>${escapeText(note)}</small></div>`;
 const captions={KRW:'за 1 вону, не за 100 или 1000',CNY:'за 1 юань',RUB:''};
-let exampleMode=false, lastCurrency='KRW', lastMarket='', priceNeedsReview=false;
+let exampleMode=false, lastCurrency='KRW', lastMarket='', lastCustomName='', priceNeedsReview=false, deliveryPreset=false;
 const UNITS={KRW:'корейских вонах',CNY:'китайских юанях',RUB:'российских рублях'};
 const PRICE_EXAMPLES={KRW:'22 000 000',CNY:'100 000',RUB:'1 300 000'};
 const RATE_EXAMPLES={KRW:'0,0614',CNY:'12,40',RUB:''};
@@ -435,34 +446,52 @@ function switchCurrency(){
   lastCurrency=currency;
 }
 const getRoute=()=>Object.hasOwn(ROUTES,raw('market'))?ROUTES[raw('market')]:null;
+const getHub=()=>{
+  const r=getRoute(),k=raw('hub');
+  return r&&Object.hasOwn(r.hubs,k)?r.hubs[k]:null;
+};
 function routeUI(fillPreset=false){
-  const route=getRoute(), dest=raw('destination'),known=route&&['moscow','hub'].includes(dest);
+  const route=getRoute(), hubSelect=doc('hub'), hubs=Object.keys(route?.hubs??{}), dest=raw('destination');
+  hubSelect.disabled=hubs.length===0;
+  for(const opt of hubSelect.options){
+    if(opt.value){opt.hidden=opt.disabled=!hubs.includes(opt.value);}
+    else opt.textContent=route?'Выберите город оформления':'Сначала выберите страну';
+  }
+  if(hubs.length===1)hubSelect.value=hubs[0];
+  else if(!hubs.includes(hubSelect.value))hubSelect.value='';
+  const hub=getHub();
   doc('custom-wrap').hidden=dest!=='custom';
-  doc('log-label').textContent=known?'Логистика до таможни: '+route.hub:'Логистика до таможни';
-  doc('delivery-label').textContent=route&&dest==='moscow'?route.hub+' → Москва':route&&dest==='hub'?'После таможни: самовывоз':'Доставка после таможни';
-  doc('route-hint').textContent=!route?'Выберите Китай или Корею.':dest==='moscow'?route.market+' → '+route.hub+' → Москва. '+fmt(route.moscow)+' — ориентир за автовоз по России, не фиксированная цена перевозчика. Можно заменить своей суммой.':dest==='hub'?'Самовывоз: '+route.hub+'. Доставку после таможни не добавляем.':dest==='custom'?'Вводится вручную. Тариф на Москву в этот маршрут не переносится.':'Выберите город. Для Москвы подставим ориентир из нашей сметы.';
-  doc('log-hint').textContent=known?'Цена зависит от точки отправления и машины. Универсальной ставки нет.':'Укажите стоимость по фактическому маршруту.';
-  if(fillPreset)doc('delivery').value=route&&dest==='moscow'?route.moscow:route&&dest==='hub'?0:'';
+  doc('log-label').textContent=hub?'Логистика до таможни: '+hub.name:'Логистика до таможни';
+  doc('delivery-label').textContent=hub&&dest==='moscow'?hub.name+' → Москва':hub&&dest==='hub'?'Доставка после оформления: самовывоз':'Доставка после оформления';
+  doc('route-hint').textContent=!route?'Выберите Китай или Корею.':!hub?'Укажите город таможенного оформления.':dest==='moscow'?hub.name+' → Москва: '+fmt(hub.moscow)+' за автовоз по России. Это ориентир, а не фиксированная цена. Если есть свой тариф, замените сумму ниже.':dest==='hub'?'Самовывоз: '+hub.name+'. Доставку после оформления не добавляем.':dest==='custom'?'Укажите город и сумму вручную. Ставка на Москву сюда не переносится.':'Выберите город выдачи, чтобы добавить доставку после оформления.';
+  doc('log-hint').textContent=hub?'Укажите цену доставки из страны покупки до этого города. Универсальной ставки нет.':'Укажите стоимость по фактическому маршруту.';
+  doc('delivery').disabled=!hub||!['moscow','custom'].includes(dest);
+  if(fillPreset){
+    doc('delivery').value=hub&&dest==='moscow'?hub.moscow:hub&&dest==='hub'?0:'';
+    deliveryPreset=Boolean(hub&&dest==='moscow');
+  }
 }
 function draw(){
   const currency=raw('currency'),mode=raw('route'),filed=date(raw('filed')),built=date(raw('built')),ud=date(raw('util-date')),udate=ud??filed;
+  const rroute=getRoute(),hub=getHub(),dest=raw('destination'),destination=hub?(dest==='moscow'?'Москва':dest==='hub'?hub.name:dest==='custom'?raw('destination-name'):''):'';
   const rate=currency==='RUB'?1:parse(raw('rate'),8),eur=parse(raw('eur'),6),
     p={built,filed,udate,price:parse(raw('vehicle-price')),rate,eur,cc:parse(raw('cc')),kw100:Math.round(parse(raw('kw'))*100),
       cv:raw('cv')?parse(raw('cv')):null,rs:raw('rs')?parse(raw('rs')):0,extra:raw('origin-extra')?parse(raw('origin-extra')):0,elig:raw('elig')};
   for(const key of Object.keys(COSTS))p[key]=raw(key)?parse(raw(key)):null;
+  const badDelivery=Boolean(destination)&&p.delivery!==null&&(!Number.isFinite(p.delivery)||p.delivery>1e9);
+  if(!destination||badDelivery)p.delivery=null;
   doc('vehicle-price-label').textContent='Цена автомобиля, '+currency;
   doc('vehicle-price').placeholder=PRICE_EXAMPLES[currency];
   doc('rate').placeholder=RATE_EXAMPLES[currency];
   doc('price-currency-hint').textContent=priceNeedsReview?'Валюта изменилась. Введите цену в '+UNITS[currency]+' заново.':'Сумма в '+UNITS[currency]+'.';
   doc('rate-wrap').hidden=currency==='RUB';doc('rate-hint').textContent='Введите ₽ '+captions[currency]+'. Прибавьте наценку банка, если она есть.';
-  const status=doc('calc-status'), br=doc('br'), detail=doc('breakdown'), comp=doc('comparison-out'), off=doc('offer-out');
-  doc('total').textContent='—';doc('context').textContent='';doc('res-type').textContent='Предварительная смета';br.innerHTML='';detail.hidden=true;comp.hidden=true;off.hidden=true;
+  const status=doc('calc-status'), br=doc('br'), detail=doc('breakdown'), comp=doc('comparison-out'), off=doc('offer-out'), stages=doc('milestones');
+  doc('total').textContent='—';doc('context').textContent='';doc('res-type').textContent='Предварительная смета';br.innerHTML='';detail.hidden=true;comp.hidden=true;off.hidden=true;stages.hidden=true;
   status.className='flag';
   const positive=(v,max)=>Number.isFinite(v)&&v>0&&v<=max;
-  if(mode!=='personal'){status.textContent=mode==='manual'?'Для этого варианта нужен отдельный расчёт. Этот калькулятор не подставляет ставки для бензина и дизеля.':'Выберите условия ввоза в шаге 1.';return;}
+  if(mode!=='personal'){status.textContent=mode==='manual'?'Для гибрида, электромобиля или другого оформления нужен отдельный расчёт. Уточните тип силовой установки и мощность по документам: не подставляйте пиковую мощность вместо 30-минутной.':'Выберите условия ввоза в шаге 1.';return;}
   const errors=[];
   if(!getRoute())errors.push('страну покупки');
-  if(!raw('destination')||(raw('destination')==='custom'&&!raw('destination-name')))errors.push('город и маршрут доставки');
   if(!positive(p.price,1e12)||priceNeedsReview)errors.push('цену авто в '+currency);
   if(!positive(rate,1e6)||money(p.price*rate)>1e9||money(p.price*rate)<=0)errors.push('курс оплаты (₽ за единицу валюты)');
   if(!positive(eur,1e5))errors.push('курс евро ЦБ');
@@ -479,18 +508,25 @@ function draw(){
   const r=evaluate(p),partial=r.u===null||r.missing.length>0;
   doc('res-type').textContent=exampleMode?(partial?'Учебный пример · не все расходы учтены':'Учебный пример · условные курсы и расходы'):(partial?'Промежуточная сумма · не все расходы учтены':'Предварительная смета со всеми введёнными расходами');
   doc('total').textContent=fmt(r.total);
-  const rroute=getRoute(), dest=raw('destination');
-  const routeText=dest==='moscow'?rroute.market+' → '+rroute.hub+' → Москва':dest==='hub'?rroute.market+' → '+rroute.hub+' (самовывоз)':rroute.market+' · '+raw('destination-name');
+  const routeText=[rroute.market,hub?.name,dest==='hub'&&destination?'самовывоз':destination].filter(Boolean).join(' → ');
   doc('context').textContent=routeText+' · декларация '+dd(filed)+' · возраст '+AGE_TEXT[r.age]+(r.ua!==r.age||+filed!==+udate?' · утильсбор на '+dd(udate)+', '+AGE_TEXT[r.ua]:'');
+  const toHub=money(r.pay+r.customs+(p.log??0)+(p.broker??0)+p.extra);
+  const hubComplete=r.u!==null&&p.log!==null&&p.broker!==null;
+  const before='Авто, учтённые платежи и расходы до оформления. Без услуг компании и резерва.';
+  const next=(!hub?'Укажите город оформления.':!destination?'Укажите город выдачи.':badDelivery?'Проверьте сумму доставки.':p.delivery===null?'Доставка не включена. Введите её стоимость.':!hubComplete||p.service===null?'Не все расходы учтены.':'Включая введённые услуги компании'+(r.reserve?' и резерв.':'.'))+(deliveryPreset&&p.delivery!==null?' Доставка по ориентиру, не по фиксированному тарифу.':'');
+  stages.innerHTML=milestone((hubComplete?'До города оформления':'До города оформления · неполная сумма')+(hub?' ('+hub.name+')':''),hub?toHub:null,hub?before:'Выберите город таможенного оформления.')+
+    milestone('До города выдачи'+(destination?' ('+destination+')':''),p.delivery===null?null:r.total,next);
+  stages.hidden=false;
   const notes=[];
   if(r.u===null)notes.push('Утильсбор не включён: условия не подтверждены или не выполнены.');
+  if(badDelivery)notes.push('Проверьте сумму доставки после оформления. Сейчас она не включена.');
   if(r.missing.length)notes.push('Не учтено: '+r.missing.map(k=>COSTS[k].toLowerCase()).join(', ')+'.');
   if(p.cv===null)notes.push('Таможенная стоимость предварительно принята равной цене оплаты. Если она отличается, внесите её в дополнительные настройки.');
   if(r.u!==null&&p.cc<=3000&&p.kw100<=11768)notes.push('В расчёте применена льготная ставка утильсбора.');
   if(r.u!==null&&(p.cc>3000||p.kw100>11768))notes.push('По мощности или объёму применяется повышенный утильсбор.');
   status.className='flag'+(partial?' warn':'');status.textContent=notes.join(' ');
-  br.innerHTML=[['Автомобиль',r.pay],['Таможенные платежи'+(r.u===null?' без утильсбора':''),r.customs],['Логистика и услуги',r.missing.length===4&&!p.extra?null:r.costs],...(r.reserve?[['Резерв (не платёж)',r.reserve]]:[])].map(([l,v])=>line(l,v)).join('');
-  // Mandatory components always visible; optional cost rows are expandable.
+  const priceDescription=currency==='RUB'?'Автомобиль':'Автомобиль ('+p.price.toLocaleString('ru-RU',{maximumFractionDigits:2})+' '+currency+')';
+  br.innerHTML=[[priceDescription,r.pay],['Таможенные платежи'+(r.u===null?' без утильсбора':''),r.customs],['Логистика и услуги',r.missing.length===4&&!p.extra?null:r.costs],...(r.reserve?[['Резерв (не платёж)',r.reserve]]:[])].map(([l,v])=>line(l,v)).join('');
   br.innerHTML+=`<div class="note">Пошлина: ${fmt(r.d)} · сбор: ${fmt(r.f)} · утильсбор: ${r.u===null?'не учтён':fmt(r.u)}</div>`;
   doc('detail-lines').innerHTML=[...Object.entries(COSTS).map(([k,v])=>[v,p[k]]),...(raw('origin-extra')?[['Расходы в стране покупки',p.extra]]:[]),['База для таможни (справочно)',r.cv],['Сумма без резерва',r.sub]].map(([l,v])=>line(l,v)).join('');detail.hidden=false;
   if(raw('comparison')){
@@ -504,24 +540,38 @@ function draw(){
   }
 }
 doc('f').addEventListener('submit',e=>{e.preventDefault();draw()});
-doc('f').addEventListener('input',e=>{if(e.target.id==='vehicle-price')priceNeedsReview=false;draw();});
+doc('f').addEventListener('input',e=>{
+  if(e.target.id==='vehicle-price')priceNeedsReview=false;
+  if(e.target.id==='delivery')deliveryPreset=false;
+  if(e.target.id==='destination-name'&&lastCustomName&&lastCustomName!==raw('destination-name')){
+    doc('delivery').value='';doc('offer').value='';lastCustomName='';
+  }
+  draw();
+});
 doc('f').addEventListener('change',e=>{
   if(e.target.id==='market'){
     const market=raw('market'),r=getRoute();
     if(lastMarket&&market!==lastMarket){
-      for(const id of ['log','origin-extra','cv','offer'])doc(id).value='';
+      for(const id of ['hub','log','broker','origin-extra','cv','offer'])doc(id).value='';
       priceNeedsReview=Boolean(raw('vehicle-price'));
+      doc('rate').value='';
+      if(exampleMode){
+        for(const id of ['eur','cc','kw','built','filed','elig','util-date','service','rs','comparison'])doc(id).value='';
+        exampleMode=false;
+      }
     }
     lastMarket=market;
     if(r){doc('currency').value=r.currency;switchCurrency();}
     routeUI(true);
   }
-  if(e.target.id==='destination'){routeUI(true);}
+  if(e.target.id==='hub'){for(const id of ['log','broker','offer'])doc(id).value='';routeUI(true);}
+  if(e.target.id==='destination'){doc('offer').value='';routeUI(true);}
+  if(e.target.id==='destination-name')lastCustomName=raw('destination-name');
   if(e.target.id==='currency')switchCurrency();
   draw();
 });
-doc('reset').addEventListener('click',()=>{doc('f').reset();exampleMode=true;for(const [key,val] of Object.entries(demo))doc(key).value=val??'';lastCurrency=raw('currency');lastMarket=raw('market');priceNeedsReview=false;routeUI();draw();});
-doc('clear').addEventListener('click',()=>{doc('f').reset();doc('advanced').open=false;doc('breakdown').open=false;exampleMode=false;lastCurrency=raw('currency');lastMarket=raw('market');priceNeedsReview=false;routeUI();draw();doc('route').focus();});
+doc('reset').addEventListener('click',()=>{doc('f').reset();exampleMode=true;for(const [key,val] of Object.entries(demo))doc(key).value=val??'';lastCurrency=raw('currency');lastMarket=raw('market');lastCustomName='';priceNeedsReview=false;routeUI(true);draw();});
+doc('clear').addEventListener('click',()=>{doc('f').reset();doc('advanced').open=false;doc('breakdown').open=false;exampleMode=false;lastCurrency=raw('currency');lastMarket=raw('market');lastCustomName='';priceNeedsReview=false;routeUI(true);draw();doc('market').focus();});
 routeUI();draw();
 
 for(const a of document.querySelectorAll('.pay')){
